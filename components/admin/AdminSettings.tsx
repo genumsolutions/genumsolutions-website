@@ -2,16 +2,23 @@
 
 import { useEffect, useState } from "react";
 import { inputClass } from "../../lib/styles";
-import { LoadingRow, PanelCard, SaveBar, editorCardTitle } from "./admin-helpers";
-import { tabBase, tabActive, tabInactive } from "../lib/styles";
+import { LoadingRow, PanelCard, SaveBar, editorCardTitle, panelTitle } from "./admin-helpers";
+import { tabBase, tabActive, tabInactive } from "../../lib/styles";
 
 // U-UI2 (2026-11-14): sub-tabs for Settings tab — mirroring the 3D Products pattern.
 // Only one sub-tab is visible at a time, sub-tabs are sticky while scrolling.
 const SETTINGS_SUBTABS = ["Details", "Contact", "Social"] as const;
 type SettingsSubTab = (typeof SETTINGS_SUBTABS)[number];
 
-export default function AdminSettings({ setMessage, canDelete }: { setMessage: (msg: string) => void; canDelete: boolean }) {
+export default function AdminSettings({
+  setMessage,
+  canDelete,
+}: {
+  setMessage: (msg: string) => void;
+  canDelete: boolean;
+}) {
   const [subTab, setSubTab] = useState<SettingsSubTab>("Details");
+  const [panelTitle, setPanelTitle] = useState("Details");
 
   // U-UI2 sub-tabs strip - sticky, one at a time
   const renderSubTabStrip = () => (
@@ -39,28 +46,29 @@ export default function AdminSettings({ setMessage, canDelete }: { setMessage: (
   );
 
   return (
-    <>{renderSubTabStrip()}
+    <div className="mt-4">
+      {renderSubTabStrip()}
 
       {subTab === "Details" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Details</h2>
           <p className="text-sm text-slate-500">Settings details sub-tab content</p>
         </PanelCard>
       )}
 
       {subTab === "Contact" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Contact</h2>
           <p className="text-sm text-slate-500">Settings contact sub-tab content</p>
         </PanelCard>
       )}
 
       {subTab === "Social" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Social</h2>
           <p className="text-sm text-slate-500">Settings social sub-tab content</p>
         </PanelCard>
       )}
-    </>
+    </div>
   );
 }

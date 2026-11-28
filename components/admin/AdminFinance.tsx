@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { formatNPR } from "../../lib/catalog";
 import type { DashboardStats } from "./admin-types";
 import { EmptyState, LoadingRow, PanelCard, Stat, panelTitle } from "./admin-helpers";
-import { tabBase, tabActive, tabInactive } from "../lib/styles";
+import { tabBase, tabActive, tabInactive } from "../../lib/styles";
 
 // U-UI2 (2026-11-14): sub-tabs for Finance tab — mirroring the 3D Products pattern.
 // Only one sub-tab is visible at a time, sub-tabs are sticky while scrolling.
@@ -40,28 +40,29 @@ export default function AdminFinance() {
   );
 
   return (
-    <>{renderSubTabStrip()}
+    <div className="mt-4">
+      {renderSubTabStrip()}
 
       {subTab === "Overview" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Overview</h2>
           <p className="text-sm text-slate-500">Finance overview sub-tab content</p>
         </PanelCard>
       )}
 
       {subTab === "Transactions" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Transactions</h2>
           <p className="text-sm text-slate-500">Finance transactions sub-tab content</p>
         </PanelCard>
       )}
 
       {subTab === "Payments" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Payments</h2>
           <p className="text-sm text-slate-500">Finance payments sub-tab content</p>
         </PanelCard>
       )}
-    </>
+    </div>
   );
 }

@@ -18,14 +18,20 @@ import {
   panelTitle,
   PanelCard,
 } from "./admin-helpers";
-import { tabBase, tabActive, tabInactive } from "../lib/styles";
+import { tabBase, tabActive, tabInactive } from "../../lib/styles";
 
 // U-UI2 (2026-11-14): sub-tabs for Services tab — mirroring the 3D Products pattern.
 // Only one sub-tab is visible at a time, sub-tabs are sticky while scrolling.
 const SERVICES_SUBTABS = ["General", "Pricing", "Settings"] as const;
 type ServicesSubTab = (typeof SERVICES_SUBTABS)[number];
 
-export default function AdminServices({ setMessage, canDelete }: { setMessage: (msg: string) => void; canDelete: boolean }) {
+export default function AdminServices({
+  setMessage,
+  canDelete,
+}: {
+  setMessage: (msg: string) => void;
+  canDelete: boolean;
+}) {
   const [subTab, setSubTab] = useState<ServicesSubTab>("General");
 
   // U-UI2 sub-tabs strip - sticky, one at a time
@@ -54,28 +60,29 @@ export default function AdminServices({ setMessage, canDelete }: { setMessage: (
   );
 
   return (
-    <>{renderSubTabStrip()}
+    <div className="mt-4">
+      {renderSubTabStrip()}
 
       {subTab === "General" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>General</h2>
           <p className="text-sm text-slate-500">Services general sub-tab content</p>
         </PanelCard>
       )}
 
       {subTab === "Pricing" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Pricing</h2>
           <p className="text-sm text-slate-500">Services pricing sub-tab content</p>
         </PanelCard>
       )}
 
       {subTab === "Settings" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Settings</h2>
           <p className="text-sm text-slate-500">Services settings sub-tab content</p>
         </PanelCard>
       )}
-    </>
+    </div>
   );
 }

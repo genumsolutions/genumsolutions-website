@@ -7,6 +7,7 @@ import {
   EmptyState,
   LoadingRow,
   PanelCard,
+  panelId,
   panelListSection,
   panelTitle,
 } from "./admin-helpers";
@@ -17,7 +18,13 @@ import { tabBase, tabActive, tabInactive } from "../../lib/styles";
 const JOURNAL_SUBTABS = ["Posts", "Categories", "Tags"] as const;
 type JournalSubTab = (typeof JOURNAL_SUBTABS)[number];
 
-export default function AdminJournal({ setMessage, canDelete }: { setMessage: (msg: string) => void; canDelete: boolean }) {
+export default function AdminJournal({
+  setMessage,
+  canDelete,
+}: {
+  setMessage: (msg: string) => void;
+  canDelete: boolean;
+}) {
   const [subTab, setSubTab] = useState<JournalSubTab>("Posts");
 
   // U-UI2 sub-tabs strip - sticky, one at a time
@@ -46,28 +53,29 @@ export default function AdminJournal({ setMessage, canDelete }: { setMessage: (m
   );
 
   return (
-    <>{renderSubTabStrip()}
+    <div className="mt-4">
+      {renderSubTabStrip()}
 
       {subTab === "Posts" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Journal posts</h2>
           <p className="text-sm text-slate-500">Posts sub-tab content</p>
         </PanelCard>
       )}
 
       {subTab === "Categories" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Journal Categories</h2>
           <p className="text-sm text-slate-500">Categories sub-tab content</p>
         </PanelCard>
       )}
 
       {subTab === "Tags" && (
-        <><PanelCard>
+        <PanelCard>
           <h2 className={panelTitle}>Journal Tags</h2>
           <p className="text-sm text-slate-500">Tags sub-tab content</p>
         </PanelCard>
       )}
-    </>
+    </div>
   );
 }

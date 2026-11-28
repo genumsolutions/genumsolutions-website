@@ -80,9 +80,9 @@ export type AppInfo = {
 //   node scripts/sync-app-fallback.mjs
 // (in this repo). bump-version.mjs in the app repo no longer touches this file.
 export const androidApp: AppInfo = {
-  version: "3.4.3",
-  versionCode: 67,
-  sizeLabel: "41.8 MB",
+  version: "4.0.2",
+  versionCode: 74,
+  sizeLabel: "41.9 MB",
   arch: "Android · 64-bit",
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",

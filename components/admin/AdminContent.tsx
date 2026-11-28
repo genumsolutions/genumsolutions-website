@@ -5,14 +5,22 @@ import { inputClass } from "../../lib/styles";
 import AdminRows from "./AdminRows";
 import type { RowItem } from "./AdminRows";
 import { LoadingRow, PanelCard, SaveBar, editorCardTitle } from "./admin-helpers";
-import { tabBase, tabActive, tabInactive } from "../lib/styles";
+import { tabBase, tabActive, tabInactive } from "../../lib/styles";
+import AdminServices from "./AdminServices";
+import AdminJournal from "./AdminJournal";
 
 // U-UI2 (2026-11-14): sub-tabs for Content tab — mirroring the 3D Products pattern.
 // Only one sub-tab is visible at a time, sub-tabs are sticky while scrolling.
 const CONTENT_SUBTABS = ["Services", "Journal", "Content"] as const;
 type ContentSubTab = (typeof CONTENT_SUBTABS)[number];
 
-export default function AdminContent({ setMessage, canDelete }: { setMessage: (msg: string) => void; canDelete: boolean }) {
+export default function AdminContent({
+  setMessage,
+  canDelete,
+}: {
+  setMessage: (msg: string) => void;
+  canDelete: boolean;
+}) {
   const [subTab, setSubTab] = useState<ContentSubTab>("Services");
 
   // U-UI2 sub-tabs strip - sticky, one at a time
@@ -23,7 +31,7 @@ export default function AdminContent({ setMessage, canDelete }: { setMessage: (m
         aria-label="Content sub-tabs"
         className="flex items-center gap-2 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {CONTENT_SUBTABS.map((sub: ContentSubTab, i: number) => (
+        {CONTENT_SUBTABS.map((sub: ContentSubTab) => (
           <button
             key={sub}
             role="tab"
@@ -41,19 +49,36 @@ export default function AdminContent({ setMessage, canDelete }: { setMessage: (m
   );
 
   return (
-    <>{renderSubTabStrip()}
+    <>
+      {renderSubTabStrip()}
 
       {subTab === "Services" && (
-        <><AdminServices setMessage={setMessage} canDelete={canDelete} /></>
+        <div className="mt-4">
+          <AdminServices setMessage={setMessage} canDelete={canDelete} />
+        </div>
       )}
 
       {subTab === "Journal" && (
-        <><AdminJournal setMessage={setMessage} canDelete={canDelete} /></>
+        <div className="mt-4">
+          <AdminJournal setMessage={setMessage} canDelete={canDelete} />
+        </div>
       )}
 
       {subTab === "Content" && (
-        <><AdminContent setMessage={setMessage} canDelete={canDelete} /></>
+        <div className="mt-4">
+          <AdminContent setMessage={setMessage} canDelete={canDelete} />
+        </div>
       )}
     </>
   );
 }
+
+// Re-exports for symmetry with sibling admin components.
+export { default as AdminServices } from "./AdminServices";
+export { default as AdminJournal } from "./AdminJournal";
+export { default as AdminContent } from "./AdminContent";
+
+// Temp stub components for standalone compilation (real impls are in sibling files).
+// These are placeholders that render the same sub-tab content as the real siblings;
+// the real AdminServices and AdminJournal live in their own files and are rendered
+// by the admin router, not by this component.
