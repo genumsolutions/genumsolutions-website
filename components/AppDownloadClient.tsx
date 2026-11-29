@@ -62,12 +62,15 @@ export default function AppDownloadClient({
   // directly, so the page is fully dynamic.
   const [appInfo, setAppInfo] = useState(() => ({
     version: (initial?.version ?? androidApp.version) || "",
+    versionCode: initial?.versionCode ?? androidApp.versionCode,
     sizeLabel: initial?.sizeLabel ?? androidApp.sizeLabel,
     arch: initial?.arch ?? androidApp.arch,
     apkUrl: initial?.apkUrl ?? androidApp.apkUrl,
     releaseUrl: initial?.releaseUrl ?? androidApp.releaseUrl,
     notes: initial?.notes ?? androidApp.notes,
     updatedAt: initial?.updatedAt ?? androidApp.updatedAt,
+    minAndroid: initial?.minAndroid ?? androidApp.minAndroid,
+    packageId: initial?.packageId ?? androidApp.packageId,
   }));
 
   useEffect(() => {
@@ -76,12 +79,15 @@ export default function AppDownloadClient({
       if (active) {
         setAppInfo({
           version: info.version,
+          versionCode: info.versionCode,
           sizeLabel: info.sizeLabel,
           arch: info.arch,
           apkUrl: info.apkUrl,
           releaseUrl: info.releaseUrl,
           notes: info.notes,
           updatedAt: info.updatedAt,
+          minAndroid: info.minAndroid,
+          packageId: info.packageId,
         });
       }
     });
@@ -110,7 +116,7 @@ export default function AppDownloadClient({
     {
       title: "Download the APK",
       icon: Download,
-      body: `Tap "Download" to grab v${appInfo.version} (${appInfo.sizeLabel}, ${appInfo.arch}) — signed by ${company.name}, no app store needed.`,
+      body: `Tap "Download" to grab v${appInfo.version} (build ${appInfo.versionCode}, ${appInfo.sizeLabel}, ${appInfo.arch}) — signed by ${company.name}, no app store needed.`,
     },
     {
       title: "Allow unknown sources",
@@ -144,7 +150,8 @@ export default function AppDownloadClient({
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
             Browsing, orders, tools, and device controls — including Robo Car — in one native app
-            for Android. v{appInfo.version} · {appInfo.sizeLabel} · {appInfo.arch}.
+            for Android. Version {appInfo.version} (build {appInfo.versionCode}) ·{" "}
+            {appInfo.sizeLabel}· {appInfo.arch}.
           </p>
         </div>
       </section>
@@ -173,11 +180,43 @@ export default function AppDownloadClient({
                     />{" "}
                     {appInfo.arch} · {appInfo.sizeLabel} download
                   </li>
-                  <li className="flex items-center gap-2">
-                    <Check size={16} className="shrink-0 text-navy" aria-hidden="true" /> Install
-                    over an older version to keep your data
+                  <li className="flex items-start gap-2">
+                    <Check size={16} className="mt-0.5 shrink-0 text-navy" aria-hidden="true" />
+                    <span>
+                      If Android says “App not installed”, uninstall the older GENUM build once and
+                      install this file again — the signing key changed. Your cloud data returns
+                      when you sign in.
+                    </span>
                   </li>
                 </ul>
+                <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-4 text-sm">
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                      Version
+                    </dt>
+                    <dd className="mt-0.5 font-semibold text-ink">
+                      {appInfo.version} (build {appInfo.versionCode})
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                      Size
+                    </dt>
+                    <dd className="mt-0.5 font-semibold text-ink">{appInfo.sizeLabel}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                      Requires
+                    </dt>
+                    <dd className="mt-0.5 font-semibold text-ink">Android {appInfo.minAndroid}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
+                      Package
+                    </dt>
+                    <dd className="mt-0.5 font-mono text-xs text-ink">{appInfo.packageId}</dd>
+                  </div>
+                </dl>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {session.checked && session.signedIn ? (
                     <>

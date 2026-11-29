@@ -72,6 +72,10 @@ export type AppInfo = {
   notes?: string;
   /** Last-published ISO timestamp from release.json. */
   updatedAt?: string;
+  /** Minimum Android release the APK installs on (sdkVersion 24 = 8.0). */
+  minAndroid?: string;
+  /** Android application id, shown so a download can be matched to the install. */
+  packageId?: string;
 };
 
 // Bundled fallback used ONLY when the manifest is unreachable (offline dev,
@@ -91,6 +95,8 @@ export const androidApp: AppInfo = {
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json",
   appsPagePath: "/app",
+  minAndroid: "8.0+",
+  packageId: "com.genumsolutions.app",
 };
 
 const RELEASE_URL =
@@ -180,6 +186,21 @@ export function appInfoFromManifest(manifest: Record<string, unknown>): Partial<
 }
 
 /**
+ * Strip machine-only build identifiers from a manifest note before it reaches
+ * a visitor. `upload-release.mjs` writes "OTA · Short update (<commit>)" for
+ * an OTA-only publish; the commit is needed by ota-guard, not by a customer.
+ * The note itself stays useful (it still says the build arrived over the air).
+ */
+export function visibleReleaseNote(notes?: string): string | undefined {
+  if (!notes) return undefined;
+  const cleaned = notes.replace(/\s*\([0-9a-f]{7,40}\)\s*$/i, "").trim();
+  if (/^OTA\s*·\s*Short update$/i.test(cleaned)) {
+    return "Delivered as an over-the-air update.";
+  }
+  return cleaned || undefined;
+}
+
+/**
  * The live app info: the release.json manifest merged over the bundled
  * fallback. The manifest is authoritative — it only exists after a real
  * upload — so the download section shows exactly what is downloadable.
@@ -189,10 +210,12 @@ export function appInfoFromManifest(manifest: Record<string, unknown>): Partial<
 export async function getLiveAppInfo(): Promise<AppInfo> {
   const manifest = await fetchReleaseManifest();
   if (!manifest) return { ...androidApp };
-  return {
+  const info: AppInfo = {
     ...androidApp,
     ...appInfoFromManifest(manifest),
   };
+  if (info.notes) info.notes = visibleReleaseNote(info.notes);
+  return info;
 }
 
 /**
