@@ -151,7 +151,7 @@ export default function AppDownloadClient({
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
             Browsing, orders, tools, and device controls — including Robo Car — in one native app
             for Android. Version {appInfo.version} (build {appInfo.versionCode}) ·{" "}
-            {appInfo.sizeLabel}· {appInfo.arch}.
+            {appInfo.sizeLabel} · {appInfo.arch}.
           </p>
         </div>
       </section>
