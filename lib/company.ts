@@ -53,10 +53,10 @@ export const company: Company = {
 };
 
 // ---------------------------------------------------------------------------
-// Dynamic app info - the live Supabase release.json manifest is the SINGLE
-// source of truth for what /app shows. The manifest is only written when a
-// release actually uploads (upload-release.mjs in the app repo), so the site
-// never advertises a version whose APK isn't ready yet.
+// App info - the public /app download is pinned to the exact build in
+// `androidApp` (3.4.3, build 67). The live Supabase release.json manifest now
+// advertises 4.0.2, so it is deliberately NOT consulted here: the owner wants
+// 3.4.3 downloadable, and sync-app-fallback.mjs refuses to overwrite the pin.
 // ---------------------------------------------------------------------------
 
 export type AppInfo = {
@@ -70,56 +70,39 @@ export type AppInfo = {
   appsPagePath: string;
   /** What changed in the latest publish ("OTA · …" for short updates). */
   notes?: string;
-  /** Last-published ISO timestamp from release.json. */
+  /** ISO timestamp when this pinned build was published to the bucket. */
   updatedAt?: string;
-  /** Minimum Android release the APK installs on (sdkVersion 24 = 8.0). */
+  /** Minimum Android release the APK installs on (sdkVersion 24 = Android 7.0). */
   minAndroid?: string;
   /** Android application id, shown so a download can be matched to the install. */
   packageId?: string;
 };
 
-// Bundled fallback used ONLY when the manifest is unreachable (offline dev,
-// first deploy, bucket outage). It reflects the LAST RELEASED build — it is
-// never bumped in advance of a release. Keep it in sync after an upload with:
-//   node scripts/sync-app-fallback.mjs
-// (in this repo). bump-version.mjs in the app repo no longer touches this file.
+/**
+ * The public download is deliberately pinned to the last repo release the
+ * owner wants offered (3.4.3, build 67). The live release.json manifest
+ * advertises 4.0.2; do not let it overwrite this page. If the pin is ever
+ * moved, update PINNED_VERSION in scripts/sync-app-fallback.mjs too.
+ */
+export const PINNED_APP_VERSION = "3.4.3";
+
 export const androidApp: AppInfo = {
-  version: "4.0.2",
-  versionCode: 74,
-  sizeLabel: "41.9 MB",
+  version: PINNED_APP_VERSION,
+  versionCode: 67,
+  sizeLabel: "41.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-3.4.3.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-3.4.3.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json",
   appsPagePath: "/app",
-  minAndroid: "8.0+",
+  minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
+  notes: "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates.",
+  updatedAt: "2026-11-29T09:09:49.000Z",
 };
-
-const RELEASE_URL =
-  "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json";
-
-async function fetchReleaseManifest(): Promise<Record<string, unknown> | null> {
-  try {
-    // Cache-bust: CDN / browser may cache this file. Append a timestamp +
-    // no-store so every call gets the freshest manifest.
-    const bust = `?_t=${Date.now()}`;
-    const res = await fetch(RELEASE_URL + bust, {
-      cache: "no-store",
-      headers: {
-        Accept: "application/json",
-        "Cache-Control": "no-cache",
-      },
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as Record<string, unknown>;
-  } catch {
-    return null;
-  }
-}
 
 /**
  * Derive the human-readable size label from a manifest. Order of preference:
@@ -201,27 +184,17 @@ export function visibleReleaseNote(notes?: string): string | undefined {
 }
 
 /**
- * The live app info: the release.json manifest merged over the bundled
- * fallback. The manifest is authoritative — it only exists after a real
- * upload — so the download section shows exactly what is downloadable.
- * Falls back to the bundled last-released values when the manifest is
- * unreachable. Non-mutating; safe to call from server components.
+ * The app info /app shows: the pinned `androidApp` build. This intentionally
+ * ignores release.json (which advertises 4.0.2) so the public download stays
+ * on 3.4.3. Non-mutating; safe to call from server components.
  */
 export async function getLiveAppInfo(): Promise<AppInfo> {
-  const manifest = await fetchReleaseManifest();
-  if (!manifest) return { ...androidApp };
-  const info: AppInfo = {
-    ...androidApp,
-    ...appInfoFromManifest(manifest),
-  };
-  if (info.notes) info.notes = visibleReleaseNote(info.notes);
-  return info;
+  return { ...androidApp };
 }
 
 /**
- * Legacy refresh helper (kept for compatibility). Fetches the manifest and
- * mutates the module-level `androidApp` so existing consumers pick up the
- * live values. Fails silently to the bundled fallback when unreachable.
+ * Legacy refresh helper (kept for compatibility). Returns the same pinned
+ * build and keeps the module-level `androidApp` in sync for existing callers.
  */
 export async function refreshAndroidAppInfo(): Promise<AppInfo> {
   const live = await getLiveAppInfo();

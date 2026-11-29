@@ -54,12 +54,11 @@ export default function AppDownloadClient({
     signedIn: false,
     checked: false,
   });
-  // Every rendered value (version, size, arch, download/release URLs) comes
-  // from this state. `initial` is the SSR-fetched live manifest (from the /app
-  // server component) so the first paint is already the real released build.
-  // When absent (legacy callers, offline), seed from the bundled fallback and
-  // refresh from release.json on mount. Nothing reads the module-level object
-  // directly, so the page is fully dynamic.
+  // Every rendered value (version, size, arch, download URL) comes from this
+  // state. `initial` is the SSR-rendered pinned 3.4.3 build from the /app
+  // server component, so the first paint is already correct. When absent
+  // (legacy callers, offline), seed from the bundled fallback and refresh from
+  // the same pinned values on mount.
   const [appInfo, setAppInfo] = useState(() => ({
     version: (initial?.version ?? androidApp.version) || "",
     versionCode: initial?.versionCode ?? androidApp.versionCode,
@@ -183,9 +182,9 @@ export default function AppDownloadClient({
                   <li className="flex items-start gap-2">
                     <Check size={16} className="mt-0.5 shrink-0 text-navy" aria-hidden="true" />
                     <span>
-                      If Android says “App not installed”, uninstall the older GENUM build once and
-                      install this file again — the signing key changed. Your cloud data returns
-                      when you sign in.
+                      If Android says “App not installed”, you already have a newer GENUM build
+                      (4.0.x) on the phone. Uninstall it once, then install this 3.4.3 file —
+                      Android does not allow downgrades. Your cloud data returns when you sign in.
                     </span>
                   </li>
                 </ul>
@@ -313,11 +312,7 @@ export default function AppDownloadClient({
             >
               {company.phone}
             </a>
-            . Release notes and version history are in the{" "}
-            <a href={appInfo.releaseUrl} className="font-bold text-navy hover:underline">
-              release manifest
-            </a>
-            .
+            . This page offers the {appInfo.version} release (build {appInfo.versionCode}).
           </p>
         </div>
       </section>

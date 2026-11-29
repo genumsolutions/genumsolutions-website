@@ -33,7 +33,18 @@ async function main() {
     process.exit(1);
   }
 
-  const version = typeof manifest.version === "string" ? manifest.version : null;
+  // Owner pin: the public page offers 3.4.3, not the 4.0.2 manifest build.
+  // Exit cleanly so the workflow finds no diff (and cannot revert the pin).
+  const PINNED_VERSION = "3.4.3";
+  const manifestVersion = typeof manifest.version === "string" ? manifest.version : null;
+  if (manifestVersion !== PINNED_VERSION) {
+    console.log(
+      `Pinned to ${PINNED_VERSION}; live manifest is ${manifestVersion ?? "missing"} - leaving the fallback untouched.`
+    );
+    process.exit(0);
+  }
+
+  const version = manifestVersion;
   const versionCode =
     typeof manifest.version_code === "number" && Number.isFinite(manifest.version_code)
       ? manifest.version_code

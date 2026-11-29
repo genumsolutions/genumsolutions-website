@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 export default async function AppDownloadPage() {
   // Company brand/contact details come from the shared company_info table.
   const company = await getCompany();
-  // App version/size come straight from the live release.json manifest so the
-  // first paint is always the actually-uploaded release — never a future build.
+  // The download is pinned to the published 3.4.3 APK, so the first paint is
+  // always that exact build rather than the 4.0.2 manifest version.
   const appInfo = await getLiveAppInfo();
   return (
     <PageShell>
