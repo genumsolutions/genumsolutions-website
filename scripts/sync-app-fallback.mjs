@@ -33,9 +33,10 @@ async function main() {
     process.exit(1);
   }
 
-  // Owner pin: the public page offers 3.4.3, not the 4.0.2 manifest build.
+  // Owner pin: the public page offers 5.0.0, not the 4.0.2 manifest build.
   // Exit cleanly so the workflow finds no diff (and cannot revert the pin).
-  const PINNED_VERSION = "3.4.3";
+  // Keep this in step with PINNED_APP_VERSION in lib/company.ts.
+  const PINNED_VERSION = "5.0.0";
   const manifestVersion = typeof manifest.version === "string" ? manifest.version : null;
   if (manifestVersion !== PINNED_VERSION) {
     console.log(

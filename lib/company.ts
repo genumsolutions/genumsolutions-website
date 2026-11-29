@@ -54,9 +54,9 @@ export const company: Company = {
 
 // ---------------------------------------------------------------------------
 // App info - the public /app download is pinned to the exact build in
-// `androidApp` (3.4.3, build 67). The live Supabase release.json manifest now
+// `androidApp` (5.0.0, build 100). The live Supabase release.json manifest now
 // advertises 4.0.2, so it is deliberately NOT consulted here: the owner wants
-// 3.4.3 downloadable, and sync-app-fallback.mjs refuses to overwrite the pin.
+// 5.0.0 downloadable, and sync-app-fallback.mjs refuses to overwrite the pin.
 // ---------------------------------------------------------------------------
 
 export type AppInfo = {
@@ -80,27 +80,27 @@ export type AppInfo = {
 
 /**
  * The public download is deliberately pinned to the last repo release the
- * owner wants offered (3.4.3, build 67). The live release.json manifest
+ * owner wants offered (5.0.0, build 100). The live release.json manifest
  * advertises 4.0.2; do not let it overwrite this page. If the pin is ever
  * moved, update PINNED_VERSION in scripts/sync-app-fallback.mjs too.
  */
-export const PINNED_APP_VERSION = "3.4.3";
+export const PINNED_APP_VERSION = "5.0.0";
 
 export const androidApp: AppInfo = {
   version: PINNED_APP_VERSION,
-  versionCode: 67,
+  versionCode: 100,
   sizeLabel: "41.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-3.4.3.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.0.0.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-3.4.3.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.0.0.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json",
   appsPagePath: "/app",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
-  notes: "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates.",
+  notes: "v5.0.0 — native UI, native auth, shared Supabase data, in-app updates.",
   updatedAt: "2026-11-29T09:09:49.000Z",
 };
 
@@ -186,7 +186,7 @@ export function visibleReleaseNote(notes?: string): string | undefined {
 /**
  * The app info /app shows: the pinned `androidApp` build. This intentionally
  * ignores release.json (which advertises 4.0.2) so the public download stays
- * on 3.4.3. Non-mutating; safe to call from server components.
+ * on 5.0.0. Non-mutating; safe to call from server components.
  */
 export async function getLiveAppInfo(): Promise<AppInfo> {
   return { ...androidApp };
