@@ -18,7 +18,12 @@ import { isStaffRequest } from "../../../../lib/admin";
 import { createClient } from "../../../../lib/supabase/server";
 import { revalidateProducts } from "../../../../lib/revalidate";
 
-const EDGE_BASE = `${process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, "")}/functions/v1`;
+// Resolved per request, not at module scope: this file is evaluated during
+// `next build` page-data collection, where NEXT_PUBLIC_SUPABASE_URL may be
+// unset (local builds have no .env), and a module-level `.replace` on
+// undefined fails the whole build.
+const edgeBase = () =>
+  `${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "")}/functions/v1`;
 
 export async function POST(request: Request) {
   if (!(await isStaffRequest()))
@@ -34,7 +39,7 @@ export async function POST(request: Request) {
     if (sessionError || !accessToken)
       return NextResponse.json({ error: "Could not read your session." }, { status: 401 });
 
-    const res = await fetch(`${EDGE_BASE}/link-import`, {
+    const res = await fetch(`${edgeBase()}/link-import`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
       body: JSON.stringify(body),

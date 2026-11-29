@@ -33,8 +33,8 @@ export default function AdminOrders({ canDelete }: { canDelete: boolean }) {
   const [loaded, setLoaded] = useState(false);
   const [orderQuery, setOrderQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
-  const [expandedId, setExpandedId] = useState<string | null>(null);
   const [subTab, setSubTab] = useState<OrderSubTab>("All");
+  const [expandedId, setExpandedId] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     void loadOrders(1);
@@ -109,7 +109,7 @@ export default function AdminOrders({ canDelete }: { canDelete: boolean }) {
             aria-label="Order sub-tabs"
             className="flex items-center gap-2 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {ORDER_SUBTABS.map((sub: OrderSubTab, i: number) => (
+            {ORDER_SUBTABS.map((sub: OrderSubTab, _: number) => (
               <button
                 key={sub}
                 role="tab"
@@ -201,7 +201,7 @@ export default function AdminOrders({ canDelete }: { canDelete: boolean }) {
                     </select>
                     <button
                       onClick={() =>
-                        setExpandedId((current) => (current === order.id ? null : order.id))
+                        setExpandedId((current) => (current === order.id ? undefined : order.id))
                       }
                       aria-expanded={expandedId === order.id}
                       className="min-h-[36px] rounded-lg border border-line px-3 py-1 text-xs font-bold text-navy transition hover:border-navy"

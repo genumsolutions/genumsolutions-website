@@ -194,7 +194,7 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
       case "Users":
         return (
           <>
-            <AdminUsers setMessage={setMessage} canDelete={canDelete} />
+            <AdminUsers setMessage={setMessage} canDelete={canDelete} currentRole={currentRole} />
 
             {/* 2026-11-13 (batch 4): customer messages + newsletter subscribers
 
