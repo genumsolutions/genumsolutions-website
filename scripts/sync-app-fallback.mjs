@@ -33,10 +33,11 @@ async function main() {
     process.exit(1);
   }
 
-  // Owner pin: the public page offers 5.0.0, not the 4.0.2 manifest build.
+  // Owner pin: the public page offers exactly the version pinned in
+  // lib/company.ts, whatever else the manifest says.
   // Exit cleanly so the workflow finds no diff (and cannot revert the pin).
   // Keep this in step with PINNED_APP_VERSION in lib/company.ts.
-  const PINNED_VERSION = "5.0.0";
+  const PINNED_VERSION = "5.0.1";
   const manifestVersion = typeof manifest.version === "string" ? manifest.version : null;
   if (manifestVersion !== PINNED_VERSION) {
     console.log(
@@ -98,7 +99,7 @@ async function main() {
     src = src.replace(versionPattern, `version: ${q}${version}${q},`);
   } else {
     // Constant reference — leave it; the constant already holds the pinned version.
-    // The file already says version: PINNED_APP_VERSION, which resolves to 5.0.0.
+    // The file already says version: PINNED_APP_VERSION, which resolves to 5.0.1.
     console.log("Version is a PINNED_APP_VERSION reference — leaving as-is (constant holds the pinned value).");
   }
 
