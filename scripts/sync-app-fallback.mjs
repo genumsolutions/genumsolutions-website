@@ -76,9 +76,14 @@ async function main() {
   const versionCodePattern = /versionCode: \d+(?:,'?)*/;
   const sizeLabelPattern = new RegExp(`sizeLabel: ['"][^'"]*['"](?:,'?)*`);
 
-  // Check if patterns exist before replacing
-  if (!versionPattern.test(src)) {
-    console.error(`Pattern 'version: X.X.X' not found in ${companyPath}`);
+  // Check if patterns exist before replacing. The file may use either a
+  // literal version string (version: "5.0.0") or a constant reference
+  // (version: PINNED_APP_VERSION). Both are valid; handle either.
+  const hasLiteralVersion = versionPattern.test(src);
+  const hasRefVersion =
+    /version:\s*PINNED_APP_VERSION\b/.test(src);
+  if (!hasLiteralVersion && !hasRefVersion) {
+    console.error(`Pattern 'version: X.X.X' or 'version: PINNED_APP_VERSION' not found in ${companyPath}`);
     process.exit(1);
   }
   if (!versionCodePattern.test(src)) {
@@ -88,13 +93,19 @@ async function main() {
   // sizeLabel pattern may or may not be present; handle gracefully
   const sizeLabelExists = sizeLabelPattern.test(src);
 
-  // Replace version (always exactly one comma after the value)
-  src = src.replace(versionPattern, `version: ${q}${version}${q},`);
+  // Replace version: either a literal string or a PINNED_APP_VERSION reference.
+  if (hasLiteralVersion) {
+    src = src.replace(versionPattern, `version: ${q}${version}${q},`);
+  } else {
+    // Constant reference — leave it; the constant already holds the pinned version.
+    // The file already says version: PINNED_APP_VERSION, which resolves to 5.0.0.
+    console.log("Version is a PINNED_APP_VERSION reference — leaving as-is (constant holds the pinned value).");
+  }
 
   // Replace versionCode
   src = src.replace(versionCodePattern, `versionCode: ${versionCode},`);
 
-  // Replace sizeLabel if it exists
+  // Replace sizeLabel if it exists, preserving the original quote style.
   if (sizeLabelExists) {
     // Extract the new sizeLabel (use 34.5 MB as default if manifest doesn't have size info)
     const defaultSizeLabel = "34.5 MB";
@@ -102,7 +113,14 @@ async function main() {
       typeof manifest.sizeLabel === "string" && manifest.sizeLabel !== ""
         ? manifest.sizeLabel
         : defaultSizeLabel;
-    src = src.replace(sizeLabelPattern, `sizeLabel: ${q}${newSizeLabel}${q},`);
+    // Detect the quote char used in the existing sizeLabel line
+    const sizeLabelMatch = src.match(sizeLabelPattern);
+    const existingQuote =
+      (sizeLabelMatch && /['"]/.exec(sizeLabelMatch[0])?.[0]) ?? q;
+    src = src.replace(
+      sizeLabelPattern,
+      `sizeLabel: ${existingQuote}${newSizeLabel}${existingQuote},`
+    );
   }
 
   // Check if anything actually changed
