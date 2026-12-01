@@ -5,11 +5,11 @@ import { inputClass } from "../../lib/styles";
 import { isAdminRole, isOwnerRole } from "../../lib/roles";
 import type { UserPage, ManagedUser } from "./admin-types";
 import { PAGE_SIZE } from "./admin-types";
-import { Pager, panelId } from "./admin-helpers";
-import { tabBase, tabActive, tabInactive } from "../../lib/styles";
+import { Pager } from "./admin-helpers";
+import AdminSubTabs from "./AdminSubTabs";
 
 // U-UI2 (2026-11-14): sub-tabs for Users tab — mirroring the 3D Products pattern.
-// Only one sub-tab is visible at a time, sub-tabs are sticky while scrolling.
+// Only one sub-tab is visible at a time; the strip scrolls with the panel.
 const USERS_SUBTABS = ["Users", "Projects", "Robot Profiles"] as const;
 type UsersSubTab = (typeof USERS_SUBTABS)[number];
 
@@ -92,11 +92,13 @@ function UserProjectProfiles({
   email,
   setMessage,
   canDelete,
+  kind = "both",
 }: {
   userId: string;
   email: string;
   setMessage: (msg: string) => void;
   canDelete: boolean;
+  kind?: "both" | "projects" | "robots";
 }) {
   const [carProfiles, setCarProfiles] = useState<CarProfileRow[] | null>(null);
   const [robotProfiles, setRobotProfiles] = useState<RobotRow[] | null>(null);
@@ -161,13 +163,23 @@ function UserProjectProfiles({
       </p>
     );
   }
-  if (carProfiles.length === 0 && robotProfiles.length === 0) {
-    return <p className="mt-2 text-xs text-slate-500">No projects for this user yet.</p>;
+  const showCars = kind !== "robots";
+  const showRobots = kind !== "projects";
+  const visibleCount =
+    (showCars ? carProfiles.length : 0) + (showRobots ? robotProfiles.length : 0);
+  if (visibleCount === 0) {
+    return (
+      <p className="mt-2 text-xs text-slate-500">
+        {kind === "robots"
+          ? "No robot profiles for this user yet."
+          : "No projects for this user yet."}
+      </p>
+    );
   }
 
   return (
     <div className="mt-3 space-y-3">
-      {carProfiles.length > 0 && (
+      {showCars && carProfiles.length > 0 && (
         <div>
           <p className="text-xs font-black uppercase tracking-widest text-navy">
             Projects ({carProfiles.length})
@@ -205,7 +217,7 @@ function UserProjectProfiles({
           </ul>
         </div>
       )}
-      {robotProfiles.length > 0 && (
+      {showRobots && robotProfiles.length > 0 && (
         <div>
           <p className="text-xs font-black uppercase tracking-widest text-navy">
             Robot profiles ({robotProfiles.length})
@@ -356,161 +368,190 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
 
   return (
     <section aria-label="User management" className="mt-4 space-y-4">
-      {/* U-UI2 sub-tabs strip - sticky, one at a time */}
-      <div className="sticky top-0 z-20 -mx-5 border-b border-line bg-white/95 px-5 backdrop-blur lg:-mx-8 lg:px-8">
-        <div
-          role="tablist"
-          aria-label="Users sub-tabs"
-          className="flex items-center gap-2 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {USERS_SUBTABS.map((sub: UsersSubTab, _: number) => (
+      <AdminSubTabs
+        items={USERS_SUBTABS}
+        value={subTab}
+        onChange={setSubTab}
+        label="Users sections"
+      />
+
+      <div className={subTab === "Users" ? "" : "hidden"}>
+        <div className="mb-3">
+          <p className="text-xs font-black uppercase tracking-widest text-navy">User Directory</p>
+          <p className="mt-1 text-xs text-slate-500">
+            Each account expands to show its projects and robot profiles.
+          </p>
+          <div className="mt-3 flex flex-col sm:flex-row gap-2">
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search users…"
+              aria-label="Search users"
+              className={`mt-1 w-full sm:ml-2 sm:mt-0 sm:w-64 ${inputClass}`}
+            />
             <button
-              key={sub}
-              role="tab"
-              aria-selected={subTab === sub}
-              aria-controls={`users-subpanel-${panelId(sub)}`}
-              tabIndex={subTab === sub ? 0 : -1}
-              onClick={() => setSubTab(sub)}
-              className={`${tabBase} text-[10px] ${subTab === sub ? tabActive : tabInactive}`}
+              onClick={() => setSearch("")}
+              className="rounded-lg bg-navy px-4 py-2.5 text-xs font-black text-white transition hover:bg-navy-dark"
             >
-              {sub}
+              Clear
             </button>
-          ))}
+          </div>
         </div>
-      </div>
 
-      <div className="mb-3">
-        <p className="text-xs font-black uppercase tracking-widest text-navy">User Directory</p>
-        <p className="mt-1 text-xs text-slate-500">
-          Each account expands to show its projects and robot profiles.
-        </p>
-        <div className="mt-3 flex flex-col sm:flex-row gap-2">
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search users…"
-            aria-label="Search users"
-            className={`mt-1 w-full sm:ml-2 sm:mt-0 sm:w-64 ${inputClass}`}
-          />
-          <button
-            onClick={() => setSearch("")}
-            className="rounded-lg bg-navy px-4 py-2.5 text-xs font-black text-white transition hover:bg-navy-dark"
-          >
-            Clear
-          </button>
-        </div>
-      </div>
-
-      {!loaded ? (
-        <p className="text-sm text-slate-500" role="status">
-          Loading…
-        </p>
-      ) : filteredUsers.length === 0 ? (
-        <p className="text-sm text-slate-500">No users found.</p>
-      ) : (
-        <ul className="space-y-3">
-          {filteredUsers.map((user) => (
-            <li key={user.id} className="border border-line bg-white p-4">
-              <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-bold">
-                    {user.name || "—"}{" "}
-                    <span className="font-normal text-slate-500">· {user.email}</span>
-                  </p>
-                  {user.phone && <p className="text-xs text-slate-400">{user.phone}</p>}
-                  {user.address && (
-                    <p className="break-words text-xs text-slate-400">{user.address}</p>
-                  )}
-                  <p className="text-xs text-slate-400">
-                    Joined {new Date(user.createdAt ?? Date.now()).toLocaleDateString()}
-                    {user.lastSignInAt
-                      ? ` · Last seen ${new Date(user.lastSignInAt).toLocaleDateString()}`
-                      : ""}
-                  </p>
+        {!loaded ? (
+          <p className="text-sm text-slate-500" role="status">
+            Loading…
+          </p>
+        ) : filteredUsers.length === 0 ? (
+          <p className="text-sm text-slate-500">No users found.</p>
+        ) : (
+          <ul className="space-y-3">
+            {filteredUsers.map((user) => (
+              <li key={user.id} className="border border-line bg-white p-4">
+                <div className="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-bold">
+                      {user.name || "—"}{" "}
+                      <span className="font-normal text-slate-500">· {user.email}</span>
+                    </p>
+                    {user.phone && <p className="text-xs text-slate-400">{user.phone}</p>}
+                    {user.address && (
+                      <p className="break-words text-xs text-slate-400">{user.address}</p>
+                    )}
+                    <p className="text-xs text-slate-400">
+                      Joined {new Date(user.createdAt ?? Date.now()).toLocaleDateString()}
+                      {user.lastSignInAt
+                        ? ` · Last seen ${new Date(user.lastSignInAt).toLocaleDateString()}`
+                        : ""}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setExpanded((prev) => ({ ...prev, [user.id]: !prev[user.id] }))}
+                    className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-navy transition hover:border-navy"
+                  >
+                    {expanded[user.id] ? "Hide projects" : "Show projects"}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setExpanded((prev) => ({ ...prev, [user.id]: !prev[user.id] }))}
-                  className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-navy transition hover:border-navy"
-                >
-                  {expanded[user.id] ? "Hide projects" : "Show projects"}
-                </button>
-              </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span
-                  className={`rounded px-2 py-0.5 text-[10px] font-black uppercase ${
-                    user.role === "owner"
-                      ? "bg-ink text-white"
-                      : user.role === "admin"
-                        ? "bg-amber-100 text-amber-800"
-                        : user.role === "staff"
-                          ? "bg-navy text-white"
-                          : "bg-sky text-navy"
-                  }`}
-                >
-                  {user.role || "customer"}
-                </span>
-                <span
-                  className={`rounded px-2 py-0.5 text-[10px] font-black uppercase ${
-                    user.tier === "pro" ? "bg-emerald-100 text-emerald-700" : "bg-mist text-muted"
-                  }`}
-                >
-                  {user.tier || "free"}
-                </span>
-                {canEditRoles && user.role !== "owner" && (
-                  <label className="text-[11px] font-bold text-slate-500">
-                    Role{" "}
-                    <select
-                      value={user.role || "customer"}
-                      disabled={busyUserId === user.id}
-                      onChange={(e) =>
-                        void changeRole(user.id, e.target.value as "customer" | "staff" | "admin")
-                      }
-                      className="ml-1 rounded-lg border border-line bg-white px-2 py-1 text-[11px] font-bold text-ink"
-                    >
-                      <option value="customer">Customer</option>
-                      <option value="staff">Staff</option>
-                      <option value="admin">Admin</option>
-                    </select>
-                  </label>
-                )}
-                <button
-                  type="button"
-                  disabled={busyUserId === user.id}
-                  onClick={() => void changeTier(user.id, user.tier === "pro" ? "free" : "pro")}
-                  className="rounded-full border border-line px-3 py-1 text-[11px] font-bold text-navy transition hover:border-navy disabled:opacity-60"
-                >
-                  {user.tier === "pro" ? "Make free" : "Make pro"}
-                </button>
-                {canDeleteUser && user.role !== "owner" && (
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span
+                    className={`rounded px-2 py-0.5 text-[10px] font-black uppercase ${
+                      user.role === "owner"
+                        ? "bg-ink text-white"
+                        : user.role === "admin"
+                          ? "bg-amber-100 text-amber-800"
+                          : user.role === "staff"
+                            ? "bg-navy text-white"
+                            : "bg-sky text-navy"
+                    }`}
+                  >
+                    {user.role || "customer"}
+                  </span>
+                  <span
+                    className={`rounded px-2 py-0.5 text-[10px] font-black uppercase ${
+                      user.tier === "pro" ? "bg-emerald-100 text-emerald-700" : "bg-mist text-muted"
+                    }`}
+                  >
+                    {user.tier || "free"}
+                  </span>
+                  {canEditRoles && user.role !== "owner" && (
+                    <label className="text-[11px] font-bold text-slate-500">
+                      Role{" "}
+                      <select
+                        value={user.role || "customer"}
+                        disabled={busyUserId === user.id}
+                        onChange={(e) =>
+                          void changeRole(user.id, e.target.value as "customer" | "staff" | "admin")
+                        }
+                        className="ml-1 rounded-lg border border-line bg-white px-2 py-1 text-[11px] font-bold text-ink"
+                      >
+                        <option value="customer">Customer</option>
+                        <option value="staff">Staff</option>
+                        <option value="admin">Admin</option>
+                      </select>
+                    </label>
+                  )}
                   <button
                     type="button"
                     disabled={busyUserId === user.id}
-                    onClick={() => void deleteAccount(user.id, user.email)}
-                    className="rounded-full border border-red-200 px-3 py-1 text-[11px] font-bold text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+                    onClick={() => void changeTier(user.id, user.tier === "pro" ? "free" : "pro")}
+                    className="rounded-full border border-line px-3 py-1 text-[11px] font-bold text-navy transition hover:border-navy disabled:opacity-60"
                   >
-                    Delete account
+                    {user.tier === "pro" ? "Make free" : "Make pro"}
                   </button>
+                  {canDeleteUser && user.role !== "owner" && (
+                    <button
+                      type="button"
+                      disabled={busyUserId === user.id}
+                      onClick={() => void deleteAccount(user.id, user.email)}
+                      className="rounded-full border border-red-200 px-3 py-1 text-[11px] font-bold text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+                    >
+                      Delete account
+                    </button>
+                  )}
+                </div>
+                {expanded[user.id] && (
+                  <UserProjectProfiles
+                    userId={user.id}
+                    email={user.email}
+                    setMessage={setMessage}
+                    canDelete={canDelete}
+                  />
                 )}
-              </div>
-              {expanded[user.id] && (
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <Pager
+          page={userData.page}
+          totalPages={userData.page + (userData.hasMore ? 1 : 0)}
+          onPage={(page) => void loadUsers(page)}
+        />
+      </div>
+
+      {subTab !== "Users" && (
+        <div className="mt-4 space-y-4">
+          <div>
+            <p className="text-xs font-black uppercase tracking-widest text-navy">
+              {subTab === "Projects" ? "Project profiles" : "Robot profiles"}
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              {subTab === "Projects"
+                ? "Per-user car/project profiles mirrored in car_profiles."
+                : "Per-user robot settings stored in robot_user_settings."}
+            </p>
+          </div>
+          {!loaded ? (
+            <p className="text-sm text-slate-500" role="status">
+              Loading…
+            </p>
+          ) : filteredUsers.length === 0 ? (
+            <p className="text-sm text-slate-500">No users found.</p>
+          ) : (
+            filteredUsers.map((user) => (
+              <section key={user.id} className="border border-line bg-white p-4">
+                <p className="truncate text-sm font-bold">
+                  {user.name || "—"}{" "}
+                  <span className="font-normal text-slate-500">· {user.email}</span>
+                </p>
                 <UserProjectProfiles
                   userId={user.id}
                   email={user.email}
                   setMessage={setMessage}
                   canDelete={canDelete}
+                  kind={subTab === "Projects" ? "projects" : "robots"}
                 />
-              )}
-            </li>
-          ))}
-        </ul>
+              </section>
+            ))
+          )}
+          <Pager
+            page={userData.page}
+            totalPages={userData.page + (userData.hasMore ? 1 : 0)}
+            onPage={(page) => void loadUsers(page)}
+          />
+        </div>
       )}
-
-      <Pager
-        page={userData.page}
-        totalPages={userData.page + (userData.hasMore ? 1 : 0)}
-        onPage={(page) => void loadUsers(page)}
-      />
     </section>
   );
 }

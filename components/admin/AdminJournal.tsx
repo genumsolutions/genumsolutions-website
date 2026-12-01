@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import type { JournalItem } from "./admin-types";
-import { EmptyState, PanelCard, panelListSection, panelId, panelTitle } from "./admin-helpers";
-import { tabBase, tabActive, tabInactive } from "../../lib/styles";
+import { EmptyState, PanelCard, panelListSection, panelTitle } from "./admin-helpers";
+import AdminSubTabs from "./AdminSubTabs";
 
 // U-UI2 (2026-11-14): sub-tabs for Journal tab — mirroring the 3D Products pattern.
-// Only one sub-tab is visible at a time, sub-tabs are sticky while scrolling.
+// Only one sub-tab is visible at a time; the strip scrolls with the panel.
 const JOURNAL_SUBTABS = ["Posts", "Categories", "Tags"] as const;
 type JournalSubTab = (typeof JOURNAL_SUBTABS)[number];
 
@@ -31,30 +31,25 @@ export default function AdminJournal({
   // TypeScript suppression: canDelete prop received from parent but not used in this version
   void canDelete;
 
+  const countBy = (values: string[]) =>
+    Array.from(
+      values.reduce((map, value) => {
+        const key = value.trim() || "Uncategorised";
+        map.set(key, (map.get(key) ?? 0) + 1);
+        return map;
+      }, new Map<string, number>())
+    ).sort(([a], [b]) => a.localeCompare(b));
+  const categories = countBy(posts.map((post) => post.tag.split("·")[0] ?? ""));
+  const tags = countBy(posts.map((post) => post.tag));
+
   return (
     <section aria-label="Journal administration" className="mt-4">
-      {/* U-UI2 sub-tabs strip - sticky, one at a time */}
-      <div className="sticky top-0 z-20 -mx-5 border-b border-line bg-white/95 px-5 backdrop-blur lg:-mx-8 lg:px-8">
-        <div
-          role="tablist"
-          aria-label="Journal sub-tabs"
-          className="flex items-center gap-2 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {JOURNAL_SUBTABS.map((sub: JournalSubTab, _: number) => (
-            <button
-              key={sub}
-              role="tab"
-              aria-selected={subTab === sub}
-              aria-controls={`journal-subpanel-${panelId(sub)}`}
-              tabIndex={subTab === sub ? 0 : -1}
-              onClick={() => setSubTab(sub)}
-              className={`${tabBase} text-[10px] ${subTab === sub ? tabActive : tabInactive}`}
-            >
-              {sub}
-            </button>
-          ))}
-        </div>
-      </div>
+      <AdminSubTabs
+        items={JOURNAL_SUBTABS}
+        value={subTab}
+        onChange={setSubTab}
+        label="Journal sections"
+      />
 
       <div className="mt-4 grid min-w-0 gap-4 xl:grid-cols-[1fr_1.3fr]">
         {subTab === "Posts" && (
@@ -91,15 +86,45 @@ export default function AdminJournal({
 
         {subTab === "Categories" && (
           <PanelCard>
-            <h2 className={panelTitle}>Journal Categories</h2>
-            <p className="text-sm text-slate-500">Journal categories sub-tab content</p>
+            <h2 className={panelTitle}>Journal categories ({categories.length})</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Derived from the segment before “·” in each post tag.
+            </p>
+            {categories.length === 0 ? (
+              <EmptyState className="mt-3">No categories yet.</EmptyState>
+            ) : (
+              <ul className="mt-3 divide-y divide-line">
+                {categories.map(([name, count]) => (
+                  <li key={name} className="flex items-center justify-between py-2 text-sm">
+                    <span className="font-bold">{name}</span>
+                    <span className="text-slate-500">
+                      {count} post{count === 1 ? "" : "s"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </PanelCard>
         )}
 
         {subTab === "Tags" && (
           <PanelCard>
-            <h2 className={panelTitle}>Journal Tags</h2>
-            <p className="text-sm text-slate-500">Journal tags sub-tab content</p>
+            <h2 className={panelTitle}>Journal tags ({tags.length})</h2>
+            <p className="mt-1 text-xs text-slate-500">
+              Every tag currently used by a journal post.
+            </p>
+            {tags.length === 0 ? (
+              <EmptyState className="mt-3">No tags yet.</EmptyState>
+            ) : (
+              <ul className="mt-3 divide-y divide-line">
+                {tags.map(([name, count]) => (
+                  <li key={name} className="flex items-center justify-between py-2 text-sm">
+                    <span className="font-bold">{name}</span>
+                    <span className="text-slate-500">{count}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </PanelCard>
         )}
       </div>

@@ -14,10 +14,10 @@ import {
   panelHeader,
   panelRow,
 } from "./admin-helpers";
-import { tabBase, tabActive, tabInactive } from "../../lib/styles";
+import AdminSubTabs from "./AdminSubTabs";
 
 // U-UI2 (2026-11-14): sub-tabs for Orders tab — mirroring the 3D Products pattern.
-// Only one sub-tab is visible at a time, sub-tabs are sticky while scrolling.
+// Only one sub-tab is visible at a time; the strip scrolls with the panel.
 const ORDER_SUBTABS = ["All", "Pending", "Paid", "Fulfilled", "Cancelled"] as const;
 type OrderSubTab = (typeof ORDER_SUBTABS)[number];
 
@@ -102,28 +102,12 @@ export default function AdminOrders({ canDelete }: { canDelete: boolean }) {
       <div className={`${panelCard} ${panelHeader}`}>
         <h2 className="font-display text-xl font-bold">Customer orders</h2>
 
-        {/* U-UI2 sub-tabs strip - sticky, one at a time */}
-        <div className="sticky top-0 z-20 -mx-5 border-b border-line bg-white/95 px-5 backdrop-blur lg:-mx-8 lg:px-8">
-          <div
-            role="tablist"
-            aria-label="Order sub-tabs"
-            className="flex items-center gap-2 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {ORDER_SUBTABS.map((sub: OrderSubTab, _: number) => (
-              <button
-                key={sub}
-                role="tab"
-                aria-selected={subTab === sub}
-                aria-controls={`order-subpanel-${sub}`}
-                tabIndex={subTab === sub ? 0 : -1}
-                onClick={() => setSubTab(sub)}
-                className={`${tabBase} text-[10px] ${subTab === sub ? tabActive : tabInactive}`}
-              >
-                {sub}
-              </button>
-            ))}
-          </div>
-        </div>
+        <AdminSubTabs
+          items={ORDER_SUBTABS}
+          value={subTab}
+          onChange={setSubTab}
+          label="Order status"
+        />
 
         <label className="ml-auto text-sm font-bold text-slate-500">
           Search buyer

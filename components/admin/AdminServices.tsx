@@ -14,16 +14,15 @@ import {
   editorCardTitle,
   focusEditor,
   panelListSection,
-  panelId,
   panelTitle,
   PanelCard,
 } from "./admin-helpers";
-import { tabBase, tabActive, tabInactive } from "../../lib/styles";
+import AdminSubTabs from "./AdminSubTabs";
 
 type Props = { setMessage: (msg: string) => void; canDelete: boolean };
 
 // U-UI2 (2026-11-14): sub-tabs for Services tab — mirroring the 3D Products pattern.
-// Only one sub-tab is visible at a time, sub-tabs are sticky while scrolling.
+// Only one sub-tab is visible at a time; the strip scrolls with the panel.
 const SERVICES_SUBTABS = ["General", "Pricing", "Settings"] as const;
 type ServicesSubTab = (typeof SERVICES_SUBTABS)[number];
 
@@ -175,44 +174,74 @@ export default function AdminServices({ setMessage, canDelete }: Props) {
 
   const renderPricingContent = () => (
     <PanelCard>
-      <h2 className={panelTitle}>Service Pricing</h2>
-      {/* Pricing details would go here */}
-      <p className="text-sm text-slate-500">Service pricing sub-tab content</p>
+      <h2 className={panelTitle}>Service pricing</h2>
+      <p className="mt-1 text-xs text-slate-500">
+        Every service public price label, grouped by category.
+      </p>
+      {services.length === 0 ? (
+        <EmptyState className="mt-3">No services yet.</EmptyState>
+      ) : (
+        <ul className="mt-3 divide-y divide-line">
+          {services.map((s) => (
+            <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold">{s.name}</p>
+                <p className="text-xs text-slate-500">{s.category}</p>
+              </div>
+              <span className="shrink-0 text-sm font-black text-navy">
+                {s.priceLabel || "Request quote"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
     </PanelCard>
   );
 
-  const renderSettingsContent = () => (
-    <PanelCard>
-      <h2 className={panelTitle}>Service Settings</h2>
-      {/* Settings would go here */}
-      <p className="text-sm text-slate-500">Service settings sub-tab content</p>
-    </PanelCard>
-  );
+  const renderSettingsContent = () => {
+    const activeCount = services.filter((s) => s.active).length;
+    return (
+      <PanelCard>
+        <h2 className={panelTitle}>Service settings</h2>
+        <p className="mt-1 text-xs text-slate-500">
+          Visibility and category counts. Edit a service to change its details.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-line p-3">
+            <p className="text-xs font-black uppercase tracking-widest text-slate-500">Visible</p>
+            <p className="mt-1 text-2xl font-bold text-navy">
+              {activeCount} / {services.length}
+            </p>
+          </div>
+          <div className="rounded-xl border border-line p-3">
+            <p className="text-xs font-black uppercase tracking-widest text-slate-500">
+              Categories
+            </p>
+            <p className="mt-1 text-2xl font-bold text-navy">{categories.length}</p>
+          </div>
+        </div>
+        <ul className="mt-4 divide-y divide-line">
+          {categories.map((cat) => (
+            <li key={cat} className="flex items-center justify-between py-2 text-sm">
+              <span className="font-bold">{cat}</span>
+              <span className="text-slate-500">
+                {services.filter((s) => s.category === cat).length}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </PanelCard>
+    );
+  };
 
   return (
     <>
-      {/* U-UI2 sub-tabs strip - sticky, one at a time */}
-      <div className="sticky top-0 z-20 -mx-5 border-b border-line bg-white/95 px-5 backdrop-blur lg:-mx-8 lg:px-8">
-        <div
-          role="tablist"
-          aria-label="Services sub-tabs"
-          className="flex items-center gap-2 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {SERVICES_SUBTABS.map((sub: ServicesSubTab, _: number) => (
-            <button
-              key={sub}
-              role="tab"
-              aria-selected={subTab === sub}
-              aria-controls={`services-subpanel-${panelId(sub)}`}
-              tabIndex={subTab === sub ? 0 : -1}
-              onClick={() => setSubTab(sub)}
-              className={`${tabBase} text-[10px] ${subTab === sub ? tabActive : tabInactive}`}
-            >
-              {sub}
-            </button>
-          ))}
-        </div>
-      </div>
+      <AdminSubTabs
+        items={SERVICES_SUBTABS}
+        value={subTab}
+        onChange={setSubTab}
+        label="Service sections"
+      />
 
       <div className="mt-4 grid min-w-0 gap-4 xl:grid-cols-[1fr_1.3fr]">
         {subTab === "General" && (

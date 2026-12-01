@@ -37,10 +37,6 @@ import AdminPrint from "./admin/AdminPrint";
 
 import AdminProjectPackages from "./admin/AdminProjectPackages";
 
-import AdminServices from "./admin/AdminServices";
-
-import AdminJournal from "./admin/AdminJournal";
-
 import AdminContent from "./admin/AdminContent";
 
 import AdminUsers from "./admin/AdminUsers";
@@ -181,15 +177,10 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
         );
 
       case "Content":
-        return (
-          <>
-            <AdminServices setMessage={setMessage} canDelete={canDelete} />
-
-            <AdminJournal setMessage={setMessage} canDelete={canDelete} />
-
-            <AdminContent setMessage={setMessage} canDelete={canDelete} />
-          </>
-        );
+        // ONE panel at a time: AdminContent owns the Services / Journal /
+        // Content sub-tabs. Rendering those panels here too duplicated every
+        // section and made the sub-tab strip look decorative.
+        return <AdminContent setMessage={setMessage} canDelete={canDelete} />;
 
       case "Users":
         return (

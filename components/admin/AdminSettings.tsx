@@ -2,8 +2,8 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { inputClass } from "../../lib/styles";
-import { LoadingRow, PanelCard, SaveBar, editorCardTitle, panelId } from "./admin-helpers";
-import { tabBase, tabActive, tabInactive } from "../../lib/styles";
+import { LoadingRow, PanelCard, SaveBar, editorCardTitle } from "./admin-helpers";
+import AdminSubTabs from "./AdminSubTabs";
 
 type Props = { setMessage: (msg: string) => void; canDelete: boolean };
 
@@ -52,7 +52,7 @@ const SECTIONS = [
 ] as const;
 
 // U-UI2 (2026-11-14): sub-tabs for Settings tab — mirroring the 3D Products pattern.
-// Only one sub-tab is visible at a time, sub-tabs are sticky while scrolling.
+// Only one sub-tab is visible at a time; the strip scrolls with the panel.
 const SETTINGS_SUBTABS = ["Details", "Contact", "Social"] as const;
 type SettingsSubTab = (typeof SETTINGS_SUBTABS)[number];
 
@@ -101,52 +101,15 @@ export default function AdminSettings({ setMessage }: Props) {
 
   return (
     <>
-      {/* U-UI2 sub-tabs strip - sticky, one at a time */}
-      <div className="sticky top-0 z-20 -mx-5 border-b border-line bg-white/95 px-5 backdrop-blur lg:-mx-8 lg:px-8">
-        <div
-          role="tablist"
-          aria-label="Settings sub-tabs"
-          className="flex items-center gap-2 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {SETTINGS_SUBTABS.map((sub: SettingsSubTab, _: number) => (
-            <button
-              key={sub}
-              role="tab"
-              aria-selected={subTab === sub}
-              aria-controls={`settings-subpanel-${panelId(sub)}`}
-              tabIndex={subTab === sub ? 0 : -1}
-              onClick={() => setSubTab(sub)}
-              className={`${tabBase} text-[10px] ${subTab === sub ? tabActive : tabInactive}`}
-            >
-              {sub}
-            </button>
-          ))}
-        </div>
-      </div>
+      <AdminSubTabs
+        items={SETTINGS_SUBTABS}
+        value={subTab}
+        onChange={setSubTab}
+        label="Settings sections"
+      />
 
       {subTab === "Details" && (
         <div className="mt-4 space-y-4">
-          <div
-            className="flex flex-wrap gap-2"
-            role="group"
-            aria-label="Company information sections"
-          >
-            {SECTIONS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={false}
-                onClick={() => {}}
-                className={`min-h-[36px] rounded-full border px-4 text-xs font-black transition ${
-                  false
-                    ? "border-navy bg-navy text-white"
-                    : "border-line bg-white text-navy hover:border-navy"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
           <p className="text-xs text-slate-500">{SECTIONS.find((s) => s.id === "details")?.hint}</p>
           {!loaded ? (
             <LoadingRow className="mt-3" />
