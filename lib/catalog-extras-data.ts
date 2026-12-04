@@ -178,7 +178,7 @@ export const catalogModels: Product[] = [
 export const catalogPackages: Product[] = [
   {
     id: "4wd4m-basic",
-    name: "Wireless 4WD Car",
+    name: "4WD4M Car",
     category: "Robot Cars",
     price: 0,
     priceLabel: "Request quote",

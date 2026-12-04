@@ -23,7 +23,7 @@ if (!URL || !SVC) throw new Error("Missing NEXT_PUBLIC_SUPABASE_URL / SUPABASE_S
 const PROJECTS = [
   {
     id: "4wd4m-basic",
-    name: "Wireless 4WD Car",
+    name: "4WD4M Car",
     category: "Robot Cars",
     product_type: "Project package",
     inventory_type: "Catalog",

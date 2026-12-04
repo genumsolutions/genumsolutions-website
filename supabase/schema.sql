@@ -1019,7 +1019,7 @@ insert into public.products (
 ) values
 (
   '4wd4m-basic',
-  'Wireless 4WD Car',
+  '4WD4M Car',
   'Robot Cars', 'Project package', 'Catalog', 0, 'Request quote', 0,
   'Modular ESP32 4WD car. Bluetooth-SPP drive (4WD4M) plus a WiFi web-server + app drive (ESP_SER), an SH1106 OLED dashboard and a failsafe that stops the motors after 2 s of command silence. Wi-Fi provisioning happens over Bluetooth (WIFICFG).',
   '4WD car driven by the GENUM app, website or the car-served web page.',
