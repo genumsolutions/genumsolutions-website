@@ -89,7 +89,7 @@ export const PINNED_APP_VERSION = "5.0.1";
 export const androidApp: AppInfo = {
   version: PINNED_APP_VERSION,
   versionCode: 101,
-  sizeLabel: "41.8 MB",
+  sizeLabel: "41.9 MB",
   arch: "Android · 64-bit",
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.0.1.apk",
