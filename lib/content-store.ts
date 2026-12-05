@@ -1,5 +1,8 @@
 import { localProducts } from "./catalog-data";
-import { clampGallery } from "./image-budget";
+// Import the sharp-free budget module, not ./image-budget: every route and page
+// reads content-store, and a top-level `sharp` import there pulled the native
+// encoder (and both platform binaries) into all 88 server outputs (~21 MB each).
+import { clampGallery } from "./image-limits";
 import type { Product } from "./catalog";
 import { ROBOCAR_MODES as localRoBoModes, type RoboCarMode } from "./robo-car-catalog";
 import { createServiceClient, supabaseConfigured } from "./supabase/server";
