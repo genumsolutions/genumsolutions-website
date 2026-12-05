@@ -1,0 +1,88 @@
+# =====================================================================
+# Vercel deployment prune — keeps Hobby Function/Deployment Storage down.
+#
+# Vercel stores a complete copy of every Function bundle for every retained
+# deployment (per region). The Hobby plan includes 10 GB, so an active repo that
+# deploys on each push fills it: this project had 220 deployments in 28 days and
+# reached 75% before the 2026-12-05 cleanup.
+#
+# This keeps the newest N deployments (default 10) plus anything aliased, and
+# deletes the rest. Deleting a deployment frees its storage from the next day —
+# Vercel records each day's maximum, so the Usage percentage never drops
+# retroactively.
+#
+# Needs the repo secret VERCEL_TOKEN (Vercel -> Account Settings -> Tokens,
+# scoped to the genum-web team). Without it the job reports and exits cleanly
+# instead of failing every week.
+# =====================================================================
+name: Vercel prune
+
+on:
+  schedule:
+    # Weekly, Monday 03:17 UTC — off the hour so it is not queued behind the
+    # other jobs that fire at :00.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: "How many recent deployments to keep"
+        required: false
+        default: "10"
+      dry_run:
+        description: "List what would be deleted, delete nothing"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-prune
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    name: Prune old deployments
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check the token is configured
+        id: token
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::VERCEL_TOKEN is not set — skipping the prune. Add it under Settings -> Secrets and variables -> Actions."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prune
+        if: steps.token.outputs.ready == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          KEEP: ${{ github.event.inputs.keep || '10' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          case "$KEEP" in
+            ''|*[!0-9]*) KEEP=10 ;;
+          esac
+          echo "Keeping the newest $KEEP deployments (dry_run=$DRY_RUN)"
+          if [ "$DRY_RUN" = "true" ]; then
+            node scripts/vercel-prune-deployments.mjs --keep "$KEEP" | tee prune.txt
+          else
+            node scripts/vercel-prune-deployments.mjs --keep "$KEEP" --delete | tee prune.txt
+          fi
+          {
+            echo "### Vercel deployment prune"
+            echo '```'
+            cat prune.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
