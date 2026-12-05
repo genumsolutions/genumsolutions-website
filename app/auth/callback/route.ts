@@ -3,10 +3,11 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "../../../lib/supabase/server";
 import { enforceSingleSession } from "../../../lib/single-session";
 
-function redirectWithCookies(url: string) {
+async function redirectWithCookies(url: string) {
   const response = NextResponse.redirect(url);
   try {
-    for (const cookie of cookies().getAll()) response.cookies.set(cookie);
+    // Next 16: cookies() returns a promise.
+    for (const cookie of (await cookies()).getAll()) response.cookies.set(cookie);
   } catch {
     // Best effort: the redirect still happens.
   }

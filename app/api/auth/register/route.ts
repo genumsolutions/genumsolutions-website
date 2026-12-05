@@ -4,10 +4,11 @@ import { createClient, supabaseConfigured } from "../../../../lib/supabase/serve
 import { checkRateLimit, clientIp } from "../../../../lib/rate-limit";
 import { enforceSingleSession } from "../../../../lib/single-session";
 
-function jsonWithCookies(body: unknown, init?: Parameters<typeof NextResponse.json>[1]) {
+async function jsonWithCookies(body: unknown, init?: Parameters<typeof NextResponse.json>[1]) {
   const res = NextResponse.json(body, init);
   try {
-    for (const c of cookies().getAll()) res.cookies.set(c);
+    // Next 16: cookies() returns a promise.
+    for (const c of (await cookies()).getAll()) res.cookies.set(c);
   } catch {}
   return res;
 }

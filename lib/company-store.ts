@@ -91,5 +91,7 @@ export async function getCompany(): Promise<Company> {
 /** Purge the cached company info (call from an admin write path). */
 export async function invalidateCompanyCache(): Promise<void> {
   const { revalidateTag } = await import("next/cache");
-  revalidateTag("company-info");
+  // Next 16 requires a cache-life profile; expire:0 keeps the old immediate
+  // purge semantics this admin write path relied on.
+  revalidateTag("company-info", { expire: 0 });
 }

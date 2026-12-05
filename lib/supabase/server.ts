@@ -33,20 +33,22 @@ export function supabaseServiceConfigured() {
 // Cookie-bound client: enforces RLS for the signed-in user. Use in route handlers.
 export function createClient(): SupabaseClient {
   assertConfigured();
+  // Next 16: cookies() is async. Await it inside the adapter so this factory
+  // keeps its synchronous signature (55 call sites) while the Supabase client's
+  // own async methods do the waiting.
   const cookieStore = cookies();
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {
-        getAll() {
-          return cookieStore.getAll();
+        async getAll() {
+          return (await cookieStore).getAll();
         },
-        setAll(cookiesToSet: { name: string; value: string; options?: CookieOptions }[]) {
+        async setAll(cookiesToSet: { name: string; value: string; options?: CookieOptions }[]) {
           try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
+            const store = await cookieStore;
+            cookiesToSet.forEach(({ name, value, options }) => store.set(name, value, options));
           } catch {
             // Server Components cannot mutate cookies; middleware refreshes them instead.
           }

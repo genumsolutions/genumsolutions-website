@@ -38,7 +38,9 @@ function needsAuthRefresh(pathname: string) {
   return AUTH_PATHS.some((prefix) => pathname === prefix || pathname.startsWith(prefix + "/"));
 }
 
-export async function middleware(request: NextRequest) {
+// Next 16 renamed the middleware file convention to "proxy" (middleware.ts still
+// works but is deprecated); the exported function follows the file name.
+export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const { pathname } = request.nextUrl;

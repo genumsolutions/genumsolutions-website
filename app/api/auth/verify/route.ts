@@ -21,10 +21,11 @@ import { enforceSingleSession } from "../../../../lib/single-session";
 // configured: Supabase Free with the default sender refuses template edits, so
 // the default email stays link-only. The panel therefore offers "code or link"
 // and this endpoint accepts the code as soon as the template has one.
-function jsonWithCookies(body: unknown, init?: Parameters<typeof NextResponse.json>[1]) {
+async function jsonWithCookies(body: unknown, init?: Parameters<typeof NextResponse.json>[1]) {
   const res = NextResponse.json(body, init);
   try {
-    for (const c of cookies().getAll()) res.cookies.set(c);
+    // Next 16: cookies() returns a promise.
+    for (const c of (await cookies()).getAll()) res.cookies.set(c);
   } catch {}
   return res;
 }

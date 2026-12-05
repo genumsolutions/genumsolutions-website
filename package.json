@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "lint:check": "next lint --max-warnings 0",
+    "lint": "eslint app components lib proxy.ts",
+    "lint:check": "eslint app components lib proxy.ts --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -40,9 +40,9 @@
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.3",
     "lucide-react": "^1.34.0",
-    "next": "^14.2.35",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "web-vitals": "^6.2.0"
   },
   "devDependencies": {
@@ -51,8 +51,8 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.20",
-    "eslint": "^8.57.1",
-    "eslint-config-next": "^14.2.35",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
     "eslint-config-prettier": "^9.1.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.2",
@@ -67,6 +67,7 @@
     "vitest": "^4.1.11"
   },
   "overrides": {
+    "source-map-js": "^1.3.0",
     "next": {
       "postcss": "^8.4.49"
     },

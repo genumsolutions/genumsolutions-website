@@ -25,10 +25,11 @@ function counter() {
 
 // Canonical email + password sign-in. Returns the caller's role so the UI
 // can route admins to /admin and customers to /account.
-function jsonWithCookies(body: unknown, init?: Parameters<typeof NextResponse.json>[1]) {
+async function jsonWithCookies(body: unknown, init?: Parameters<typeof NextResponse.json>[1]) {
   const res = NextResponse.json(body, init);
   try {
-    for (const c of cookies().getAll()) res.cookies.set(c);
+    // Next 16: cookies() returns a promise.
+    for (const c of (await cookies()).getAll()) res.cookies.set(c);
   } catch {}
   return res;
 }

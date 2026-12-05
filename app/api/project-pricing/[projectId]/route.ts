@@ -19,8 +19,13 @@ export const fetchCache = "force-no-store";
  * Mirrors the shape of /api/print (public 3D print content) for parity.
  */
 
-export async function GET(_request: Request, { params }: { params: { projectId: string } }) {
-  const projectId = (params.projectId ?? "").trim();
+export async function GET(
+  _request: Request,
+  // Next 16: route params are a promise.
+  { params }: { params: Promise<{ projectId: string }> }
+) {
+  const { projectId: rawProjectId } = await params;
+  const projectId = (rawProjectId ?? "").trim();
   if (!projectId) return NextResponse.json({ error: "projectId is required." }, { status: 400 });
 
   try {

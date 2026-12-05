@@ -33,6 +33,9 @@ export default function Error({
           >
             Try again
           </button>
+          {/* Hard navigation on purpose: this boundary may have rendered because
+              the client router itself failed, so <Link> cannot be trusted here. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/products"
             className="rounded-full border border-line bg-white px-6 py-3 text-sm font-black text-ink transition hover:border-navy hover:text-navy"

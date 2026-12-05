@@ -45,6 +45,9 @@ export default function GlobalError({
               >
                 Try again
               </button>
+              {/* Hard navigation on purpose: a global failure means the router
+                  may be gone, so <Link> cannot be trusted here. */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
                 href="/"
                 className="rounded-full border border-line bg-white px-6 py-3.5 text-sm font-black text-ink transition hover:border-navy hover:text-navy"
