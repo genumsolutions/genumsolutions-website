@@ -71,10 +71,64 @@ async function listDeployments() {
   return all;
 }
 
+// The deployment objects carry an `alias` array, but Vercel leaves it empty for
+// this project, so the previous protection was a no-op. Read the real mapping
+// instead: project domains (the URLs that must keep working) joined with the
+// team aliases list, which records alias -> deploymentId.
+async function listDomains() {
+  const data = await api(`/v9/projects/${PROJECT}/domains?teamId=${TEAM}&limit=100`);
+  return (data.domains ?? []).map((d) => d.name).filter(Boolean);
+}
+
+async function listAliases() {
+  const all = [];
+  let until;
+  for (let page = 0; page < 100; page += 1) {
+    const q = new URLSearchParams({ projectId: PROJECT, teamId: TEAM, limit: "100" });
+    if (until) q.set("until", String(until));
+    const data = await api(`/v4/aliases?${q}`);
+    const batch = data.aliases ?? [];
+    all.push(...batch);
+    const next = data.pagination?.next;
+    if (!batch.length || !next || next === until) break;
+    until = next;
+  }
+  return all;
+}
+
 const deployments = await listDeployments();
-const protectedAliased = deployments.filter((d) => (d.alias?.length ?? 0) > 0).map((d) => d.uid);
-const keepSet = new Set(protectedAliased);
+const domains = await listDomains().catch((error) => {
+  console.warn(
+    `  could not read project domains (${error.message.slice(0, 80)}) — relying on aliases only`
+  );
+  return [];
+});
+const aliases = await listAliases();
+const domainSet = new Set(domains);
+
+// Protect a deployment when an alias pointing at it is either one of the
+// project's domains, or the main-branch alias. Dependabot/PR preview aliases are
+// deliberately not protected: they are disposable and would otherwise make
+// storage grow with every bot branch.
+const keepSet = new Set();
+const protectedNames = [];
+for (const alias of aliases) {
+  const name = alias.alias ?? "";
+  if (!alias.deploymentId) continue;
+  const isDomain = domainSet.has(name);
+  const isMainBranch = /-git-main-/.test(name);
+  if (isDomain || isMainBranch) {
+    keepSet.add(alias.deploymentId);
+    protectedNames.push(`${name} -> ${alias.deploymentId}`);
+  }
+}
+// Belt and braces: keep whatever the deployment objects themselves report as
+// aliased, in case a future API version starts populating that field.
+for (const d of deployments) if ((d.alias?.length ?? 0) > 0) keepSet.add(d.uid);
+
 const byAge = [...deployments].sort((a, b) => b.created - a.created);
+const existingIds = new Set(deployments.map((d) => d.uid));
+const staleAliases = [...keepSet].filter((uid) => !existingIds.has(uid));
 
 // Keep the newest N regardless of target, plus the newest N production
 // deployments so a rollback target remains.
@@ -83,11 +137,16 @@ const production = byAge.filter((d) => d.target === "production");
 for (const d of production.slice(0, keep)) keepSet.add(d.uid);
 
 const doomed = deployments.filter((d) => !keepSet.has(d.uid));
+const protectedLive = [...keepSet].filter((uid) => existingIds.has(uid)).length;
 
 console.log(`project ${PROJECT}`);
 console.log(`deployments: ${deployments.length} (${production.length} production)`);
-console.log(`aliased (never deleted): ${protectedAliased.length}`);
-console.log(`keeping: ${keepSet.size}   deleting: ${doomed.length}`);
+console.log(`domains: ${domains.length ? domains.join(", ") : "none returned"}`);
+console.log(`aliases: ${aliases.length}    protected from aliases: ${protectedNames.length}`);
+for (const line of protectedNames) console.log(`  keep ${line}`);
+if (staleAliases.length)
+  console.log(`  (${staleAliases.length} alias target(s) no longer exist — nothing to protect)`);
+console.log(`keeping: ${keepSet.size} (${protectedLive} still exist)   deleting: ${doomed.length}`);
 if (deployments.length) {
   const span = (ms) => new Date(ms).toISOString().slice(0, 10);
   console.log(`date span: ${span(byAge.at(-1).created)} -> ${span(byAge[0].created)}`);
