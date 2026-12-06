@@ -333,6 +333,33 @@ export default function AppDownloadClient({ company }: { company: Company }) {
                         <p className="text-xs text-slate-500">
                           v{app.version} · {app.description}
                         </p>
+                        {app.key !== "android" && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const selected = appsMap[app.key]!;
+                              setAppInfo({
+                                version: selected.version,
+                                versionCode: selected.versionCode,
+                                sizeLabel: selected.sizeLabel,
+                                arch: selected.arch,
+                                apkUrl: selected.apkUrl,
+                                latestApkUrl: selected.latestApkUrl,
+                                releaseUrl: selected.releaseUrl,
+                                appsPagePath: selected.appsPagePath ?? "",
+                                notes: selected.notes ?? "",
+                                updatedAt: selected.updatedAt ?? "",
+                                minAndroid: selected.minAndroid ?? "",
+                                packageId: selected.packageId ?? "",
+                              });
+                              // Auto-download the APK
+                              window.location.href = selected.apkUrl;
+                            }}
+                            className="inline-flex h-10 items-center gap-2 rounded-full bg-navy px-4 text-xs font-bold text-white shadow-sm hover:bg-navy-dark transition"
+                          >
+                            Download v{app.version}
+                          </button>
+                        )}
                       </div>
                     ))}
                   </div>
