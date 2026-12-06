@@ -37,7 +37,7 @@ export async function POST(request: Request) {
       { status: 500 }
     );
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
+  const siteUrl = process.env.SITE_URL || "";
   const baseUrl = process.env.KHALTI_BASE_URL || "https://a.khalti.com/api/v2";
   try {
     // Amounts are in paisa (1 NPR = 100 paisa).

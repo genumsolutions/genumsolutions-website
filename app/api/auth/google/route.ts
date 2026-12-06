@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
   try {
     // Prefer the public site URL when set (Vercel preview/proxy hosts can
     // otherwise produce an internal origin); fall back to request origin.
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+    const siteUrl = process.env.SITE_URL?.replace(/\/$/, "");
     let callbackOrigin = origin;
     if (siteUrl) {
       try {

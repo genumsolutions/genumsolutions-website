@@ -33,7 +33,7 @@ export type Company = {
 export const company: Company = {
   name: "GENUM SOLUTIONS PVT. LTD.",
   shortName: "GENUM SOLUTIONS",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: process.env.SITE_URL || "http://localhost:3000",
   address: "Shringhkhala Galli-32, Kathmandu, Nepal",
   city: "Kathmandu",
   country: "NP",
@@ -233,16 +233,6 @@ export const remoteApp: AppInfo = {
   notes: "v5.1.0 — remote control, device connection, control panel, robot profiles, fleet admin — shop/catalog removed.",
   updatedAt: "2026-12-06T00:00:00.000Z",
 };
-
-/**
- * Legacy refresh helper (kept for compatibility). Returns the same pinned
- * build and keeps the module-level `androidApp` in sync for existing callers.
- */
-export async function refreshAndroidAppInfo(): Promise<AppInfo> {
-  const live = await getLiveAppInfo();
-  Object.assign(androidApp, live);
-  return live;
-}
 
 /**
  * Legacy refresh helper (kept for compatibility). Returns the same pinned

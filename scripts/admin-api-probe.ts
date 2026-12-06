@@ -8,7 +8,7 @@
  * actually exposes.
  *
  * To probe the published Vercel site instead, set:
- *   PROBE_VERCEL=1 NEXT_PUBLIC_SITE_URL=https://genumsolutions-website.vercel.app \
+ *   PROBE_VERCEL=1 SITE_URL=https://genumsolutions-website.vercel.app \
  *     NEXT_PUBLIC_SUPABASE_ANON_KEY=... SUPABASE_SERVICE_ROLE_KEY=... \
  *     npx tsx scripts/admin-api-probe.ts
  *
@@ -69,7 +69,7 @@ async function probe(
   return { ok: false, status: res.status, text: text };
 }
 
-const productionBaseUrl = env("NEXT_PUBLIC_SITE_URL", "https://genumsolutions-website.vercel.app");
+const productionBaseUrl = env("SITE_URL", "https://genumsolutions-website.vercel.app");
 const productionBase = productionBaseUrl.replace(/\/?$/, "");
 
 const endpoints = [
@@ -113,7 +113,7 @@ async function run() {
       VERCEL: process.env.VERCEL,
       PROBE_VERCEL: process.env.PROBE_VERCEL,
       NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
-      NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+      SITE_URL: process.env.SITE_URL,
     };
     console.log("--- runtime env ---", JSON.stringify(env));
   }

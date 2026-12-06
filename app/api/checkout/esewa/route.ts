@@ -47,7 +47,7 @@ export async function POST(request: Request) {
       { status: 500 }
     );
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "";
+  const siteUrl = process.env.SITE_URL || "";
   const baseUrl = process.env.ESEWA_BASE_URL || "https://uat.esewa.com.np";
   const productCode = process.env.ESEWA_PRODUCT_CODE || "EPAYTEST";
 

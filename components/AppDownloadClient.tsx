@@ -227,7 +227,7 @@ export default function AppDownloadClient() {
   ];
 
   return (
-    <>&nbsp;</>
+    <>
       <section className="grid-paper border-b border-line">
         <div className="mx-auto max-w-7xl px-5 py-10 sm:py-16 lg:px-8 lg:py-20">
           <p className="text-xs font-black uppercase tracking-[.24em] text-navy">Android app</p>

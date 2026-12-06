@@ -19,7 +19,7 @@ jobs:
     env:
       # Preview builds some pages with Supabase reachability; provide a fake
       # but well-formed value so static rendering does not short-circuit.
-      NEXT_PUBLIC_SITE_URL: https://genumsolutions-website.vercel.app
+      SITE_URL: https://genumsolutions-website.vercel.app
       NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
       SUPABASE_SERVICE_ROLE_KEY: placeholder-service-role-key
@@ -58,7 +58,7 @@ jobs:
     permissions:
       contents: read
     env:
-      NEXT_PUBLIC_SITE_URL: https://genumsolutions-website.vercel.app
+      SITE_URL: https://genumsolutions-website.vercel.app
       NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
       SUPABASE_SERVICE_ROLE_KEY: placeholder-service-role-key

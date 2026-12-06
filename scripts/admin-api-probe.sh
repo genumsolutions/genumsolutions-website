@@ -35,9 +35,9 @@ ENDPOINTS=(
 # run the script twice: once normally (Supabase host) and once with
 # PROBE_VERCEL=1 (published Vercel site).
 if [ "${PROBE_VERCEL:-}" = "1" ]; then
-  SITE="${NEXT_PUBLIC_SITE_URL:-}"
+  SITE="${SITE_URL:-}"
   if [ -z "$SITE" ]; then
-    echo "admin-api-probe: PROBE_VERCEL=1 but NEXT_PUBLIC_SITE_URL is empty." >&2
+    echo "admin-api-probe: PROBE_VERCEL=1 but SITE_URL is empty." >&2
     exit 2
   fi
   echo "admin-api-probe: probing ${SITE} with published admin REST endpoints (PROBE_VERCEL=1)"
