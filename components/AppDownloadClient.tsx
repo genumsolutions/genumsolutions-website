@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+
 import Link from "next/link";
 import {
   Check,
@@ -12,14 +13,7 @@ import {
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
-import {
-  androidApp,
-  refreshAndroidAppInfo,
-  type AppInfo,
-  type Company,
-  shopApp,
-  remoteApp,
-} from "../lib/company";
+import { androidApp, type AppInfo, type Company, shopApp, remoteApp } from "../lib/company";
 
 /** Format the release date as a FIXED string via UTC getters. */
 function formatReleaseDateUtc(iso: string): string {
@@ -67,30 +61,8 @@ function useAppInfo(
     packageId: initial?.packageId ?? "",
   }));
 
-  useEffect(() => {
-    let active = true;
-    refreshAndroidAppInfo().then((info) => {
-      if (active) {
-        setAppInfo((prev) => ({
-          ...prev,
-          version: info.version,
-          versionCode: info.versionCode,
-          sizeLabel: info.sizeLabel,
-          arch: info.arch,
-          apkUrl: info.apkUrl,
-          latestApkUrl: info.latestApkUrl,
-          releaseUrl: info.releaseUrl,
-          notes: info.notes,
-          updatedAt: info.updatedAt,
-          minAndroid: info.minAndroid,
-          packageId: info.packageId,
-        }));
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
+  // refreshAndroidAppInfo useEffect removed - it was overwriting app selector changes.
+  // Pinned data from company.ts is the source of truth; use selector to switch.
 
   return [appInfo, setAppInfo];
 }
@@ -105,44 +77,22 @@ export default function AppDownloadClient({ company }: { company: Company }) {
     checked: false,
   });
 
-  // Every rendered value (version, size, arch, download URL) comes from this state.
-  // `initial` is the SSR-rendered pinned 3.4.3 build from the /app server component,
-  // so the first paint is already correct. When absent (legacy callers, offline),
-  // seed from the bundled fallback and refresh from the same pinned values on mount.
-
+  // Fetch session from API on mount
   useEffect(() => {
-    let active = true;
-    refreshAndroidAppInfo().then((info) => {
-      if (active) {
-        // Update all three app infos when the pinned build refreshes
-        setAppInfo((prev) => ({
-          ...prev,
-          version: info.version,
-          versionCode: info.versionCode,
-          sizeLabel: info.sizeLabel,
-          arch: info.arch,
-          apkUrl: info.apkUrl,
-          latestApkUrl: info.latestApkUrl,
-          releaseUrl: info.releaseUrl,
-          notes: info.notes,
-          updatedAt: info.updatedAt,
-          minAndroid: info.minAndroid,
-          packageId: info.packageId,
-        }));
-      }
-    });
     fetch("/api/auth/session")
       .then((response) => response.json())
       .then((data) => {
-        if (active) setSession({ signedIn: Boolean(data.user), checked: true });
+        setSession({ signedIn: Boolean(data.user), checked: true });
       })
       .catch(() => {
-        if (active) setSession({ signedIn: false, checked: true });
+        setSession({ signedIn: false, checked: true });
       });
-    return () => {
-      active = false;
-    };
   }, []);
+
+  // Every rendered value (version, size, arch, download URL) comes from this state.
+  // `initial` is the SSR-rendered pinned build from the /app server component,
+  // so the first paint is already correct. When absent (legacy callers, offline),
+  // seed from the bundled fallback.
 
   const steps = [
     {
@@ -178,6 +128,13 @@ export default function AppDownloadClient({ company }: { company: Company }) {
   }
 
   // App selector data
+  // Map app key to full AppInfo for easy lookup
+  const appsMap: Record<string, AppInfo> = {
+    android: androidApp,
+    shop: shopApp,
+    remote: remoteApp,
+  };
+
   const apps = [
     {
       key: "android" as const,
@@ -341,58 +298,22 @@ export default function AppDownloadClient({ company }: { company: Company }) {
                         className="rounded-2xl border border-line bg-white p-4 shadow-sm cursor-pointer hover:border-navy transition"
                         onClick={() => {
                           // Update appInfo to the selected app
-                          setAppInfo((prev) => ({
-                            ...prev,
-                            version: app.version,
-                            versionCode:
-                              app.key === "android"
-                                ? appInfo.versionCode
-                                : app.key === "shop"
-                                  ? shopApp.versionCode
-                                  : remoteApp.versionCode,
-                            sizeLabel:
-                              app.key === "android"
-                                ? appInfo.sizeLabel
-                                : app.key === "shop"
-                                  ? shopApp.sizeLabel
-                                  : remoteApp.sizeLabel,
-                            arch:
-                              app.key === "android"
-                                ? appInfo.arch
-                                : app.key === "shop"
-                                  ? shopApp.arch
-                                  : remoteApp.arch,
-                            apkUrl:
-                              app.key === "android"
-                                ? appInfo.apkUrl
-                                : app.key === "shop"
-                                  ? shopApp.apkUrl
-                                  : remoteApp.apkUrl,
-                            packageId:
-                              app.key === "android"
-                                ? appInfo.packageId
-                                : app.key === "shop"
-                                  ? shopApp.packageId
-                                  : remoteApp.packageId,
-                            minAndroid:
-                              app.key === "android"
-                                ? appInfo.minAndroid
-                                : app.key === "shop"
-                                  ? shopApp.minAndroid
-                                  : remoteApp.minAndroid,
-                            notes:
-                              app.key === "android"
-                                ? appInfo.notes
-                                : app.key === "shop"
-                                  ? shopApp.notes
-                                  : remoteApp.notes,
-                            updatedAt:
-                              app.key === "android"
-                                ? appInfo.updatedAt
-                                : app.key === "shop"
-                                  ? shopApp.updatedAt
-                                  : remoteApp.updatedAt,
-                          }));
+                          // Switch to the selected app's pinned data from company.ts
+                          const selected = appsMap[app.key]!;
+                          setAppInfo({
+                            version: selected.version,
+                            versionCode: selected.versionCode,
+                            sizeLabel: selected.sizeLabel,
+                            arch: selected.arch,
+                            apkUrl: selected.apkUrl,
+                            latestApkUrl: selected.latestApkUrl,
+                            releaseUrl: selected.releaseUrl,
+                            appsPagePath: selected.appsPagePath ?? "",
+                            notes: selected.notes ?? "",
+                            updatedAt: selected.updatedAt ?? "",
+                            minAndroid: selected.minAndroid ?? "",
+                            packageId: selected.packageId ?? "",
+                          });
                         }}
                       >
                         <div className="flex items-center gap-2 mb-2">
