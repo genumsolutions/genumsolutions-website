@@ -43,7 +43,9 @@ function formatReleaseDateUtc(iso: string): string {
 }
 
 /** Return the app info to display based on the selected app key. */
-function useAppInfo(key: "android" | "shop" | "remote"): [AppInfo, React.Dispatch<React.SetStateAction<AppInfo>>] {
+function useAppInfo(
+  key: "android" | "shop" | "remote"
+): [AppInfo, React.Dispatch<React.SetStateAction<AppInfo>>] {
   const appMap: Record<string, AppInfo> = {
     android: androidApp,
     shop: shopApp,
@@ -93,11 +95,7 @@ function useAppInfo(key: "android" | "shop" | "remote"): [AppInfo, React.Dispatc
   return [appInfo, setAppInfo];
 }
 
-export default function AppDownloadClient({
-  company,
-}: {
-  company: Company;
-}) {
+export default function AppDownloadClient({ company }: { company: Company }) {
   const selectedKey = "android"; // default to original app
   const [appInfo, setAppInfo] = useAppInfo(selectedKey);
 
@@ -150,8 +148,7 @@ export default function AppDownloadClient({
     {
       title: "Sign in",
       icon: ShieldCheck,
-      body:
-        "Create a free account or sign in — the download is reserved for registered users so every install maps to a tracked GENUM profile.",
+      body: "Create a free account or sign in — the download is reserved for registered users so every install maps to a tracked GENUM profile.",
     },
     {
       title: "Download the APK",
@@ -161,14 +158,12 @@ export default function AppDownloadClient({
     {
       title: "Allow unknown sources",
       icon: Settings2,
-      body:
-        'When your phone asks, allow installation from your browser or from "Unknown sources". You can turn this off again after installing.',
+      body: 'When your phone asks, allow installation from your browser or from "Unknown sources". You can turn this off again after installing.',
     },
     {
       title: "Install & open",
       icon: Smartphone,
-      body:
-        "Open the downloaded file, confirm the install, and sign in once. The app remembers your session across tools on the same device.",
+      body: "Open the downloaded file, confirm the install, and sign in once. The app remembers your session across tools on the same device.",
     },
   ];
 
@@ -188,8 +183,7 @@ export default function AppDownloadClient({
       key: "android" as const,
       name: "GENUM Solutions (original)",
       version: appInfo.version,
-      description:
-        "Full featured: browse, orders, tools, remote control, device management",
+      description: "Full featured: browse, orders, tools, remote control, device management",
     },
     {
       key: "shop" as const,
@@ -230,7 +224,9 @@ export default function AppDownloadClient({
               <div>
                 <h2 className="font-display text-xl font-bold text-ink">Download for Android</h2>
                 <p className="mt-2 text-sm leading-6 text-muted">
-                  Direct APK download for <strong>registered users</strong> — sign in (or create a free account) and the download unlocks. Your phone may warn about unknown sources because the app isn't on Google Play yet; that's expected.
+                  Direct APK download for <strong>registered users</strong> — sign in (or create a
+                  free account) and the download unlocks. Your phone may warn about unknown sources
+                  because the app isn&apos;t on Google Play yet; that&apos;s expected.
                 </p>
                 <ul className="mt-4 space-y-2 text-sm text-slate-600">
                   <li className="flex items-center gap-2">
@@ -248,9 +244,9 @@ export default function AppDownloadClient({
                   <li className="flex items-start gap-2">
                     <Check size={16} className="mt-0.5 shrink-0 text-navy" aria-hidden="true" />{" "}
                     <span>
-                      If Android says "App not installed", you already have a different GENUM build
-                      on the phone. Uninstall it once, then install this file —
-                      Android does not allow downgrades. Your cloud data returns when you sign in.
+                      If Android says &quot;App not installed&quot;, you already have a different
+                      GENUM build on the phone. Uninstall it once, then install this file — Android
+                      does not allow downgrades. Your cloud data returns when you sign in.
                     </span>
                   </li>
                 </ul>
@@ -273,17 +269,13 @@ export default function AppDownloadClient({
                     <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
                       Requires
                     </dt>
-                    <dd className="mt-0.5 font-semibold text-ink">
-                      Android {appInfo.minAndroid}
-                    </dd>
+                    <dd className="mt-0.5 font-semibold text-ink">Android {appInfo.minAndroid}</dd>
                   </div>
                   <div>
                     <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
                       Package
                     </dt>
-                    <dd className="mt-0.5 font-mono text-xs text-ink">
-                      {appInfo.packageId}
-                    </dd>
+                    <dd className="mt-0.5 font-mono text-xs text-ink">{appInfo.packageId}</dd>
                   </div>
                 </dl>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -294,8 +286,7 @@ export default function AppDownloadClient({
                         download
                         className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-sm font-black text-white shadow-sm transition hover:bg-navy-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                       >
-                        <Download size={16} aria-hidden="true" />{" "}
-                        Download v{appInfo.version}
+                        <Download size={16} aria-hidden="true" /> Download v{appInfo.version}
                       </a>
                       <button
                         type="button"
@@ -353,22 +344,24 @@ export default function AppDownloadClient({
                           setAppInfo((prev) => ({
                             ...prev,
                             version: app.version,
-                            versionCode: app.key === "android"
-                              ? appInfo.versionCode
-                              : app.key === "shop"
-                                ? shopApp.versionCode
-                                : remoteApp.versionCode,
+                            versionCode:
+                              app.key === "android"
+                                ? appInfo.versionCode
+                                : app.key === "shop"
+                                  ? shopApp.versionCode
+                                  : remoteApp.versionCode,
                             sizeLabel:
                               app.key === "android"
                                 ? appInfo.sizeLabel
                                 : app.key === "shop"
                                   ? shopApp.sizeLabel
                                   : remoteApp.sizeLabel,
-                            arch: app.key === "android"
-                              ? appInfo.arch
-                              : app.key === "shop"
-                                ? shopApp.arch
-                                : remoteApp.arch,
+                            arch:
+                              app.key === "android"
+                                ? appInfo.arch
+                                : app.key === "shop"
+                                  ? shopApp.arch
+                                  : remoteApp.arch,
                             apkUrl:
                               app.key === "android"
                                 ? appInfo.apkUrl
@@ -405,16 +398,16 @@ export default function AppDownloadClient({
                         <div className="flex items-center gap-2 mb-2">
                           <Smartphone
                             size={20}
-                            className={app.key === "android"
-                              ? "text-navy"
-                              : app.key === "shop"
-                                ? "text-slate-600"
-                                : "text-slate-600"}
+                            className={
+                              app.key === "android"
+                                ? "text-navy"
+                                : app.key === "shop"
+                                  ? "text-slate-600"
+                                  : "text-slate-600"
+                            }
                             aria-hidden="true"
                           />{" "}
-                          <span className="font-medium">
-                            {app.name}
-                          </span>
+                          <span className="font-medium">{app.name}</span>
                         </div>
                         <p className="text-xs text-slate-500">
                           v{app.version} · {app.description}
@@ -444,22 +437,15 @@ export default function AppDownloadClient({
                   <step.icon size={20} className="text-navy" aria-hidden="true" />
                   <span className="text-3xl font-black text-mist/80">{i + 1}</span>
                 </div>
-                <h3 className="mt-4 font-display text-base font-bold text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-muted">
-                  {step.body}
-                </p>
+                <h3 className="mt-4 font-display text-base font-bold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{step.body}</p>
               </div>
             ))}
           </div>
 
           <p className="mt-8 text-sm leading-6 text-muted">
             Need a hand? Contact us at{" "}
-            <a
-              href={`mailto:${company.email}`}
-              className="font-bold text-navy hover:underline"
-            >
+            <a href={`mailto:${company.email}`} className="font-bold text-navy hover:underline">
               {company.email}
             </a>
             or call{" "}
@@ -475,4 +461,4 @@ export default function AppDownloadClient({
       </section>
     </>
   );
-}
+}
