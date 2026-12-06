@@ -68,7 +68,7 @@ function useAppInfo(
 }
 
 export default function AppDownloadClient({ company }: { company: Company }) {
-  const selectedKey = "android"; // default to original app
+  const selectedKey = "shop"; // default to shop app (latest version)
   const [appInfo, setAppInfo] = useAppInfo(selectedKey);
 
   const [copied, setCopied] = useState(false);
