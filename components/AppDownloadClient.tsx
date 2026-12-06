@@ -248,8 +248,8 @@ export default function AppDownloadClient({
                   <li className="flex items-start gap-2">
                     <Check size={16} className="mt-0.5 shrink-0 text-navy" aria-hidden="true" />{" "}
                     <span>
-                      If Android says "App not installed", you already have a newer GENUM build
-                      (4.0.x) on the phone. Uninstall it once, then install this 3.4.3 file —
+                      If Android says "App not installed", you already have a different GENUM build
+                      on the phone. Uninstall it once, then install this file —
                       Android does not allow downgrades. Your cloud data returns when you sign in.
                     </span>
                   </li>
@@ -375,6 +375,30 @@ export default function AppDownloadClient({
                                 : app.key === "shop"
                                   ? shopApp.apkUrl
                                   : remoteApp.apkUrl,
+                            packageId:
+                              app.key === "android"
+                                ? appInfo.packageId
+                                : app.key === "shop"
+                                  ? shopApp.packageId
+                                  : remoteApp.packageId,
+                            minAndroid:
+                              app.key === "android"
+                                ? appInfo.minAndroid
+                                : app.key === "shop"
+                                  ? shopApp.minAndroid
+                                  : remoteApp.minAndroid,
+                            notes:
+                              app.key === "android"
+                                ? appInfo.notes
+                                : app.key === "shop"
+                                  ? shopApp.notes
+                                  : remoteApp.notes,
+                            updatedAt:
+                              app.key === "android"
+                                ? appInfo.updatedAt
+                                : app.key === "shop"
+                                  ? shopApp.updatedAt
+                                  : remoteApp.updatedAt,
                           }));
                         }}
                       >
