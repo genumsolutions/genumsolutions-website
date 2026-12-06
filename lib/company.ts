@@ -84,24 +84,25 @@ export type AppInfo = {
  * is still not consulted here; do not let it overwrite this page. If the pin ever
  * moved, update PINNED_VERSION in scripts/sync-app-fallback.mjs too.
  */
-export const PINNED_APP_VERSION = "5.0.1";
+export const PINNED_APP_VERSION = "5.1.0";
 
 export const androidApp: AppInfo = {
   version: PINNED_APP_VERSION,
-  versionCode: 101,
-  sizeLabel: "41.9 MB",
+  versionCode: 102,
+  sizeLabel: "~50 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.0.1.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.1.0.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.0.1.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.1.0.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json",
   appsPagePath: "/app",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
-  notes: "v5.0.1 — native UI, native auth, shared Supabase data, in-app updates.",
-  updatedAt: "2026-11-30T14:37:36.511Z",
+  notes:
+    "v5.1.0 — storefront catalogue, cart, checkout, orders, printing, projects, services — remote control removed.",
+  updatedAt: "2026-12-06T00:00:00.000Z",
 };
 
 /**
@@ -209,7 +210,8 @@ export const shopApp: AppInfo = {
   appsPagePath: "/shop",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
-  notes: "v5.1.0 — storefront catalogue, cart, checkout, orders, printing, projects, services — remote control removed.",
+  notes:
+    "v5.1.0 — storefront catalogue, cart, checkout, orders, printing, projects, services — remote control removed.",
   updatedAt: "2026-12-06T00:00:00.000Z",
 };
 
@@ -230,7 +232,8 @@ export const remoteApp: AppInfo = {
   appsPagePath: "/remote",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
-  notes: "v5.1.0 — remote control, device connection, control panel, robot profiles, fleet admin — shop/catalog removed.",
+  notes:
+    "v5.1.0 — remote control, device connection, control panel, robot profiles, fleet admin — shop/catalog removed.",
   updatedAt: "2026-12-06T00:00:00.000Z",
 };
 
