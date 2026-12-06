@@ -43,7 +43,7 @@ function formatReleaseDateUtc(iso: string): string {
 }
 
 /** Return the app info to display based on the selected app key. */
-function useAppInfo(key: keyof typeof androidApp & keyof typeof shopApp & keyof typeof remoteApp): AppInfo {
+function useAppInfo(key: "android" | "shop" | "remote"): [AppInfo, React.Dispatch<React.SetStateAction<AppInfo>>] {
   const appMap: Record<string, AppInfo> = {
     android: androidApp,
     shop: shopApp,
@@ -58,6 +58,7 @@ function useAppInfo(key: keyof typeof androidApp & keyof typeof shopApp & keyof 
     apkUrl: initial?.apkUrl ?? "",
     latestApkUrl: initial?.latestApkUrl ?? "",
     releaseUrl: initial?.releaseUrl ?? "",
+    appsPagePath: initial?.appsPagePath ?? "",
     notes: initial?.notes ?? "",
     updatedAt: initial?.updatedAt ?? "",
     minAndroid: initial?.minAndroid ?? "",
@@ -89,36 +90,16 @@ function useAppInfo(key: keyof typeof androidApp & keyof typeof shopApp & keyof 
     };
   }, []);
 
-  return appInfo;
+  return [appInfo, setAppInfo];
 }
 
-export default function AppDownloadClient() {
-  const company = await new Promise<Company>((resolve) => {
-    // Read from the bundled fallback; the DB-first read lives in lib/company-store.ts
-    resolve({
-      name: "GENUM SOLUTIONS PVT. LTD.",
-      shortName: "GENUM SOLUTIONS",
-      url: "http://localhost:3000",
-      address: "Shringhkhala Galli-32, Kathmandu, Nepal",
-      city: "Kathmandu",
-      country: "NP",
-      email: "genumsolutions@gmail.com",
-      phone: "+977 9861842552",
-      pan: "623676190",
-      vatLabel: "PAN registered",
-      description:
-        "Robotics, electronics, 3D printing, AI, IoT, digital products, and practical technology training from Kathmandu, Nepal.",
-      whatsappNumber: "9779861842552",
-      facebookUrl: "",
-      instagramUrl: "",
-      tiktokUrl: "",
-      linkedinUrl: "",
-      youtubeUrl: "",
-    });
-  });
-
+export default function AppDownloadClient({
+  company,
+}: {
+  company: Company;
+}) {
   const selectedKey = "android"; // default to original app
-  const appInfo = useAppInfo(selectedKey as keyof AppInfo);
+  const [appInfo, setAppInfo] = useAppInfo(selectedKey);
 
   const [copied, setCopied] = useState(false);
   const [session, setSession] = useState<{ signedIn: boolean; checked: boolean }>({
@@ -325,7 +306,7 @@ export default function AppDownloadClient() {
                           <Check size={16} aria-hidden="true" />
                         ) : (
                           <Copy size={16} aria-hidden="true" />
-                        }
+                        )}
                         {copied ? "Link copied" : "Copy direct link"}
                       </button>
                     </>
