@@ -5,9 +5,9 @@ import { getCompany } from "../../lib/company-store";
 import { getLiveAppInfo } from "../../lib/company";
 
 export const metadata: Metadata = {
-  title: "Android App",
+  title: "Android App - GENUM Solutions",
   description:
-    "Download the GENUM Solutions Android app for browsing, orders, tools, and Robo Car device controls.",
+    "Download GENUM Solutions Android apps: original (browsing, orders, tools, remote control), Shop (catalogue, cart, checkout, orders, printing, projects, services), or Remote (device connection, control panel, robot profiles, fleet admin).",
 };
 
 export const dynamic = "force-dynamic";

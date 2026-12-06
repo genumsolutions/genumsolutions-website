@@ -193,6 +193,58 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
 }
 
 /**
+ * Shop app info pinned to the shop repo release (5.1.0, build 102).
+ */
+export const shopApp: AppInfo = {
+  version: "5.1.0",
+  versionCode: 102,
+  sizeLabel: "~50 MB",
+  arch: "Android · 64-bit",
+  apkUrl:
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.1.0.apk",
+  latestApkUrl:
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.1.0.apk",
+  releaseUrl:
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-shop-release.json",
+  appsPagePath: "/shop",
+  minAndroid: "7.0+",
+  packageId: "com.genumsolutions.shop",
+  notes: "v5.1.0 — storefront catalogue, cart, checkout, orders, printing, projects, services — remote control removed.",
+  updatedAt: "2026-12-06T00:00:00.000Z",
+};
+
+/**
+ * Remote app info pinned to the remote repo release (latest from origin/main).
+ */
+export const remoteApp: AppInfo = {
+  version: "5.1.0",
+  versionCode: 102,
+  sizeLabel: "~55 MB",
+  arch: "Android · 64-bit",
+  apkUrl:
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.1.0.apk",
+  latestApkUrl:
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.1.0.apk",
+  releaseUrl:
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-remote-release.json",
+  appsPagePath: "/remote",
+  minAndroid: "7.0+",
+  packageId: "com.genumsolutions.remote",
+  notes: "v5.1.0 — remote control, device connection, control panel, robot profiles, fleet admin — shop/catalog removed.",
+  updatedAt: "2026-12-06T00:00:00.000Z",
+};
+
+/**
+ * Legacy refresh helper (kept for compatibility). Returns the same pinned
+ * build and keeps the module-level `androidApp` in sync for existing callers.
+ */
+export async function refreshAndroidAppInfo(): Promise<AppInfo> {
+  const live = await getLiveAppInfo();
+  Object.assign(androidApp, live);
+  return live;
+}
+
+/**
  * Legacy refresh helper (kept for compatibility). Returns the same pinned
  * build and keeps the module-level `androidApp` in sync for existing callers.
  */

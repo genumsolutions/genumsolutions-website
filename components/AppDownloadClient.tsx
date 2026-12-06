@@ -12,16 +12,16 @@ import {
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
-import { androidApp, refreshAndroidAppInfo, type AppInfo, type Company } from "../lib/company";
+import {
+  androidApp,
+  refreshAndroidAppInfo,
+  type AppInfo,
+  type Company,
+  shopApp,
+  remoteApp,
+} from "../lib/company";
 
-/**
- * Hydration-safe (2026-09-27): format the release date as a FIXED string via
- * UTC getters. `toLocaleDateString` during SSR made the server HTML depend on
- * the server's TZ/ICU while the client re-rendered with the device's — the
- * text mismatch tripped React #418/#423/#425 on /app in the 60-load ux-audit.
- * A pure UTC formatter renders identically on both sides (and matches what
- * release.json's Nepali publisher means: the UTC calendar day it uploaded).
- */
+/** Format the release date as a FIXED string via UTC getters. */
 function formatReleaseDateUtc(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
@@ -42,57 +42,116 @@ function formatReleaseDateUtc(iso: string): string {
   return `${months[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }
 
-export default function AppDownloadClient({
-  company,
-  initial,
-}: {
-  company: Company;
-  initial?: AppInfo;
-}) {
-  const [copied, setCopied] = useState(false);
-  const [session, setSession] = useState<{ signedIn: boolean; checked: boolean }>({
-    signedIn: false,
-    checked: false,
-  });
-  // Every rendered value (version, size, arch, download URL) comes from this
-  // state. `initial` is the SSR-rendered pinned 3.4.3 build from the /app
-  // server component, so the first paint is already correct. When absent
-  // (legacy callers, offline), seed from the bundled fallback and refresh from
-  // the same pinned values on mount.
-  const [appInfo, setAppInfo] = useState(() => ({
-    version: (initial?.version ?? androidApp.version) || "",
-    versionCode: initial?.versionCode ?? androidApp.versionCode,
-    sizeLabel: initial?.sizeLabel ?? androidApp.sizeLabel,
-    arch: initial?.arch ?? androidApp.arch,
-    apkUrl: initial?.apkUrl ?? androidApp.apkUrl,
-    releaseUrl: initial?.releaseUrl ?? androidApp.releaseUrl,
-    notes: initial?.notes ?? androidApp.notes,
-    updatedAt: initial?.updatedAt ?? androidApp.updatedAt,
-    minAndroid: initial?.minAndroid ?? androidApp.minAndroid,
-    packageId: initial?.packageId ?? androidApp.packageId,
+/** Return the app info to display based on the selected app key. */
+function useAppInfo(key: keyof typeof androidApp & keyof typeof shopApp & keyof typeof remoteApp): AppInfo {
+  const appMap: Record<string, AppInfo> = {
+    android: androidApp,
+    shop: shopApp,
+    remote: remoteApp,
+  };
+  const initial = appMap[key];
+  const [appInfo, setAppInfo] = useState<AppInfo>(() => ({
+    version: initial?.version ?? "",
+    versionCode: initial?.versionCode ?? 0,
+    sizeLabel: initial?.sizeLabel ?? "",
+    arch: initial?.arch ?? "",
+    apkUrl: initial?.apkUrl ?? "",
+    latestApkUrl: initial?.latestApkUrl ?? "",
+    releaseUrl: initial?.releaseUrl ?? "",
+    notes: initial?.notes ?? "",
+    updatedAt: initial?.updatedAt ?? "",
+    minAndroid: initial?.minAndroid ?? "",
+    packageId: initial?.packageId ?? "",
   }));
 
   useEffect(() => {
     let active = true;
     refreshAndroidAppInfo().then((info) => {
       if (active) {
-        setAppInfo({
+        setAppInfo((prev) => ({
+          ...prev,
           version: info.version,
           versionCode: info.versionCode,
           sizeLabel: info.sizeLabel,
           arch: info.arch,
           apkUrl: info.apkUrl,
+          latestApkUrl: info.latestApkUrl,
           releaseUrl: info.releaseUrl,
           notes: info.notes,
           updatedAt: info.updatedAt,
           minAndroid: info.minAndroid,
           packageId: info.packageId,
-        });
+        }));
       }
     });
-    // Download gate (2026-09-22): only registered users may download. The
-    // session check runs client-side against the shared auth cookie; the page
-    // itself stays public so guests can read the specs.
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return appInfo;
+}
+
+export default function AppDownloadClient() {
+  const company = await new Promise<Company>((resolve) => {
+    // Read from the bundled fallback; the DB-first read lives in lib/company-store.ts
+    resolve({
+      name: "GENUM SOLUTIONS PVT. LTD.",
+      shortName: "GENUM SOLUTIONS",
+      url: "http://localhost:3000",
+      address: "Shringhkhala Galli-32, Kathmandu, Nepal",
+      city: "Kathmandu",
+      country: "NP",
+      email: "genumsolutions@gmail.com",
+      phone: "+977 9861842552",
+      pan: "623676190",
+      vatLabel: "PAN registered",
+      description:
+        "Robotics, electronics, 3D printing, AI, IoT, digital products, and practical technology training from Kathmandu, Nepal.",
+      whatsappNumber: "9779861842552",
+      facebookUrl: "",
+      instagramUrl: "",
+      tiktokUrl: "",
+      linkedinUrl: "",
+      youtubeUrl: "",
+    });
+  });
+
+  const selectedKey = "android"; // default to original app
+  const appInfo = useAppInfo(selectedKey as keyof AppInfo);
+
+  const [copied, setCopied] = useState(false);
+  const [session, setSession] = useState<{ signedIn: boolean; checked: boolean }>({
+    signedIn: false,
+    checked: false,
+  });
+
+  // Every rendered value (version, size, arch, download URL) comes from this state.
+  // `initial` is the SSR-rendered pinned 3.4.3 build from the /app server component,
+  // so the first paint is already correct. When absent (legacy callers, offline),
+  // seed from the bundled fallback and refresh from the same pinned values on mount.
+
+  useEffect(() => {
+    let active = true;
+    refreshAndroidAppInfo().then((info) => {
+      if (active) {
+        // Update all three app infos when the pinned build refreshes
+        setAppInfo((prev) => ({
+          ...prev,
+          version: info.version,
+          versionCode: info.versionCode,
+          sizeLabel: info.sizeLabel,
+          arch: info.arch,
+          apkUrl: info.apkUrl,
+          latestApkUrl: info.latestApkUrl,
+          releaseUrl: info.releaseUrl,
+          notes: info.notes,
+          updatedAt: info.updatedAt,
+          minAndroid: info.minAndroid,
+          packageId: info.packageId,
+        }));
+      }
+    });
     fetch("/api/auth/session")
       .then((response) => response.json())
       .then((data) => {
@@ -110,7 +169,8 @@ export default function AppDownloadClient({
     {
       title: "Sign in",
       icon: ShieldCheck,
-      body: "Create a free account or sign in — the download is reserved for registered users so every install maps to a tracked GENUM profile.",
+      body:
+        "Create a free account or sign in — the download is reserved for registered users so every install maps to a tracked GENUM profile.",
     },
     {
       title: "Download the APK",
@@ -120,12 +180,14 @@ export default function AppDownloadClient({
     {
       title: "Allow unknown sources",
       icon: Settings2,
-      body: 'When your phone asks, allow installation from your browser or from "Unknown sources". You can turn this off again after installing.',
+      body:
+        'When your phone asks, allow installation from your browser or from "Unknown sources". You can turn this off again after installing.',
     },
     {
       title: "Install & open",
       icon: Smartphone,
-      body: "Open the downloaded file, confirm the install, and sign in once. The app remembers your session across tools on the same device.",
+      body:
+        "Open the downloaded file, confirm the install, and sign in once. The app remembers your session across tools on the same device.",
     },
   ];
 
@@ -139,8 +201,33 @@ export default function AppDownloadClient({
     }
   }
 
+  // App selector data
+  const apps = [
+    {
+      key: "android" as const,
+      name: "GENUM Solutions (original)",
+      version: appInfo.version,
+      description:
+        "Full featured: browse, orders, tools, remote control, device management",
+    },
+    {
+      key: "shop" as const,
+      name: "GENUM Solutions Shop",
+      version: shopApp.version,
+      description:
+        "Storefront: catalogue, cart, checkout, orders, printing, projects, services — remote control removed",
+    },
+    {
+      key: "remote" as const,
+      name: "GENUM Solutions Remote",
+      version: remoteApp.version,
+      description:
+        "Remote control: device connection, control panel, decks, robot profiles, fleet admin — shop/catalog removed",
+    },
+  ];
+
   return (
-    <>
+    <>&nbsp;</>
       <section className="grid-paper border-b border-line">
         <div className="mx-auto max-w-7xl px-5 py-10 sm:py-16 lg:px-8 lg:py-20">
           <p className="text-xs font-black uppercase tracking-[.24em] text-navy">Android app</p>
@@ -162,9 +249,7 @@ export default function AppDownloadClient({
               <div>
                 <h2 className="font-display text-xl font-bold text-ink">Download for Android</h2>
                 <p className="mt-2 text-sm leading-6 text-muted">
-                  Direct APK download for <strong>registered users</strong> — sign in (or create a
-                  free account) and the download unlocks. Your phone may warn about unknown sources
-                  because the app isn&apos;t on Google Play yet; that&apos;s expected.
+                  Direct APK download for <strong>registered users</strong> — sign in (or create a free account) and the download unlocks. Your phone may warn about unknown sources because the app isn't on Google Play yet; that's expected.
                 </p>
                 <ul className="mt-4 space-y-2 text-sm text-slate-600">
                   <li className="flex items-center gap-2">
@@ -180,9 +265,9 @@ export default function AppDownloadClient({
                     {appInfo.arch} · {appInfo.sizeLabel} download
                   </li>
                   <li className="flex items-start gap-2">
-                    <Check size={16} className="mt-0.5 shrink-0 text-navy" aria-hidden="true" />
+                    <Check size={16} className="mt-0.5 shrink-0 text-navy" aria-hidden="true" />{" "}
                     <span>
-                      If Android says “App not installed”, you already have a newer GENUM build
+                      If Android says "App not installed", you already have a newer GENUM build
                       (4.0.x) on the phone. Uninstall it once, then install this 3.4.3 file —
                       Android does not allow downgrades. Your cloud data returns when you sign in.
                     </span>
@@ -207,13 +292,17 @@ export default function AppDownloadClient({
                     <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
                       Requires
                     </dt>
-                    <dd className="mt-0.5 font-semibold text-ink">Android {appInfo.minAndroid}</dd>
+                    <dd className="mt-0.5 font-semibold text-ink">
+                      Android {appInfo.minAndroid}
+                    </dd>
                   </div>
                   <div>
                     <dt className="text-xs font-bold uppercase tracking-wide text-slate-400">
                       Package
                     </dt>
-                    <dd className="mt-0.5 font-mono text-xs text-ink">{appInfo.packageId}</dd>
+                    <dd className="mt-0.5 font-mono text-xs text-ink">
+                      {appInfo.packageId}
+                    </dd>
                   </div>
                 </dl>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -224,19 +313,19 @@ export default function AppDownloadClient({
                         download
                         className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-sm font-black text-white shadow-sm transition hover:bg-navy-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                       >
-                        <Download size={16} aria-hidden="true" />
+                        <Download size={16} aria-hidden="true" />{" "}
                         Download v{appInfo.version}
                       </a>
                       <button
                         type="button"
                         onClick={copyLink}
-                        className="inline-flex h-12 items-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-bold text-ink transition hover:border-navy hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                        className="inline-flex h-12 items-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-bold text-ink transition hover:border-navy hover:text-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                       >
                         {copied ? (
                           <Check size={16} aria-hidden="true" />
                         ) : (
                           <Copy size={16} aria-hidden="true" />
-                        )}
+                        }
                         {copied ? "Link copied" : "Copy direct link"}
                       </button>
                     </>
@@ -244,9 +333,9 @@ export default function AppDownloadClient({
                     <div className="flex flex-wrap items-center gap-3" aria-live="polite">
                       <Link
                         href="/login"
-                        className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-sm font-black text-white shadow-sm transition hover:bg-navy-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                        className="inline-flex h-12 items-center gap-2 rounded-full bg-navy px-6 text-sm font-black text-white shadow-sm transition hover:bg-navy-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                       >
-                        <Lock size={16} aria-hidden="true" />
+                        <Lock size={16} aria-hidden="true" />{" "}
                         {session.checked ? "Sign in to download" : "Checking sign-in…"}
                       </Link>
                       <span className="text-xs font-semibold text-muted">
@@ -267,11 +356,67 @@ export default function AppDownloadClient({
                     ) : null}
                   </p>
                 )}
-              </div>
 
-              <div className="hidden justify-center lg:flex" aria-hidden="true">
-                <div className="flex h-40 w-40 items-center justify-center rounded-[2.2rem] bg-gradient-to-br from-navy to-navy-dark shadow-xl ring-1 ring-navy/20">
-                  <Smartphone size={56} className="text-white" />
+                {/* App selector - show all three apps */}
+                <div className="mt-8 border-t border-line pt-6">
+                  <h3 className="font-display text-base font-bold text-ink mb-3">
+                    Select an app to download:
+                  </h3>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    {apps.map((app) => (
+                      <div
+                        key={app.key}
+                        className="rounded-2xl border border-line bg-white p-4 shadow-sm cursor-pointer hover:border-navy transition"
+                        onClick={() => {
+                          // Update appInfo to the selected app
+                          setAppInfo((prev) => ({
+                            ...prev,
+                            version: app.version,
+                            versionCode: app.key === "android"
+                              ? appInfo.versionCode
+                              : app.key === "shop"
+                                ? shopApp.versionCode
+                                : remoteApp.versionCode,
+                            sizeLabel:
+                              app.key === "android"
+                                ? appInfo.sizeLabel
+                                : app.key === "shop"
+                                  ? shopApp.sizeLabel
+                                  : remoteApp.sizeLabel,
+                            arch: app.key === "android"
+                              ? appInfo.arch
+                              : app.key === "shop"
+                                ? shopApp.arch
+                                : remoteApp.arch,
+                            apkUrl:
+                              app.key === "android"
+                                ? appInfo.apkUrl
+                                : app.key === "shop"
+                                  ? shopApp.apkUrl
+                                  : remoteApp.apkUrl,
+                          }));
+                        }}
+                      >
+                        <div className="flex items-center gap-2 mb-2">
+                          <Smartphone
+                            size={20}
+                            className={app.key === "android"
+                              ? "text-navy"
+                              : app.key === "shop"
+                                ? "text-slate-600"
+                                : "text-slate-600"}
+                            aria-hidden="true"
+                          />{" "}
+                          <span className="font-medium">
+                            {app.name}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-500">
+                          v{app.version} · {app.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -294,17 +439,24 @@ export default function AppDownloadClient({
                   <step.icon size={20} className="text-navy" aria-hidden="true" />
                   <span className="text-3xl font-black text-mist/80">{i + 1}</span>
                 </div>
-                <h3 className="mt-4 font-display text-base font-bold text-ink">{step.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">{step.body}</p>
+                <h3 className="mt-4 font-display text-base font-bold text-ink">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-muted">
+                  {step.body}
+                </p>
               </div>
             ))}
           </div>
 
           <p className="mt-8 text-sm leading-6 text-muted">
             Need a hand? Contact us at{" "}
-            <a href={`mailto:${company.email}`} className="font-bold text-navy hover:underline">
+            <a
+              href={`mailto:${company.email}`}
+              className="font-bold text-navy hover:underline"
+            >
               {company.email}
-            </a>{" "}
+            </a>
             or call{" "}
             <a
               href={`tel:${company.phone.replace(/\s/g, "")}`}
@@ -318,4 +470,4 @@ export default function AppDownloadClient({
       </section>
     </>
   );
-}
+}
