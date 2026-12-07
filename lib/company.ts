@@ -80,21 +80,21 @@ export type AppInfo = {
 
 /**
  * The public download is deliberately pinned to the last repo release the
- * owner wants offered (5.0.1, build 101). The live release.json manifest
+ * owner wants offered (5.1.0, build 101). The live release.json manifest
  * is still not consulted here; do not let it overwrite this page. If the pin ever
  * moved, update PINNED_VERSION in scripts/sync-app-fallback.mjs too.
  */
 export const PINNED_APP_VERSION = "5.1.0";
 
 export const androidApp: AppInfo = {
-  version: "5.0.1",
+  version: "5.1.0",
   versionCode: 101,
   sizeLabel: "41.9 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.0.1.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.1.0.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.0.1.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.1.0.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json",
   appsPagePath: "/app",
