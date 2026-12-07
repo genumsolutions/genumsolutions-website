@@ -1,0 +1,13 @@
+{
+  "version": "5.0.1",
+  "version_code": 101,
+  "apkUrl": "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.0.1.apk",
+  "latestApkUrl": "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.0.1.apk",
+  "size_mb": 41.9,
+  "size_bytes": 41824018,
+  "sizeLabel": "41.9 MB",
+  "releaseUrl": "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json",
+  "appsPagePath": "/app",
+  "notes": "v5.0.1 — native UI, native auth, shared Supabase data, in-app updates.",
+  "updated_at": "2026-11-30T14:37:36.511Z"
+}
