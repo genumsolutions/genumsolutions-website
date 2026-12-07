@@ -3,8 +3,8 @@ import { androidApp, shopApp, remoteApp } from "../lib/company";
 
 // Verify all three app info objects exist and have correct versions
 describe("App Info Versions", () => {
-  it("android app is 5.0.1/101 (original)", () => {
-    expect(androidApp.version).toBe("5.0.1");
+  it("android app is 5.1.0/101", () => {
+    expect(androidApp.version).toBe("5.1.0");
     expect(androidApp.versionCode).toBe(101);
   });
 
@@ -21,8 +21,8 @@ describe("App Info Versions", () => {
 
 // Verify all three apps have download URLs
 describe("App Download URLs", () => {
-  it("android APK URL points to original 5.0.1", () => {
-    expect(androidApp.apkUrl).toContain("genum-solutions-5.0.1.apk");
+  it("android APK URL points to 5.1.0", () => {
+    expect(androidApp.apkUrl).toContain("genum-solutions-5.1.0.apk");
   });
 
   it("shop APK URL points to 5.1.0", () => {
