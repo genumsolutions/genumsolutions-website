@@ -157,16 +157,16 @@ Type/lint gates: `.\node_modules\.bin\tsc.cmd --noEmit` and `npm run lint`.
 
 Copy `.env.example` → `.env.local`; add the same keys in Vercel → Project → Settings → Environment Variables:
 
-| Variable                                                   | Notes                                                                                                                                        |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                     | `http://localhost:3000` locally; `https://genumsolutions-website.vercel.app` (or your domain) in production. Used for all gateway callbacks. |
-| `NEXT_PUBLIC_SUPABASE_URL`                                 | Bare project URL from Supabase → Settings → API (no `/rest/v1/` suffix).                                                                     |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY`                            | Public anon key — safe for the browser.                                                                                                      |
-| `SUPABASE_SERVICE_ROLE_KEY`                                | **Server-only secret.** Bypasses RLS. Never prefix with `NEXT_PUBLIC_`, never commit.                                                        |
-| `CONTACT_EMAIL`                                            | Where contact-form mail lands.                                                                                                               |
-| `RESEND_API_KEY`, `RESEND_FROM_EMAIL`                      | Optional — contact form degrades gracefully without them.                                                                                    |
-| `ESEWA_PRODUCT_CODE`, `ESEWA_SECRET_KEY`, `ESEWA_BASE_URL` | UAT: code `EPAYTEST`, base `https://uat.esewa.com.np`.                                                                                       |
-| `KHALTI_SECRET_KEY`, `KHALTI_BASE_URL`                     | Test keys + `https://a.khalti.com/api/v2`.                                                                                                   |
+| Variable                                                   | Notes                                                                                                                                                                                                                                                                                                       |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL`                                                 | Canonical public origin. `http://localhost:3000` locally; the attached production domain (default fallback `https://genumsolutions-website.vercel.app`) in production. Used for metadata/canonical tags, sitemap, robots and all gateway/OAuth callbacks. `NEXT_PUBLIC_SITE_URL` is read as a legacy alias. |
+| `NEXT_PUBLIC_SUPABASE_URL`                                 | Bare project URL from Supabase → Settings → API (no `/rest/v1/` suffix).                                                                                                                                                                                                                                    |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY`                            | Public anon key — safe for the browser.                                                                                                                                                                                                                                                                     |
+| `SUPABASE_SERVICE_ROLE_KEY`                                | **Server-only secret.** Bypasses RLS. Never prefix with `NEXT_PUBLIC_`, never commit.                                                                                                                                                                                                                       |
+| `CONTACT_EMAIL`                                            | Where contact-form mail lands.                                                                                                                                                                                                                                                                              |
+| `RESEND_API_KEY`, `RESEND_FROM_EMAIL`                      | Optional — contact form degrades gracefully without them.                                                                                                                                                                                                                                                   |
+| `ESEWA_PRODUCT_CODE`, `ESEWA_SECRET_KEY`, `ESEWA_BASE_URL` | UAT: code `EPAYTEST`, base `https://uat.esewa.com.np`.                                                                                                                                                                                                                                                      |
+| `KHALTI_SECRET_KEY`, `KHALTI_BASE_URL`                     | Test keys + `https://a.khalti.com/api/v2`.                                                                                                                                                                                                                                                                  |
 
 Without Supabase vars the site still renders from the bundled catalog in `lib/catalog.ts`.
 
@@ -181,10 +181,10 @@ Without Supabase vars the site still renders from the bundled catalog in `lib/ca
 
 ### Auth redirect URLs (Supabase → Authentication → URL Configuration)
 
-| Setting                  | Value                                                                      |
-| ------------------------ | -------------------------------------------------------------------------- |
-| Site URL                 | `https://genumsolutions-website.vercel.app`                                |
-| Additional redirect URLs | `https://genumsolutions-website.vercel.app/**`, `http://localhost:3000/**` |
+| Setting                  | Value                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Site URL                 | The same value as `SITE_URL` (production domain, currently `https://genumsolutions-website.vercel.app`) |
+| Additional redirect URLs | `https://genumsolutions-website.vercel.app/**`, `http://localhost:3000/**`                              |
 
 Password recovery and signup emails must land users on `<site>/auth/callback` (set "Reset password" email template link accordingly). The callback exchanges the PKCE code, then forwards to `/reset-password` or your `?next=` path. Open redirects are blocked (relative paths only).
 
@@ -220,7 +220,7 @@ Safe pattern everywhere: the order is saved `pending` server-side, prices are **
 
 1. Push this repo to GitHub/GitLab and import it in Vercel (framework auto-detected as Next.js; no build overrides needed).
 2. Add every variable from the environment table above (Production + Preview).
-3. Set `NEXT_PUBLIC_SITE_URL` to the final domain **before** testing payments — all gateway return URLs derive from it.
+3. Set `SITE_URL` to the final domain **before** testing payments — all gateway return URLs derive from it. Add that domain (and `www`) in Vercel → Domains; `next.config.mjs` redirects `www` and the Vercel host to the canonical origin.
 4. Redeploy once after adding env vars.
 5. Update Supabase Site URL + redirect URLs to match the live domain (table above).
 6. Post-deploy smoke test: browse catalog, add to cart (guest), sign in (cart merges), place a COD order, check `/admin` lists it, then run one sandbox payment per gateway.

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { androidApp, shopApp, remoteApp } from "../lib/company";
 
-// Verify all three app info objects exist and have correct versions
+// These assertions cover the pinned FALLBACK values in lib/company.ts — the data
+// the page shows when the live manifests cannot be reached. Live values are
+// covered by tests/download-apps.test.ts.
 describe("App Info Versions", () => {
   it("android app is 5.1.0/101", () => {
     expect(androidApp.version).toBe("5.1.0");
@@ -13,9 +15,9 @@ describe("App Info Versions", () => {
     expect(shopApp.versionCode).toBe(102);
   });
 
-  it("remote app is 5.1.0/102 (remote, shop/catalog removed)", () => {
+  it("remote app is 5.1.0/103, pending a corrected APK", () => {
     expect(remoteApp.version).toBe("5.1.0");
-    expect(remoteApp.versionCode).toBe(102);
+    expect(remoteApp.versionCode).toBe(103);
   });
 });
 
@@ -29,8 +31,11 @@ describe("App Download URLs", () => {
     expect(shopApp.apkUrl).toContain("genum-solutions-shop-5.1.0.apk");
   });
 
-  it("remote APK URL points to 5.1.0", () => {
-    expect(remoteApp.apkUrl).toContain("genum-solutions-remote-5.1.0.apk");
+  it("remote download is withheld until a real remote build is uploaded", () => {
+    // The bucket file under this name was the original com.genumsolutions.app
+    // APK; offering it would replace the original app (see lib/company.ts).
+    expect(remoteApp.apkUrl).toBe("");
+    expect(remoteApp.latestApkUrl).toBe("");
   });
 });
 
@@ -39,12 +44,12 @@ describe("Download Page Metadata", () => {
   it("all three apps have correct descriptions", () => {
     expect(androidApp.notes).toContain("native UI");
     expect(shopApp.notes).toContain("remote control removed");
-    expect(remoteApp.notes).toContain("shop/catalog removed");
+    expect(remoteApp.notes).toContain("pending upload");
   });
 
-  it("version codes are sequential: 101, 102, 102", () => {
+  it("version codes are sequential: 101, 102, 103", () => {
     expect(androidApp.versionCode).toBe(101);
     expect(shopApp.versionCode).toBe(102);
-    expect(remoteApp.versionCode).toBe(102);
+    expect(remoteApp.versionCode).toBe(103);
   });
 });

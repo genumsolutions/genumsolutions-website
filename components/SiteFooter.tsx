@@ -7,7 +7,7 @@ import NewsletterOptIn from "./NewsletterOptIn";
 const exploreLinks = [
   { href: "/products", label: "Shop & Kits" },
   { href: "/projects", label: "Projects" },
-  { href: "/app", label: "Download the app" },
+  { href: "/app", label: "Download the apps" },
   { href: "/tools", label: "Tools" },
   { href: "/3d-printing", label: "3D Printing" },
   { href: "/services", label: "Services & Training" },

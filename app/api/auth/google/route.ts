@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient, supabaseConfigured } from "../../../../lib/supabase/server";
+import { SITE_URL } from "../../../../lib/site-url";
 
 // Starts Google sign-in/up: bounces the visitor to Google, then back to /auth/callback.
 // Optional ?next=/path controls where the callback sends them afterwards.
@@ -16,16 +17,14 @@ export async function GET(request: NextRequest) {
   const next = /^\/[^/\\]/.test(rawNext) ? rawNext : "/account";
 
   try {
-    // Prefer the public site URL when set (Vercel preview/proxy hosts can
-    // otherwise produce an internal origin); fall back to request origin.
-    const siteUrl = process.env.SITE_URL?.replace(/\/$/, "");
+    // Prefer the canonical site URL (Vercel preview/proxy hosts can otherwise
+    // produce an internal origin); fall back to request origin.
+    const siteUrl = SITE_URL;
     let callbackOrigin = origin;
-    if (siteUrl) {
-      try {
-        callbackOrigin = new URL(siteUrl).origin;
-      } catch {
-        callbackOrigin = origin;
-      }
+    try {
+      callbackOrigin = new URL(siteUrl).origin;
+    } catch {
+      callbackOrigin = origin;
     }
     const { data, error } = await createClient().auth.signInWithOAuth({
       provider: "google",

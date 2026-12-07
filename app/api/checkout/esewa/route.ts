@@ -3,6 +3,7 @@ import crypto from "node:crypto";
 import { getSessionUser } from "../../../../lib/supabase/server";
 import { priceRequestedItems, readCustomerFields } from "../../../../lib/checkout";
 import { createOrder, logTransaction } from "../../../../lib/orders";
+import { SITE_URL } from "../../../../lib/site-url";
 
 export const runtime = "nodejs";
 
@@ -47,7 +48,7 @@ export async function POST(request: Request) {
       { status: 500 }
     );
 
-  const siteUrl = process.env.SITE_URL || "";
+  const siteUrl = SITE_URL;
   const baseUrl = process.env.ESEWA_BASE_URL || "https://uat.esewa.com.np";
   const productCode = process.env.ESEWA_PRODUCT_CODE || "EPAYTEST";
 

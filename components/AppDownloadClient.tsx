@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Check, Copy, Download, Lock, Settings2, ShieldCheck, Smartphone } from "lucide-react";
-import { androidApp, type Company, shopApp, remoteApp } from "../lib/company";
+import type { Company } from "../lib/company";
+import type { DownloadApp } from "../lib/download-apps";
 
 /** Format the release date as a FIXED string via UTC getters. */
 function formatReleaseDateUtc(iso: string): string {
@@ -27,7 +29,15 @@ function formatReleaseDateUtc(iso: string): string {
   return `${months[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }
 
-export default function AppDownloadClient({ company }: { company: Company }) {
+export default function AppDownloadClient({
+  company,
+  apps,
+  liveDataUnavailable = false,
+}: {
+  company: Company;
+  apps: DownloadApp[];
+  liveDataUnavailable?: boolean;
+}) {
   const [copied, setCopied] = useState(false);
   const [session, setSession] = useState<{ signedIn: boolean; checked: boolean }>({
     signedIn: false,
@@ -45,60 +55,6 @@ export default function AppDownloadClient({ company }: { company: Company }) {
         setSession({ signedIn: false, checked: true });
       });
   }, []);
-
-  // All three apps presented equally
-  const apps = [
-    {
-      key: "android" as const,
-      name: "GENUM Solutions (original)",
-      version: androidApp.version,
-      versionCode: androidApp.versionCode,
-      sizeLabel: androidApp.sizeLabel,
-      arch: androidApp.arch,
-      apkUrl: androidApp.apkUrl,
-      updatedAt: androidApp.updatedAt,
-      notes: androidApp.notes,
-      minAndroid: androidApp.minAndroid,
-      packageId: androidApp.packageId,
-      icon: Smartphone,
-      iconColor: "text-navy",
-      description: "Full featured: browse, orders, tools, remote control, device management",
-    },
-    {
-      key: "shop" as const,
-      name: "GENUM Solutions Shop",
-      version: shopApp.version,
-      versionCode: shopApp.versionCode,
-      sizeLabel: shopApp.sizeLabel,
-      arch: shopApp.arch,
-      apkUrl: shopApp.apkUrl,
-      updatedAt: shopApp.updatedAt,
-      notes: shopApp.notes,
-      minAndroid: shopApp.minAndroid,
-      packageId: shopApp.packageId,
-      icon: Smartphone,
-      iconColor: "text-slate-600",
-      description:
-        "Storefront: catalogue, cart, checkout, orders, printing, projects, services — remote control removed",
-    },
-    {
-      key: "remote" as const,
-      name: "GENUM Solutions Remote",
-      version: remoteApp.version,
-      versionCode: remoteApp.versionCode,
-      sizeLabel: remoteApp.sizeLabel,
-      arch: remoteApp.arch,
-      apkUrl: remoteApp.apkUrl,
-      updatedAt: remoteApp.updatedAt,
-      notes: remoteApp.notes,
-      minAndroid: remoteApp.minAndroid,
-      packageId: remoteApp.packageId,
-      icon: Smartphone,
-      iconColor: "text-slate-600",
-      description:
-        "Remote control: device connection, control panel, decks, robot profiles, fleet admin — shop/catalog removed",
-    },
-  ];
 
   async function copyLink(url: string) {
     try {
@@ -135,16 +91,34 @@ export default function AppDownloadClient({ company }: { company: Company }) {
               the app isn&apos;t on Google Play yet; that&apos;s expected.
             </p>
 
+            {liveDataUnavailable ? (
+              <p
+                role="status"
+                className="mb-6 flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold leading-5 text-amber-900"
+              >
+                <ShieldCheck size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+                <span>
+                  Live release data could not be loaded. Showing the last known published builds —
+                  version, size and links may be slightly out of date.
+                </span>
+              </p>
+            ) : null}
+
             <div className="grid gap-6 md:grid-cols-3">
               {apps.map((app) => {
-                const Icon = app.icon;
                 return (
                   <div
                     key={app.key}
                     className="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-sm transition hover:border-navy/40"
                   >
-                    <div className="flex items-center gap-2 mb-3">
-                      <Icon size={20} className={app.iconColor} aria-hidden="true" />
+                    <div className="mb-3 flex items-center gap-3">
+                      <Image
+                        src={app.iconSrc}
+                        alt={`${app.name} app icon`}
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 shrink-0 rounded-xl border border-line object-cover shadow-sm"
+                      />
                       <span className="font-display text-base font-bold text-ink">{app.name}</span>
                     </div>
                     <p className="mb-4 text-xs leading-5 text-slate-500">{app.description}</p>
@@ -179,7 +153,16 @@ export default function AppDownloadClient({ company }: { company: Company }) {
                     </dl>
 
                     <div className="mt-auto flex flex-wrap items-center gap-2">
-                      {session.checked && session.signedIn ? (
+                      {!app.available ? (
+                        <div className="flex flex-wrap items-center gap-2" aria-live="polite">
+                          <span className="inline-flex h-10 items-center rounded-full border border-line bg-mist px-4 text-xs font-bold text-muted">
+                            Build {app.versionCode} pending
+                          </span>
+                          <span className="text-xs font-semibold text-muted">
+                            Not available yet
+                          </span>
+                        </div>
+                      ) : session.checked && session.signedIn ? (
                         <>
                           <a
                             href={app.apkUrl}

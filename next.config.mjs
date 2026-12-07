@@ -1,5 +1,18 @@
 /** @type {import('next').NextConfig} */
 
+// Canonical public origin. Mirrors lib/site-url.ts (this config is evaluated
+// at build time, before the app modules load). Set SITE_URL in Vercel to the
+// custom domain once it is attached to this project; until then the live
+// production host is the Vercel domain.
+const CONFIGURED_SITE_URL = new URL(
+  process.env.SITE_URL ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://genumsolutions-website.vercel.app",
+);
+// The canonical origin is always the apex host (no "www."): a www variant
+// redirects to it below, so the two hostnames never both get indexed.
+const CANONICAL_SITE_URL = `${CONFIGURED_SITE_URL.protocol}//${CONFIGURED_SITE_URL.host.replace(/^www\./, "")}`;
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -14,7 +27,27 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
+    const canonicalHost = new URL(CANONICAL_SITE_URL).host;
+    const hostRedirects = [];
+    // One origin per site: www -> apex, and the default Vercel host -> the
+    // custom domain once SITE_URL names one. Without these, the same page is
+    // served (and indexed) under two hostnames.
+    hostRedirects.push({
+      source: "/:path*",
+      has: [{ type: "host", value: `www.${canonicalHost}` }],
+      destination: `${CANONICAL_SITE_URL}/:path*`,
+      permanent: true,
+    });
+    if (canonicalHost !== "genumsolutions-website.vercel.app") {
+      hostRedirects.push({
+        source: "/:path*",
+        has: [{ type: "host", value: "genumsolutions-website.vercel.app" }],
+        destination: `${CANONICAL_SITE_URL}/:path*`,
+        permanent: true,
+      });
+    }
     return [
+      ...hostRedirects,
       { source: "/robot-cars", destination: "/projects", permanent: true },
       { source: "/robocar", destination: "/tools", permanent: true },
       // The academy page was folded into /services (its unique learning-stream

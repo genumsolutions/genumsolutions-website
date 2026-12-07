@@ -30,10 +30,12 @@ export type Company = {
   youtubeUrl: string;
 };
 
+import { SITE_URL } from "./site-url";
+
 export const company: Company = {
   name: "GENUM SOLUTIONS PVT. LTD.",
   shortName: "GENUM SOLUTIONS",
-  url: process.env.SITE_URL || "http://localhost:3000",
+  url: SITE_URL,
   address: "Shringhkhala Galli-32, Kathmandu, Nepal",
   city: "Kathmandu",
   country: "NP",
@@ -54,8 +56,8 @@ export const company: Company = {
 
 // ---------------------------------------------------------------------------
 // App info - the public /app download is pinned to the exact build in
-// `androidApp` (5.0.1, build 101). The live Supabase release.json manifest now
-// advertises the same 5.0.1 build, and it is still NOT read at render time:
+// `androidApp` (5.1.0, build 101). The live Supabase release.json manifest
+// advertises the same 5.1.0 build, and it is still NOT read at render time:
 // an exact APK pinned here, and sync-app-fallback.mjs refuses to overwrite it.
 // ---------------------------------------------------------------------------
 
@@ -89,19 +91,20 @@ export const PINNED_APP_VERSION = "5.1.0";
 export const androidApp: AppInfo = {
   version: "5.1.0",
   versionCode: 101,
-  sizeLabel: "41.9 MB",
+  sizeLabel: "40.2 MB",
   arch: "Android · 64-bit",
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.1.0.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.1.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json",
   appsPagePath: "/app",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
-  notes: "v5.0.1 — native UI, native auth, shared Supabase data, in-app updates.",
-  updatedAt: "2026-11-30T14:37:36.511Z",
+  notes:
+    "v5.1.0 — fully native rebuild: native UI, native auth, shared Supabase data, in-app updates.",
+  updatedAt: "2026-12-07T05:05:26.896Z",
 };
 
 /**
@@ -185,7 +188,7 @@ export function visibleReleaseNote(notes?: string): string | undefined {
 
 /**
  * The app info /app shows: the pinned `androidApp` build. This intentionally
- * ignores release.json so the public download stays on the pinned 5.0.1.
+ * ignores release.json so the public download stays on the pinned 5.1.0.
  * Non-mutating; safe to call from server components.
  */
 export async function getLiveAppInfo(): Promise<AppInfo> {
@@ -198,20 +201,20 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
 export const shopApp: AppInfo = {
   version: "5.1.0",
   versionCode: 102,
-  sizeLabel: "50 MB",
+  sizeLabel: "37.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.1.0.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.1.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-latest.apk",
   releaseUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-shop-release.json",
-  appsPagePath: "/shop",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release-shop.json",
+  appsPagePath: "/app",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
     "v5.1.0 — storefront catalogue, cart, checkout, orders, printing, projects, services — remote control removed.",
-  updatedAt: "2026-12-06T00:00:00.000Z",
+  updatedAt: "2026-12-06T18:30:23.289Z",
 };
 
 /**
@@ -219,21 +222,23 @@ export const shopApp: AppInfo = {
  */
 export const remoteApp: AppInfo = {
   version: "5.1.0",
-  versionCode: 102,
-  sizeLabel: "55 MB",
+  versionCode: 103,
+  sizeLabel: "—",
   arch: "Android · 64-bit",
-  apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.1.0.apk",
-  latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.1.0.apk",
+  // 2026-12-07: the file currently in the bucket is NOT the remote build — its
+  // manifest is the original com.genumsolutions.app v5.0.1 app, so installing
+  // it updates/replaces the original app and shows its icon. No download until
+  // a correctly signed build 103 is uploaded (upload-release.mjs now verifies
+  // the APK package/version before publishing).
+  apkUrl: "",
+  latestApkUrl: "",
   releaseUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-remote-release.json",
-  appsPagePath: "/remote",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release-remote.json",
+  appsPagePath: "/app",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "v5.1.0 — remote control, device connection, control panel, robot profiles, fleet admin — shop/catalog removed.",
-  updatedAt: "2026-12-06T00:00:00.000Z",
+    "Build 103 pending upload — the current bucket file is the original app and must not be installed.",
 };
 
 /**

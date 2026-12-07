@@ -44,7 +44,7 @@ function mergeRow(row: CompanyRow): Company {
     name: pick(row.name, defaultCompany.name),
     shortName: pick(row.short_name, defaultCompany.shortName),
     // url is environment-derived (site URL differs dev/prod) - never from the DB.
-    url: process.env.SITE_URL || defaultCompany.url,
+    url: defaultCompany.url,
     address: pick(row.address, defaultCompany.address),
     city: pick(row.city, defaultCompany.city),
     country: pick(row.country, defaultCompany.country),

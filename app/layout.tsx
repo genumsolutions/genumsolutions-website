@@ -45,7 +45,9 @@ export async function generateMetadata(): Promise<Metadata> {
     authors: [{ name: company.name }],
     creator: company.name,
     publisher: company.name,
-    alternates: { canonical: "/" },
+    // No site-wide canonical here: it would be inherited by every page and
+    // point them all at "/". The home page declares its own; other pages
+    // self-canonicalize unless they set one explicitly.
     openGraph: {
       type: "website",
       locale: "en_NP",

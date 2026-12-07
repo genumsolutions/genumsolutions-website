@@ -8,9 +8,9 @@ describe("public app download pin", () => {
     expect(PINNED_APP_VERSION).toBe("5.1.0");
     expect(androidApp.version).toBe("5.1.0");
     expect(androidApp.versionCode).toBe(101);
-    expect(androidApp.sizeLabel).toBe("41.9 MB");
+    expect(androidApp.sizeLabel).toBe("40.2 MB");
     expect(androidApp.minAndroid).toBe("7.0+");
     expect(androidApp.apkUrl).toContain("genum-solutions-5.1.0.apk");
-    expect(androidApp.latestApkUrl).toContain("genum-solutions-5.1.0.apk");
+    expect(androidApp.latestApkUrl).toContain("genum-solutions-latest.apk");
   });
 });

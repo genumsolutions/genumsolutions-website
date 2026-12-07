@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSessionUser } from "../../../../lib/supabase/server";
 import { priceRequestedItems, readCustomerFields } from "../../../../lib/checkout";
 import { createOrder, logTransaction, setOrderRef } from "../../../../lib/orders";
+import { SITE_URL } from "../../../../lib/site-url";
 
 export const runtime = "nodejs";
 
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
       { status: 500 }
     );
 
-  const siteUrl = process.env.SITE_URL || "";
+  const siteUrl = SITE_URL;
   const baseUrl = process.env.KHALTI_BASE_URL || "https://a.khalti.com/api/v2";
   try {
     // Amounts are in paisa (1 NPR = 100 paisa).
