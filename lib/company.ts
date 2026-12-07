@@ -198,7 +198,7 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
 export const shopApp: AppInfo = {
   version: "5.1.0",
   versionCode: 102,
-  sizeLabel: "~50 MB",
+  sizeLabel: "50 MB",
   arch: "Android · 64-bit",
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.1.0.apk",
@@ -220,7 +220,7 @@ export const shopApp: AppInfo = {
 export const remoteApp: AppInfo = {
   version: "5.1.0",
   versionCode: 102,
-  sizeLabel: "~55 MB",
+  sizeLabel: "55 MB",
   arch: "Android · 64-bit",
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.1.0.apk",
