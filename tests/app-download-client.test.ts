@@ -10,14 +10,14 @@ describe("App Info Versions", () => {
     expect(androidApp.versionCode).toBe(101);
   });
 
-  it("shop app is 5.1.0/102 (shop, remote control removed)", () => {
-    expect(shopApp.version).toBe("5.1.0");
-    expect(shopApp.versionCode).toBe(102);
+  it("shop app is 5.2.6/110 (shop, remote control removed)", () => {
+    expect(shopApp.version).toBe("5.2.6");
+    expect(shopApp.versionCode).toBe(110);
   });
 
-  it("remote app is 5.1.0/103, pending a corrected APK", () => {
-    expect(remoteApp.version).toBe("5.1.0");
-    expect(remoteApp.versionCode).toBe(103);
+  it("remote app is 5.2.6/110 with a downloadable build", () => {
+    expect(remoteApp.version).toBe("5.2.6");
+    expect(remoteApp.versionCode).toBe(110);
   });
 });
 
@@ -27,15 +27,18 @@ describe("App Download URLs", () => {
     expect(androidApp.apkUrl).toContain("genum-solutions-5.1.0.apk");
   });
 
-  it("shop APK URL points to 5.1.0", () => {
-    expect(shopApp.apkUrl).toContain("genum-solutions-shop-5.1.0.apk");
+  it("shop APK URL points to the published 5.2.6 build", () => {
+    expect(shopApp.apkUrl).toContain("genum-solutions-shop-5.2.6.apk");
   });
 
-  it("remote download is withheld until a real remote build is uploaded", () => {
-    // The bucket file under this name was the original com.genumsolutions.app
-    // APK; offering it would replace the original app (see lib/company.ts).
-    expect(remoteApp.apkUrl).toBe("");
-    expect(remoteApp.latestApkUrl).toBe("");
+  it("remote APK URL points to the published 5.2.6 build", () => {
+    // The old empty-URL pin existed because the bucket file under the remote
+    // name was the original app. That file is now a verified remote build, so
+    // the fallback can offer it. The protection that matters is in
+    // lib/download-apps.ts (packageOptional: false): the remote card is still
+    // only downloadable when the live manifest declares the remote package.
+    expect(remoteApp.apkUrl).toContain("genum-solutions-remote-5.2.6.apk");
+    expect(remoteApp.latestApkUrl).toContain("genum-solutions-remote-latest.apk");
   });
 });
 
@@ -44,12 +47,12 @@ describe("Download Page Metadata", () => {
   it("all three apps have correct descriptions", () => {
     expect(androidApp.notes).toContain("native UI");
     expect(shopApp.notes).toContain("remote control removed");
-    expect(remoteApp.notes).toContain("pending upload");
+    expect(remoteApp.notes).toContain("storefront removed");
   });
 
-  it("version codes are sequential: 101, 102, 103", () => {
+  it("split apps share versionCode 110, above the frozen original's 101", () => {
     expect(androidApp.versionCode).toBe(101);
-    expect(shopApp.versionCode).toBe(102);
-    expect(remoteApp.versionCode).toBe(103);
+    expect(shopApp.versionCode).toBe(110);
+    expect(remoteApp.versionCode).toBe(110);
   });
 });

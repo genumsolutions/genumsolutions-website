@@ -101,8 +101,11 @@ describe("getDownloadApps", () => {
 
     expect(liveDataUnavailable).toBe(true);
     expect(apps.find((app) => app.key === "android")?.apkUrl).toContain("5.1.0");
-    expect(apps.find((app) => app.key === "shop")?.apkUrl).toContain("shop-5.1.0");
-    // The pinned remote fallback has no URL, so it stays uninstallable.
+    expect(apps.find((app) => app.key === "shop")?.apkUrl).toContain("shop-5.2.6");
+    // Remote stays uninstallable without a manifest, but not because the
+    // fallback lacks a URL any more: it now has one. `packageOptional: false`
+    // means no manifest = no proof of package identity = no download.
+    expect(apps.find((app) => app.key === "remote")?.apkUrl).toContain("remote-5.2.6");
     expect(apps.find((app) => app.key === "remote")?.available).toBe(false);
   });
 });

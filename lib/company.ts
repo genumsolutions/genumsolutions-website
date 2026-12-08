@@ -213,15 +213,17 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
 }
 
 /**
- * Shop app info pinned to the shop repo release (5.1.0, build 102).
+ * Shop app info — FALLBACK ONLY, shown when the live manifest cannot be fetched.
+ * Kept in step with the published release (5.2.6, build 110) so a network blip
+ * advertises a real, installable build instead of an old one.
  */
 export const shopApp: AppInfo = {
-  version: "5.1.0",
-  versionCode: 102,
+  version: "5.2.6",
+  versionCode: 110,
   sizeLabel: "37.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.1.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.2.6.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-latest.apk",
   releaseUrl:
@@ -230,32 +232,36 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "v5.1.0 — storefront catalogue, cart, checkout, orders, printing, projects, services — remote control removed.",
-  updatedAt: "2026-12-06T18:30:23.289Z",
+    "v5.2.6 — storefront catalogue, cart, checkout, orders, printing, projects, services; remote control removed; over-the-air updates enabled.",
+  updatedAt: "2026-12-08T07:43:59.574Z",
 };
 
 /**
- * Remote app info pinned to the remote repo release (latest from origin/main).
+ * Remote app info — FALLBACK ONLY, shown when the live manifest cannot be fetched.
+ *
+ * The old why-no-download note is gone: the bucket file is now a verified
+ * `com.genumsolutions.remote` build, so there is a real APK to offer. The
+ * download is still gated on the live manifest's `package` field (see
+ * lib/download-apps.ts, packageOptional: false) — that guard is what stopped
+ * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "5.1.0",
-  versionCode: 103,
-  sizeLabel: "—",
+  version: "5.2.6",
+  versionCode: 110,
+  sizeLabel: "38.5 MB",
   arch: "Android · 64-bit",
-  // 2026-12-07: the file currently in the bucket is NOT the remote build — its
-  // manifest is the original com.genumsolutions.app v5.0.1 app, so installing
-  // it updates/replaces the original app and shows its icon. No download until
-  // a correctly signed build 103 is uploaded (upload-release.mjs now verifies
-  // the APK package/version before publishing).
-  apkUrl: "",
-  latestApkUrl: "",
+  apkUrl:
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.2.6.apk",
+  latestApkUrl:
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release-remote.json",
   appsPagePath: "/app",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "Build 103 pending upload — the current bucket file is the original app and must not be installed.",
+    "v5.2.6 — control app: Home, Projects, Preferences and admin; storefront removed; over-the-air updates enabled.",
+  updatedAt: "2026-12-08T07:43:12.866Z",
 };
 
 /**
