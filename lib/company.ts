@@ -72,6 +72,13 @@ export type AppInfo = {
   appsPagePath: string;
   /** What changed in the latest publish ("OTA · …" for short updates). */
   notes?: string;
+  /**
+   * How the latest publish reached devices:
+   *   "ota" - a same-version JS bundle over expo-updates (no reinstall),
+   *   "apk" - a version bump with a new signed APK.
+   * Derived from the manifest notes, which ota-only.yml prefixes with "OTA ·".
+   */
+  updateChannel?: "ota" | "apk";
   /** ISO timestamp when this pinned build was published to the bucket. */
   updatedAt?: string;
   /** Minimum Android release the APK installs on (sdkVersion 24 = Android 7.0). */
@@ -164,7 +171,13 @@ export function appInfoFromManifest(manifest: Record<string, unknown>): Partial<
   }
   // Human-facing metadata (optional). Present on every real manifest; absent
   // on the bundled fallback so nothing is wiped to empty in dev/offline.
-  if (typeof manifest.notes === "string" && manifest.notes) info.notes = manifest.notes;
+  if (typeof manifest.notes === "string" && manifest.notes) {
+    info.notes = manifest.notes;
+    // scripts/sync-ota-manifest.mjs prefixes an OTA publish with "OTA · " and
+    // preserves every APK field; upload-release.mjs never writes that prefix.
+    // So the prefix is a reliable marker of which channel last published.
+    info.updateChannel = /^ota\b/i.test(manifest.notes.trim()) ? "ota" : "apk";
+  }
   if (typeof manifest.updated_at === "string" && manifest.updated_at) {
     info.updatedAt = manifest.updated_at;
   }
@@ -173,15 +186,19 @@ export function appInfoFromManifest(manifest: Record<string, unknown>): Partial<
 
 /**
  * Strip machine-only build identifiers from a manifest note before it reaches
- * a visitor. `upload-release.mjs` writes "OTA · Short update (<commit>)" for
- * an OTA-only publish; the commit is needed by ota-guard, not by a customer.
- * The note itself stays useful (it still says the build arrived over the air).
+ * a visitor. `sync-ota-manifest.mjs` writes "OTA · Short update (<commit>)" for
+ * an OTA-only publish; the commit is needed by the repo/CI history, not by a
+ * customer.
+ *
+ * The generic "Short update" carries no information for a visitor, and the
+ * card already shows an OTA badge from `updateChannel`, so it is dropped here
+ * rather than rendered as a second sentence saying the same thing.
  */
 export function visibleReleaseNote(notes?: string): string | undefined {
   if (!notes) return undefined;
   const cleaned = notes.replace(/\s*\([0-9a-f]{7,40}\)\s*$/i, "").trim();
   if (/^OTA\s*·\s*Short update$/i.test(cleaned)) {
-    return "Delivered as an over-the-air update.";
+    return undefined;
   }
   return cleaned || undefined;
 }

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { androidApp, appInfoFromManifest, sizeLabelFromManifest } from "../lib/company";
+import {
+  androidApp,
+  appInfoFromManifest,
+  sizeLabelFromManifest,
+  visibleReleaseNote,
+} from "../lib/company";
 
 // The /app download section must show exactly what is actually downloadable.
 // The live release.json manifest is the single source of truth — it is only
@@ -66,6 +71,55 @@ describe("appInfoFromManifest", () => {
 
   it("ignores empty / non-numeric fields", () => {
     expect(appInfoFromManifest({ version: "", version_code: NaN, apkUrl: "" })).toEqual({});
+  });
+});
+
+describe("updateChannel (OTA vs APK on the /app card)", () => {
+  it("marks an OTA-prefixed manifest as the ota channel", () => {
+    expect(
+      appInfoFromManifest({ version: "5.2.5", notes: "OTA · Short update (60f1b1103313)" })
+        .updateChannel
+    ).toBe("ota");
+  });
+
+  it("marks a normal release note as the apk channel", () => {
+    expect(
+      appInfoFromManifest({
+        version: "5.2.5",
+        notes: "Fully native rebuild: native UI, native auth",
+      }).updateChannel
+    ).toBe("apk");
+  });
+
+  it("leaves the channel unset when there is no note", () => {
+    expect(appInfoFromManifest({ version: "5.2.5" }).updateChannel).toBeUndefined();
+  });
+
+  it("does not mistake a note that merely mentions OTA for the ota channel", () => {
+    expect(appInfoFromManifest({ notes: "Fixes the OTA settings screen" }).updateChannel).toBe(
+      "apk"
+    );
+  });
+});
+
+describe("visibleReleaseNote", () => {
+  it("drops the machine commit hash from an OTA note", () => {
+    expect(visibleReleaseNote("OTA · Short update (60f1b1103313)")).toBeUndefined();
+  });
+
+  it("keeps a meaningful OTA note and strips only the commit", () => {
+    expect(visibleReleaseNote("OTA · Fix joystick drift (60f1b110)")).toBe(
+      "OTA · Fix joystick drift"
+    );
+  });
+
+  it("passes a plain release note through unchanged", () => {
+    expect(visibleReleaseNote("Fully native rebuild")).toBe("Fully native rebuild");
+  });
+
+  it("returns undefined for missing/empty notes", () => {
+    expect(visibleReleaseNote(undefined)).toBeUndefined();
+    expect(visibleReleaseNote("")).toBeUndefined();
   });
 });
 

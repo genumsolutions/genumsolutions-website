@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Copy, Download, Lock, Settings2, ShieldCheck, Smartphone } from "lucide-react";
-import type { Company } from "../lib/company";
+import { visibleReleaseNote, type Company } from "../lib/company";
 import type { DownloadApp } from "../lib/download-apps";
 
 /** Format the release date as a FIXED string via UTC getters. */
@@ -202,12 +202,32 @@ export default function AppDownloadClient({
                     </div>
 
                     {app.updatedAt && (
-                      <p className="mt-3 text-xs leading-5 text-slate-400">
-                        Last published:{" "}
-                        <time dateTime={app.updatedAt} className="font-semibold text-slate-500">
-                          {formatReleaseDateUtc(app.updatedAt)}
-                        </time>
-                        {app.notes ? <span className="text-slate-500"> · {app.notes}</span> : null}
+                      <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-5 text-slate-400">
+                        <span>
+                          Last published:{" "}
+                          <time dateTime={app.updatedAt} className="font-semibold text-slate-500">
+                            {formatReleaseDateUtc(app.updatedAt)}
+                          </time>
+                        </span>
+                        {app.updateChannel ? (
+                          <span
+                            className={
+                              app.updateChannel === "ota"
+                                ? "inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-sky-700"
+                                : "inline-flex items-center rounded-full border border-line bg-mist px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-ink"
+                            }
+                            title={
+                              app.updateChannel === "ota"
+                                ? "Delivered over the air: the same version reloads with the fix, no reinstall"
+                                : "Published as a new signed APK: install the new build to update"
+                            }
+                          >
+                            {app.updateChannel === "ota" ? "OTA update" : "APK release"}
+                          </span>
+                        ) : null}
+                        {visibleReleaseNote(app.notes) ? (
+                          <span className="text-slate-500">· {visibleReleaseNote(app.notes)}</span>
+                        ) : null}
                       </p>
                     )}
                   </div>
