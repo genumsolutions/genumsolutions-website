@@ -214,16 +214,16 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
 
 /**
  * Shop app info — FALLBACK ONLY, shown when the live manifest cannot be fetched.
- * Kept in step with the published release (5.2.6, build 110) so a network blip
+ * Kept in step with the published release (5.2.8, build 111) so a network blip
  * advertises a real, installable build instead of an old one.
  */
 export const shopApp: AppInfo = {
-  version: "5.2.6",
-  versionCode: 110,
+  version: "5.2.8",
+  versionCode: 111,
   sizeLabel: "37.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.2.6.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.2.8.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-latest.apk",
   releaseUrl:
@@ -232,8 +232,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "v5.2.6 — storefront catalogue, cart, checkout, orders, printing, projects, services; remote control removed; over-the-air updates enabled.",
-  updatedAt: "2026-12-08T07:43:59.574Z",
+    "v5.2.8 — storefront catalogue, cart, checkout, orders, printing, projects, services; remote control removed; over-the-air updates enabled.",
+  updatedAt: "2026-12-09T06:57:14.723Z",
 };
 
 /**
@@ -246,12 +246,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "5.2.6",
-  versionCode: 110,
+  version: "5.2.8",
+  versionCode: 111,
   sizeLabel: "38.5 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.2.6.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.2.8.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -260,8 +260,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "v5.2.6 — control app: Home, Projects, Preferences and admin; storefront removed; over-the-air updates enabled.",
-  updatedAt: "2026-12-08T07:43:12.866Z",
+    "v5.2.8 — control app: Home, Projects, Preferences and admin; storefront removed; over-the-air updates enabled.",
+  updatedAt: "2026-12-09T06:28:31.589Z",
 };
 
 /**
