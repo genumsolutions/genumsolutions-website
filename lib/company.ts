@@ -218,12 +218,12 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
  * advertises a real, installable build instead of an old one.
  */
 export const shopApp: AppInfo = {
-  version: "5.2.8",
-  versionCode: 111,
+  version: "5.2.9",
+  versionCode: 112,
   sizeLabel: "37.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.2.8.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.2.9.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-latest.apk",
   releaseUrl:
@@ -232,8 +232,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "v5.2.8 — storefront catalogue, cart, checkout, orders, printing, projects, services; remote control removed; over-the-air updates enabled.",
-  updatedAt: "2026-12-09T06:57:14.723Z",
+    "v5.2.9 — storefront catalogue, cart, checkout, orders, printing, projects, services; remote control removed; over-the-air updates enabled.",
+  updatedAt: "2026-12-09T10:59:51.372Z",
 };
 
 /**
