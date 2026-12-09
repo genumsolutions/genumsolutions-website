@@ -5,7 +5,12 @@
 // Returns the same shapes the pages consumed from the old static
 // lib/programs.ts so rendering code did not need to change.
 // =====================================================================
-import { localCurriculumHighlights, localPilotCosts, localTrainingPrograms } from "./programs-data";
+import {
+  localCurriculumHighlights,
+  localCurriculumProjects,
+  localPilotCosts,
+  localTrainingPrograms,
+} from "./programs-data";
 import { createServiceClient, supabaseConfigured } from "./supabase/server";
 
 // U-48 ISR flip: unstable_noStore() removed from all three reads. / and
@@ -118,4 +123,22 @@ export async function getCurriculumHighlights(): Promise<CurriculumHighlight[]> 
     console.error("Supabase curriculum read failed; using local data.", error);
     return localCurriculumHighlights.map(({ ageBand, items }) => ({ ageBand, items }));
   }
+}
+
+export type CurriculumProject = {
+  id: string;
+  title: string;
+  description: string;
+  materials?: string;
+};
+
+export async function getCurriculumProjects(): Promise<CurriculumProject[]> {
+  // No dedicated DB table yet; bundled catalog (ported from the remote app's
+  // Learning tab) is the source of truth. Falls back gracefully if empty.
+  return localCurriculumProjects.map(({ id, title, description, materials }) => ({
+    id,
+    title,
+    description,
+    materials,
+  }));
 }

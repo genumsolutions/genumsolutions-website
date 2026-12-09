@@ -20,6 +20,7 @@ import {
 const nav = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  { label: "Learning", href: "/learning" },
   { label: "Products", href: "/products" },
   { label: "Projects", href: "/projects" },
   { label: "Control Panel", href: "/tools" },
