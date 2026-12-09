@@ -70,6 +70,12 @@ const services = [
     href: "/services",
     cta: "Start a proposal",
   },
+  {
+    title: "Learning & curriculum",
+    body: "Age-banded STEM projects, training programs, and a 26-project yearly catalog for schools and clubs.",
+    href: "/learning",
+    cta: "Explore learning",
+  },
 ];
 
 const stats = [
