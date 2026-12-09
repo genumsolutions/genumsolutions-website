@@ -248,7 +248,7 @@ export const shopApp: AppInfo = {
 export const remoteApp: AppInfo = {
   version: "5.2.8",
   versionCode: 111,
-  sizeLabel: "38.5 MB",
+  sizeLabel: "38.6 MB",
   arch: "Android · 64-bit",
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.2.8.apk",
@@ -261,7 +261,7 @@ export const remoteApp: AppInfo = {
   packageId: "com.genumsolutions.remote",
   notes:
     "v5.2.8 — control app: Home, Projects, Preferences and admin; storefront removed; over-the-air updates enabled.",
-  updatedAt: "2026-12-09T06:28:31.589Z",
+  updatedAt: "2026-12-09T07:14:21.083Z",
 };
 
 /**
