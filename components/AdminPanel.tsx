@@ -30,6 +30,8 @@ import AdminActivity from "./admin/AdminActivity";
 
 import AdminOrders from "./admin/AdminOrders";
 
+import AdminSubTabs from "./admin/AdminSubTabs";
+
 import AdminFinance from "./admin/AdminFinance";
 
 import AdminProducts from "./admin/AdminProducts";
@@ -89,6 +91,11 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
   const setMessage: (msg: string) => void = (m: string) => setMessageRaw(m);
   const [products, setProducts] = useState(initialProducts);
 
+  // Orders used to render a status strip (from AdminOrders) plus a finance strip
+  // (from AdminFinance) — two sub-tab rows stacked on one page. The Orders tab
+  // now owns ONE strip and shows either the order list or the money panels.
+  const [orderSection, setOrderSection] = useState<"Orders" | "Finance">("Orders");
+
   const [visited, setVisited] = useState<Set<number>>(() => new Set([0]));
 
   const canDelete = isAdminRole(currentRole);
@@ -127,9 +134,14 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
       case "Orders":
         return (
           <>
-            <AdminOrders canDelete={canDelete} />
+            <AdminSubTabs
+              items={["Orders", "Finance"] as const}
+              value={orderSection}
+              onChange={setOrderSection}
+              label="Orders sections"
+            />
 
-            <AdminFinance />
+            {orderSection === "Orders" ? <AdminOrders canDelete={canDelete} /> : <AdminFinance />}
           </>
         );
 
