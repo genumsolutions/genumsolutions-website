@@ -31,6 +31,7 @@ const ADMIN_TABS = [
   "3D Products",
   "Projects",
   "Content",
+  "Learning",
   "Users",
   "Settings",
 ];

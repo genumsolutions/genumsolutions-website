@@ -17,6 +17,7 @@ import {
   Box,
   Package,
   FileText,
+  GraduationCap,
   Users,
   Settings as SettingsIcon,
 } from "lucide-react";
@@ -38,6 +39,7 @@ import AdminPrint from "./admin/AdminPrint";
 import AdminProjectPackages from "./admin/AdminProjectPackages";
 
 import AdminContent from "./admin/AdminContent";
+import AdminLearning from "./admin/AdminLearning";
 
 import AdminUsers from "./admin/AdminUsers";
 
@@ -73,6 +75,8 @@ const TAB_ICONS: TabIconMap = {
   Projects: Package,
 
   Content: FileText,
+
+  Learning: GraduationCap,
 
   Users: Users,
 
@@ -181,6 +185,9 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
         // Content sub-tabs. Rendering those panels here too duplicated every
         // section and made the sub-tab strip look decorative.
         return <AdminContent setMessage={setMessage} canDelete={canDelete} />;
+
+      case "Learning":
+        return <AdminLearning setMessage={setMessage} canDelete={canDelete} />;
 
       case "Users":
         return (

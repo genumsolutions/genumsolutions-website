@@ -30,6 +30,7 @@ export const TABS = [
   "3D Products",
   "Projects",
   "Content",
+  "Learning",
   "Users",
   "Settings",
 ] as const;
@@ -49,6 +50,7 @@ export const TAB_HINTS: Record<Tab, string> = {
   "3D Products": "The /3d-printing catalog.",
   Projects: "Bundles sold on /projects, including pre-packaged kits.",
   Content: "Services, journal posts and the home page copy.",
+  Learning: "Training programs, curriculum highlights and the project catalog.",
   Users: "Accounts, roles, messages, project profiles, activity and diagnostics.",
   Settings: "Company details, socials and contact channels.",
 };

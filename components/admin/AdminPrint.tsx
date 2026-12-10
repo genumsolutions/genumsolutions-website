@@ -487,7 +487,7 @@ export default function AdminPrint({ products, onProductsChange, setMessage, can
 
   return (
     <div className="mt-4 min-w-0">
-      <div className="flex flex-wrap gap-1.5 border-b border-line pb-3">
+      <div className="flex gap-1.5 overflow-x-auto border-b border-line pb-3 [scrollbar-width:none]">
         {SECTIONS.map((item) => (
           <button
             key={item}

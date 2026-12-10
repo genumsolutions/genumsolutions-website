@@ -2,10 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { inputClass } from "../../lib/styles";
-import AdminRows from "./AdminRows";
 import AdminServices from "./AdminServices";
 import AdminJournal from "./AdminJournal";
-import type { RowItem } from "./AdminRows";
 import AdminSubTabs from "./AdminSubTabs";
 import { LoadingRow, PanelCard, SaveBar, editorCardTitle } from "./admin-helpers";
 
@@ -24,21 +22,12 @@ export default function AdminContent({ setMessage, canDelete }: Props) {
   const [busy, setBusy] = useState(false);
   const [subTab, setSubTab] = useState<SubTab>("Services");
 
-  const [programs, setPrograms] = useState<RowItem[]>([]);
-  const [pilots, setPilots] = useState<RowItem[]>([]);
-  const [curricula, setCurricula] = useState<RowItem[]>([]);
-
   useEffect(() => {
-    void Promise.all([
-      fetch("/api/admin/content").then((r) => (r.ok ? r.json() : Promise.reject())),
-      fetch("/api/admin/settings").then((r) => (r.ok ? r.json() : Promise.reject())),
-    ])
-      .then(([content, settings]) => {
+    void fetch("/api/admin/content")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((content) => {
         setHomeTitle(content.homeTitle || "");
         setHomeBody(content.homeBody || "");
-        setPrograms(settings.trainingPrograms ?? []);
-        setPilots(settings.pilotCostLines ?? []);
-        setCurricula(settings.curriculumHighlights ?? []);
       })
       .catch(() => setMessage("Could not load site content."))
       .finally(() => setLoaded(true));
@@ -119,36 +108,6 @@ export default function AdminContent({ setMessage, canDelete }: Props) {
               </form>
             )}
           </PanelCard>
-
-          <div className="grid gap-6">
-            <AdminRows
-              kind="training"
-              rows={programs}
-              onChange={setPrograms}
-              caption="Training programs"
-              hint="Windo training shows on the app home + website pages."
-              canDelete={canDelete}
-              setMessage={setMessage}
-            />
-            <AdminRows
-              kind="pilot"
-              rows={pilots}
-              onChange={setPilots}
-              caption="Pilot cost lines"
-              hint="Running costs shown on the app home screen."
-              canDelete={canDelete}
-              setMessage={setMessage}
-            />
-            <AdminRows
-              kind="curriculum"
-              rows={curricula}
-              onChange={setCurricula}
-              caption="Curriculum highlights"
-              hint="Age-band skills for the app home screen."
-              canDelete={canDelete}
-              setMessage={setMessage}
-            />
-          </div>
         </div>
       )}
     </div>
