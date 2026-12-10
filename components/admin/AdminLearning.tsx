@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LoadingRow, PanelCard } from "./admin-helpers";
+import { LoadingRow } from "./admin-helpers";
 import AdminRows from "./AdminRows";
 import type { RowItem } from "./AdminRows";
 
+// AdminRows already renders its own card with the title, count, hint and the
+// "+ New …" button, so this screen just stacks the three editors. Wrapping each
+// one in another PanelCard printed every title twice ("Training programs" then
+// "Training programs (4)") with the same sentence underneath.
 export default function AdminLearning({
   setMessage,
   canDelete,
@@ -39,53 +43,35 @@ export default function AdminLearning({
 
   return (
     <div className="mt-4 space-y-6">
-      <PanelCard>
-        <h2 className="font-display text-xl font-bold text-ink">Training programs</h2>
-        <p className="mt-1 text-sm text-muted">Shown on the Learning page and app home.</p>
-        <div className="mt-4">
-          <AdminRows
-            kind="training"
-            rows={programs}
-            onChange={setPrograms}
-            caption="Training programs"
-            hint="Windo training shows on the app home + website pages."
-            canDelete={canDelete}
-            setMessage={setMessage}
-          />
-        </div>
-      </PanelCard>
+      <AdminRows
+        kind="training"
+        rows={programs}
+        onChange={setPrograms}
+        caption="Training programs"
+        hint="Shown on the Learning page and the app home."
+        canDelete={canDelete}
+        setMessage={setMessage}
+      />
 
-      <PanelCard>
-        <h2 className="font-display text-xl font-bold text-ink">Pilot cost lines</h2>
-        <p className="mt-1 text-sm text-muted">Running costs shown on the app home screen.</p>
-        <div className="mt-4">
-          <AdminRows
-            kind="pilot"
-            rows={pilots}
-            onChange={setPilots}
-            caption="Pilot cost lines"
-            hint="Running costs shown on the app home screen."
-            canDelete={canDelete}
-            setMessage={setMessage}
-          />
-        </div>
-      </PanelCard>
+      <AdminRows
+        kind="pilot"
+        rows={pilots}
+        onChange={setPilots}
+        caption="Pilot cost lines"
+        hint="Running costs shown on the app home screen."
+        canDelete={canDelete}
+        setMessage={setMessage}
+      />
 
-      <PanelCard>
-        <h2 className="font-display text-xl font-bold text-ink">Curriculum highlights</h2>
-        <p className="mt-1 text-sm text-muted">Age-band skills for the app home screen.</p>
-        <div className="mt-4">
-          <AdminRows
-            kind="curriculum"
-            rows={curricula}
-            onChange={setCurricula}
-            caption="Curriculum highlights"
-            hint="Age-band skills for the app home screen."
-            canDelete={canDelete}
-            setMessage={setMessage}
-          />
-        </div>
-      </PanelCard>
+      <AdminRows
+        kind="curriculum"
+        rows={curricula}
+        onChange={setCurricula}
+        caption="Curriculum highlights"
+        hint="Age-band skills for the app home screen."
+        canDelete={canDelete}
+        setMessage={setMessage}
+      />
     </div>
   );
 }

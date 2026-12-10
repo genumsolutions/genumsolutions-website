@@ -36,13 +36,28 @@ export async function getPageViewStats(options: { days?: number } = {}): Promise
   todayStart.setHours(0, 0, 0, 0);
   const todayISO = todayStart.toISOString();
 
-  // Reduced from 4 to 2 queries: fetch all rows once, compute counts in JS
-  const [allResult, todayResult] = await Promise.all([
-    supabase.from("page_views").select("path, created_at, user_id").gte("created_at", since),
+  // Reduced from 4 to 2 queries: fetch all rows once, compute counts in JS.
+  // The dashboard counts pages, so the WebVitals beacons (`__vitals:LCP`, …)
+  // are filtered out of both queries: they used to fill Top Pages and inflate
+  // the view total.
+  const [allResult, todayResult, totalResult] = await Promise.all([
+    supabase
+      .from("page_views")
+      .select("path, created_at, user_id")
+      .gte("created_at", since)
+      .not("path", "like", "__vitals:%"),
     supabase
       .from("page_views")
       .select("*", { count: "exact", head: true })
-      .gte("created_at", todayISO),
+      .gte("created_at", todayISO)
+      .not("path", "like", "__vitals:%"),
+    // The row list is capped at 1,000 by PostgREST, so counting its length
+    // reported "1000" as the 30-day total as soon as traffic passed the cap.
+    supabase
+      .from("page_views")
+      .select("*", { count: "exact", head: true })
+      .gte("created_at", since)
+      .not("path", "like", "__vitals:%"),
   ]);
 
   const todayViews = todayResult.count ?? 0;
@@ -51,7 +66,7 @@ export async function getPageViewStats(options: { days?: number } = {}): Promise
     created_at: string;
     user_id: string | null;
   }[];
-  const totalViews = allRows.length;
+  const totalViews = totalResult.count ?? allRows.length;
 
   // Aggregate top paths
   const pathMap = new Map<string, { count: number; users: Set<string> }>();
