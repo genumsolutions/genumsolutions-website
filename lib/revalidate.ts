@@ -64,8 +64,9 @@ export function revalidateContent(): void {
   safe("/");
 }
 
-export function revalidateJournal(): void {
+export function revalidateJournal(id?: string): void {
   safe("/journal");
+  if (id) safe(`/journal/${id}`);
 }
 
 export function revalidateCompany(): void {

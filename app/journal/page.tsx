@@ -28,9 +28,7 @@ export default async function JournalPage() {
         body="Tutorials, field notes, and industry observations for people building a more useful future."
       />
       <section className="mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8">
-        {/* The grid used to open straight under the page intro with no label,
-            and every card carried the same "Get in touch about this" link
-            because there is no per-post page to open. One heading, one CTA. */}
+        {/* Each card now links to its own per-post page at /journal/[id]. */}
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-black uppercase tracking-[.24em] text-navy">
@@ -67,6 +65,8 @@ export default async function JournalPage() {
                 tag={post.tag}
                 title={post.title}
                 description={post.text}
+                href={`/journal/${post.id}`}
+                cta="Read more"
               />
             ))}
           </div>
