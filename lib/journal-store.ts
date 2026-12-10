@@ -22,7 +22,7 @@ export async function getJournalPosts(): Promise<JournalPost[]> {
     const db = createServiceClient();
     const { data, error } = await db
       .from("journal_posts")
-      .select("id, tag, title, text")
+      .select("id, tag, title, text, body")
       .eq("active", true)
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: true });
@@ -33,6 +33,7 @@ export async function getJournalPosts(): Promise<JournalPost[]> {
       tag: row.tag,
       title: row.title,
       text: row.text,
+      body: row.body ?? undefined,
     }));
   } catch (error) {
     console.error("Supabase journal read failed; using local posts.", error);
@@ -53,7 +54,7 @@ export async function getManagedJournalPosts(): Promise<ManagedJournalPost[]> {
     const db = createServiceClient();
     const { data, error } = await db
       .from("journal_posts")
-      .select("id, tag, title, text, active, sort_order")
+      .select("id, tag, title, text, body, active, sort_order")
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: true });
     if (error) throw error;
@@ -69,6 +70,7 @@ export async function getManagedJournalPosts(): Promise<ManagedJournalPost[]> {
       tag: row.tag,
       title: row.title,
       text: row.text,
+      body: row.body ?? undefined,
       active: row.active !== false,
       sortOrder: row.sort_order ?? 0,
     }));
@@ -91,6 +93,7 @@ export async function saveJournalPost(post: ManagedJournalPost) {
       tag: post.tag,
       title: post.title,
       text: post.text,
+      body: post.body ?? null,
       active: post.active !== false,
       sort_order: Math.max(0, Math.round(Number(post.sortOrder) || 0)),
       updated_at: new Date().toISOString(),

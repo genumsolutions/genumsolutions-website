@@ -43,9 +43,18 @@ export default async function JournalPostPage({ params }: { params: Promise<{ id
     <PageShell>
       <PageIntro eyebrow={post.tag || "Journal"} title={post.title} body={post.text} />
       <section className="mx-auto max-w-3xl px-5 py-10 sm:py-14 lg:px-8">
+        {(post.body || "")
+          .split(/\n\s*\n/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean)
+          .map((paragraph, index) => (
+            <p key={index} className="mb-5 text-base leading-8 text-slate-700 last:mb-0">
+              {paragraph}
+            </p>
+          ))}
         <Link
           href="/journal"
-          className="inline-flex items-center gap-1.5 text-sm font-black text-navy transition hover:gap-2.5"
+          className="mt-8 inline-flex items-center gap-1.5 text-sm font-black text-navy transition hover:gap-2.5"
         >
           &larr; Back to journal
         </Link>

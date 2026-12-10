@@ -57,6 +57,7 @@ async function save(request: Request) {
       tag: (body.tag || "").trim(),
       title: body.title.trim(),
       text: (body.text || "").trim(),
+      body: (body.body || "").trim(),
       active: body.active !== false,
       sortOrder: Math.max(0, Math.round(Number(body.sortOrder) || 0)),
     };

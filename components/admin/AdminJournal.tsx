@@ -267,11 +267,20 @@ export default function AdminJournal({
                   />
                 </label>
                 <label className="min-w-0 text-sm font-bold sm:col-span-2">
-                  Text
+                  Excerpt (shown on the journal list)
                   <textarea
                     value={post.text}
                     onChange={(e) => updatePost("text", e.target.value)}
-                    rows={4}
+                    rows={3}
+                    className={`mt-2 w-full ${inputClass}`}
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold sm:col-span-2">
+                  Article body (blank line between paragraphs)
+                  <textarea
+                    value={post.body}
+                    onChange={(e) => updatePost("body", e.target.value)}
+                    rows={12}
                     className={`mt-2 w-full ${inputClass}`}
                   />
                 </label>

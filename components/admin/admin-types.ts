@@ -185,6 +185,7 @@ export type JournalItem = {
   tag: string;
   title: string;
   text: string;
+  body: string;
   active: boolean;
   sortOrder: number;
 };
@@ -194,6 +195,7 @@ export const emptyJournal: JournalItem = {
   tag: "",
   title: "",
   text: "",
+  body: "",
   active: true,
   sortOrder: 0,
 };
