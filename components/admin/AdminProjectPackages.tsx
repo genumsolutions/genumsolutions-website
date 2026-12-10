@@ -286,6 +286,9 @@ export default function AdminProjectPackages({
   const [stockFilter, setStockFilter] = useState<"all" | "in" | "low" | "out">("all");
   const [projectPage, setProjectPage] = useState(1);
   const [busy, setBusy] = useState(false);
+  const [projectEditorTab, setProjectEditorTab] = useState<"details" | "components" | "pricing">(
+    "details"
+  );
 
   // U-45: component linker state for the OPEN project editor.
   const [linkerLinks, setLinkerLinks] = useState<{ productId: string; quantity: number }[]>([]);
@@ -694,6 +697,7 @@ export default function AdminProjectPackages({
                       <button
                         onClick={() => {
                           setProduct(item);
+                          setProjectEditorTab("details");
                           focusEditor("project-package-editor");
                         }}
                         className="text-xs font-bold text-navy underline"
@@ -738,513 +742,551 @@ export default function AdminProjectPackages({
           aria-label="Project package editor"
           className="min-w-0"
         >
-          <ProjectEditor
-            product={product}
-            onChange={setProduct}
-            onSave={saveProduct}
-            onReset={() =>
-              setProduct({
-                ...emptyProduct,
-                productType: "Project package",
-                category: "Project Packages",
-                project_category: "",
-              })
-            }
-            busy={busy}
-            categories={
-              projectCategories.length ? projectCategories : ["Project Packages", "Robot Cars"]
-            }
-          />
+          {/* Sub-tabs for the project editor: Details / Components / Pricing.
+              Components and Pricing only apply to saved project packages. */}
+          <div className="mb-3 flex flex-wrap gap-2">
+            {(
+              [
+                { key: "details", label: "Details" },
+                ...(product.id && product.productType === "Project package"
+                  ? [
+                      { key: "components", label: "Components" },
+                      { key: "pricing", label: "Pricing" },
+                    ]
+                  : []),
+              ] as { key: "details" | "components" | "pricing"; label: string }[]
+            ).map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setProjectEditorTab(t.key)}
+                className={`rounded-full px-4 py-1.5 text-xs font-black transition ${
+                  projectEditorTab === t.key
+                    ? "bg-navy text-white"
+                    : "border border-line bg-white text-ink hover:border-navy"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          {projectEditorTab === "details" && (
+            <ProjectEditor
+              product={product}
+              onChange={setProduct}
+              onSave={saveProduct}
+              onReset={() =>
+                setProduct({
+                  ...emptyProduct,
+                  productType: "Project package",
+                  category: "Project Packages",
+                  project_category: "",
+                })
+              }
+              busy={busy}
+              categories={
+                projectCategories.length ? projectCategories : ["Project Packages", "Robot Cars"]
+              }
+            />
+          )}
           {/* U-45: component linker — only for a SAVED project row (needs an
               id to hang links on). Suggestions come from the matcher; staff
               adjusts quantities / removes rows, then saves. */}
-          {product.id && product.productType === "Project package" && (
-            <div className={`${editorCard} mt-4`}>
-              <button
-                type="button"
-                onClick={() => setLinkerExpanded((v) => !v)}
-                className="flex w-full items-center justify-between gap-2 text-left"
-              >
-                <h2 className={editorCardTitle}>
-                  Components used in this project ({linkerLinks.length})
-                </h2>
-                <span className="text-xs font-bold text-muted">
-                  {linkerExpanded ? "Hide" : "Show"}
-                </span>
-              </button>
-              {linkerExpanded && (
-                <>
-                  <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() => void saveComponentLinks()}
-                      disabled={linkerBusy}
-                      className="rounded-full bg-navy px-4 py-2 text-xs font-black text-white transition hover:bg-navy-dark disabled:opacity-60"
-                    >
-                      {linkerBusy ? "Saving…" : "Save component links"}
-                    </button>
-                  </div>
-                  <p className="mt-1 text-sm text-muted">
-                    Pre-filled from the project&rsquo;s materials list where the catalog matched.
-                    Link the exact Electronic Products a builder needs — they appear (with
-                    quantities) on the project&rsquo;s public page.
-                  </p>
-                  {linkerLinks.length === 0 && !linkerBusy && (
-                    <p className="mt-3 text-sm text-slate-500">
-                      No components linked yet — add from the suggestions below.
+          {projectEditorTab === "components" &&
+            product.id &&
+            product.productType === "Project package" && (
+              <div className={`${editorCard} mt-4`}>
+                <button
+                  type="button"
+                  onClick={() => setLinkerExpanded((v) => !v)}
+                  className="flex w-full items-center justify-between gap-2 text-left"
+                >
+                  <h2 className={editorCardTitle}>
+                    Components used in this project ({linkerLinks.length})
+                  </h2>
+                  <span className="text-xs font-bold text-muted">
+                    {linkerExpanded ? "Hide" : "Show"}
+                  </span>
+                </button>
+                {linkerExpanded && (
+                  <>
+                    <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void saveComponentLinks()}
+                        disabled={linkerBusy}
+                        className="rounded-full bg-navy px-4 py-2 text-xs font-black text-white transition hover:bg-navy-dark disabled:opacity-60"
+                      >
+                        {linkerBusy ? "Saving…" : "Save component links"}
+                      </button>
+                    </div>
+                    <p className="mt-1 text-sm text-muted">
+                      Pre-filled from the project&rsquo;s materials list where the catalog matched.
+                      Link the exact Electronic Products a builder needs — they appear (with
+                      quantities) on the project&rsquo;s public page.
                     </p>
-                  )}
-                  <ul className="mt-3 space-y-2">
-                    {linkerLinks.map((link) => {
-                      const linked = products.find((p) => p.id === link.productId);
-                      return (
-                        <li
-                          key={link.productId}
-                          className={`${cardRow} items-center rounded border border-line px-3 py-2`}
-                        >
-                          <span className="min-w-0 flex-1 truncate text-sm font-bold text-ink">
-                            {linked?.name ?? link.productId}
-                          </span>
-                          <label className="flex items-center gap-2 text-xs font-black text-muted">
-                            Qty
-                            <input
-                              type="number"
-                              min={1}
-                              max={99}
-                              value={link.quantity}
-                              onChange={(e) =>
-                                setLinkerLinks((current) =>
-                                  current.map((l) =>
-                                    l.productId === link.productId
-                                      ? {
-                                          ...l,
-                                          quantity: Math.max(
-                                            1,
-                                            Math.min(99, Number(e.target.value) || 1)
-                                          ),
-                                        }
-                                      : l
+                    {linkerLinks.length === 0 && !linkerBusy && (
+                      <p className="mt-3 text-sm text-slate-500">
+                        No components linked yet — add from the suggestions below.
+                      </p>
+                    )}
+                    <ul className="mt-3 space-y-2">
+                      {linkerLinks.map((link) => {
+                        const linked = products.find((p) => p.id === link.productId);
+                        return (
+                          <li
+                            key={link.productId}
+                            className={`${cardRow} items-center rounded border border-line px-3 py-2`}
+                          >
+                            <span className="min-w-0 flex-1 truncate text-sm font-bold text-ink">
+                              {linked?.name ?? link.productId}
+                            </span>
+                            <label className="flex items-center gap-2 text-xs font-black text-muted">
+                              Qty
+                              <input
+                                type="number"
+                                min={1}
+                                max={99}
+                                value={link.quantity}
+                                onChange={(e) =>
+                                  setLinkerLinks((current) =>
+                                    current.map((l) =>
+                                      l.productId === link.productId
+                                        ? {
+                                            ...l,
+                                            quantity: Math.max(
+                                              1,
+                                              Math.min(99, Number(e.target.value) || 1)
+                                            ),
+                                          }
+                                        : l
+                                    )
                                   )
+                                }
+                                className="w-16 rounded border border-line px-2 py-1 text-right text-sm text-ink"
+                                aria-label={`Quantity for ${linked?.name ?? link.productId}`}
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setLinkerLinks((current) =>
+                                  current.filter((l) => l.productId !== link.productId)
                                 )
                               }
-                              className="w-16 rounded border border-line px-2 py-1 text-right text-sm text-ink"
-                              aria-label={`Quantity for ${linked?.name ?? link.productId}`}
-                            />
-                          </label>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setLinkerLinks((current) =>
-                                current.filter((l) => l.productId !== link.productId)
-                              )
-                            }
-                            className="text-xs font-bold text-red-600 underline"
-                            aria-label={`Remove ${linked?.name ?? link.productId}`}
-                          >
-                            Remove
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {linkerSuggestions.length > 0 && (
-                    <div className="mt-4 border-t border-line pt-3">
-                      <p className="text-xs font-black uppercase tracking-widest text-slate-500">
-                        Matcher suggestions
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {linkerSuggestions.map((s) => {
-                          const already = linkerLinks.some((l) => l.productId === s.productId);
-                          return (
-                            <button
-                              key={s.label}
-                              type="button"
-                              disabled={!s.productId || already}
-                              onClick={() => {
-                                if (!s.productId) return;
-                                setLinkerLinks((current) => [
-                                  ...current,
-                                  { productId: s.productId as string, quantity: s.quantity },
-                                ]);
-                              }}
-                              title={
-                                s.productId
-                                  ? `matched by ${s.matchedBy} (score ${s.score.toFixed(2)})`
-                                  : "no catalog match — generic part"
-                              }
-                              className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
-                                already
-                                  ? "border-line bg-mist text-slate-400"
-                                  : s.productId
-                                    ? "border-navy bg-white text-navy hover:bg-mist"
-                                    : "cursor-not-allowed border-dashed border-line text-slate-400"
-                              }`}
+                              className="text-xs font-bold text-red-600 underline"
+                              aria-label={`Remove ${linked?.name ?? link.productId}`}
                             >
-                              {already ? "✓ " : "+ "}
-                              {s.label}
-                              {s.quantity > 1 ? ` (×${s.quantity})` : ""}
+                              Remove
                             </button>
-                          );
-                        })}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    {linkerSuggestions.length > 0 && (
+                      <div className="mt-4 border-t border-line pt-3">
+                        <p className="text-xs font-black uppercase tracking-widest text-slate-500">
+                          Matcher suggestions
+                        </p>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {linkerSuggestions.map((s) => {
+                            const already = linkerLinks.some((l) => l.productId === s.productId);
+                            return (
+                              <button
+                                key={s.label}
+                                type="button"
+                                disabled={!s.productId || already}
+                                onClick={() => {
+                                  if (!s.productId) return;
+                                  setLinkerLinks((current) => [
+                                    ...current,
+                                    { productId: s.productId as string, quantity: s.quantity },
+                                  ]);
+                                }}
+                                title={
+                                  s.productId
+                                    ? `matched by ${s.matchedBy} (score ${s.score.toFixed(2)})`
+                                    : "no catalog match — generic part"
+                                }
+                                className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+                                  already
+                                    ? "border-line bg-mist text-slate-400"
+                                    : s.productId
+                                      ? "border-navy bg-white text-navy hover:bg-mist"
+                                      : "cursor-not-allowed border-dashed border-line text-slate-400"
+                                }`}
+                              >
+                                {already ? "✓ " : "+ "}
+                                {s.label}
+                                {s.quantity > 1 ? ` (×${s.quantity})` : ""}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-          )}
+                    )}
+                  </>
+                )}
+              </div>
+            )}
         </section>
       </div>
 
       {/* 2026-11-13: project pricing (mirrors the 3D print studio pricing panel).
             Only shown for a saved project package — it has an id to hang the pricing
             row on, and the catalog components it can be priced from. */}
-      {product.id && product.productType === "Project package" && (
-        <section id="project-package-pricing" aria-label="Project package pricing" className="mt-4">
-          <div className={`${editorCard} rounded-xl border border-line bg-card p-5`}>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className={editorCardTitle}>Pricing</h2>
-              <button
-                type="button"
-                disabled={pricingBusy}
-                onClick={async () => {
-                  if (!product.id) return;
-                  const next = {
-                    ...projectPricing,
-                    extras: extrasState,
-                    bulkTiers: bulkTiersState,
-                  };
-                  await saveProjectPricing_(next);
-                }}
-                className="rounded-full bg-navy px-4 py-2 text-xs font-black text-white transition hover:bg-navy-dark disabled:opacity-60"
-              >
-                {pricingBusy ? "Saving…" : "Save pricing"}
-              </button>
-            </div>
-            <p className="mt-1 text-sm text-muted">
-              Set the base charge, component markup, optional extras, bulk tiers and minimum order
-              for this project package. Prices stay hidden (rate on request) until you approve them
-              below.
-            </p>
-
-            {/* publication status + approve/withdraw */}
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-black uppercase tracking-[0.14em] text-muted">
-                  Publication status
-                </p>
-                <p className="mt-1 text-sm font-bold text-ink">
-                  {projectPricing.priceStatus === "approved"
-                    ? `Rates approved${projectPricing.priceApprovedAt ? ` on ${new Date(projectPricing.priceApprovedAt).toLocaleDateString()}` : ""}${projectPricing.priceApprovedBy ? ` by ${projectPricing.priceApprovedBy}` : ""}`
-                    : 'Draft — customers see "rate on request" and the calculator stays hidden'}
-                </p>
+      {projectEditorTab === "pricing" &&
+        product.id &&
+        product.productType === "Project package" && (
+          <section
+            id="project-package-pricing"
+            aria-label="Project package pricing"
+            className="mt-4"
+          >
+            <div className={`${editorCard} rounded-xl border border-line bg-card p-5`}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className={editorCardTitle}>Pricing</h2>
+                <button
+                  type="button"
+                  disabled={pricingBusy}
+                  onClick={async () => {
+                    if (!product.id) return;
+                    const next = {
+                      ...projectPricing,
+                      extras: extrasState,
+                      bulkTiers: bulkTiersState,
+                    };
+                    await saveProjectPricing_(next);
+                  }}
+                  className="rounded-full bg-navy px-4 py-2 text-xs font-black text-white transition hover:bg-navy-dark disabled:opacity-60"
+                >
+                  {pricingBusy ? "Saving…" : "Save pricing"}
+                </button>
               </div>
-              <button
-                type="button"
-                disabled={pricingBusy}
-                onClick={async () => {
-                  if (!product.id) return;
-                  const approved = projectPricing.priceStatus !== "approved";
-                  if (
-                    approved &&
-                    !window.confirm(
-                      "Publish the current project pricing and switch the calculator on?"
-                    )
-                  )
-                    return;
-                  await approveProjectPricing_(approved);
-                }}
-                className={`min-h-[44px] rounded-full px-5 text-xs font-black transition disabled:opacity-60 ${
-                  projectPricing.priceStatus === "approved"
-                    ? "border border-line bg-white text-ink hover:border-red-500"
-                    : "bg-navy text-white hover:bg-navy-dark"
-                }`}
-              >
-                {projectPricing.priceStatus === "approved"
-                  ? "Withdraw rates"
-                  : "Approve & publish rates"}
-              </button>
-            </div>
+              <p className="mt-1 text-sm text-muted">
+                Set the base charge, component markup, optional extras, bulk tiers and minimum order
+                for this project package. Prices stay hidden (rate on request) until you approve
+                them below.
+              </p>
 
-            <div className="mt-5 grid gap-4 xl:grid-cols-[1fr_1.3fr]">
-              <div className={editorCard}>
-                <h2 className={editorCardTitle}>Base charge &amp; markup</h2>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                  <label className="min-w-0 text-sm font-bold">
-                    Package base charge (NPR)
-                    <input
-                      type="number"
-                      min={0}
-                      value={projectPricing.packageBaseCharge}
-                      onChange={(e) =>
-                        setProjectPricing({
-                          ...projectPricing,
-                          packageBaseCharge: Math.max(0, Math.round(Number(e.target.value) || 0)),
-                        })
-                      }
-                      className={`mt-2 w-full ${inputClass}`}
-                    />
-                  </label>
-                  <label className="min-w-0 text-sm font-bold">
-                    Component markup (%)
-                    <input
-                      type="number"
-                      min={0}
-                      max={500}
-                      value={projectPricing.componentMarkupPercent}
-                      onChange={(e) =>
-                        setProjectPricing({
-                          ...projectPricing,
-                          componentMarkupPercent: Math.max(
-                            0,
-                            Math.min(500, Math.round(Number(e.target.value) || 0))
-                          ),
-                        })
-                      }
-                      className={`mt-2 w-full ${inputClass}`}
-                    />
-                  </label>
-                  <label className="min-w-0 text-sm font-bold">
-                    Minimum order (NPR)
-                    <input
-                      type="number"
-                      min={0}
-                      value={projectPricing.minimumOrder}
-                      onChange={(e) =>
-                        setProjectPricing({
-                          ...projectPricing,
-                          minimumOrder: Math.max(0, Math.round(Number(e.target.value) || 0)),
-                        })
-                      }
-                      className={`mt-2 w-full ${inputClass}`}
-                    />
-                  </label>
-                  <label className="sm:col-span-2 min-w-0 text-sm font-bold">
-                    Pricing note
-                    <input
-                      value={projectPricing.note}
-                      onChange={(e) =>
-                        setProjectPricing({
-                          ...projectPricing,
-                          note: e.target.value.slice(0, 300),
-                        })
-                      }
-                      className={`mt-2 w-full ${inputClass}`}
-                      placeholder="Internal note (not shown to customers)"
-                    />
-                  </label>
+              {/* publication status + approve/withdraw */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-[11px] font-black uppercase tracking-[0.14em] text-muted">
+                    Publication status
+                  </p>
+                  <p className="mt-1 text-sm font-bold text-ink">
+                    {projectPricing.priceStatus === "approved"
+                      ? `Rates approved${projectPricing.priceApprovedAt ? ` on ${new Date(projectPricing.priceApprovedAt).toLocaleDateString()}` : ""}${projectPricing.priceApprovedBy ? ` by ${projectPricing.priceApprovedBy}` : ""}`
+                      : 'Draft — customers see "rate on request" and the calculator stays hidden'}
+                  </p>
                 </div>
+                <button
+                  type="button"
+                  disabled={pricingBusy}
+                  onClick={async () => {
+                    if (!product.id) return;
+                    const approved = projectPricing.priceStatus !== "approved";
+                    if (
+                      approved &&
+                      !window.confirm(
+                        "Publish the current project pricing and switch the calculator on?"
+                      )
+                    )
+                      return;
+                    await approveProjectPricing_(approved);
+                  }}
+                  className={`min-h-[44px] rounded-full px-5 text-xs font-black transition disabled:opacity-60 ${
+                    projectPricing.priceStatus === "approved"
+                      ? "border border-line bg-white text-ink hover:border-red-500"
+                      : "bg-navy text-white hover:bg-navy-dark"
+                  }`}
+                >
+                  {projectPricing.priceStatus === "approved"
+                    ? "Withdraw rates"
+                    : "Approve & publish rates"}
+                </button>
               </div>
 
-              <div className={editorCard}>
-                <h2 className={editorCardTitle}>Extras &amp; bulk tiers</h2>
-
-                <div className="mt-3">
-                  <p className="text-sm font-bold">Optional extras (flat add-ons)</p>
-                  {extrasState.map((extra, index) => (
-                    <div key={extra.id ?? index} className="mt-2 flex flex-wrap items-end gap-2">
-                      <input
-                        value={extra.name}
-                        aria-label="Extra name"
-                        onChange={(e) => {
-                          const next = extrasState.map((x, i) =>
-                            i === index ? { ...x, name: e.target.value.slice(0, 60) } : x
-                          );
-                          setExtrasState(next);
-                        }}
-                        className={`min-w-0 flex-1 ${inputClass}`}
-                        placeholder="e.g. On-site training"
-                      />
+              <div className="mt-5 grid gap-4 xl:grid-cols-[1fr_1.3fr]">
+                <div className={editorCard}>
+                  <h2 className={editorCardTitle}>Base charge &amp; markup</h2>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    <label className="min-w-0 text-sm font-bold">
+                      Package base charge (NPR)
                       <input
                         type="number"
                         min={0}
-                        aria-label="Extra amount (NPR)"
-                        value={extra.amount}
-                        onChange={(e) => {
-                          const next = extrasState.map((x, i) =>
-                            i === index
-                              ? {
-                                  ...x,
-                                  amount: Math.max(0, Math.round(Number(e.target.value) || 0)),
-                                }
-                              : x
-                          );
-                          setExtrasState(next);
-                        }}
-                        className={`w-32 ${inputClass}`}
+                        value={projectPricing.packageBaseCharge}
+                        onChange={(e) =>
+                          setProjectPricing({
+                            ...projectPricing,
+                            packageBaseCharge: Math.max(0, Math.round(Number(e.target.value) || 0)),
+                          })
+                        }
+                        className={`mt-2 w-full ${inputClass}`}
                       />
-                      <button
-                        type="button"
-                        onClick={() => setExtrasState(extrasState.filter((_, i) => i !== index))}
-                        className="rounded-lg border border-line px-3 py-3 text-xs font-black text-red-600"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setExtrasState([
-                        ...extrasState,
-                        { id: `extra-${extrasState.length + 1}`, name: "", amount: 0 },
-                      ])
-                    }
-                    className="mt-2 rounded-lg border border-line px-4 py-2 text-xs font-black text-ink hover:border-navy"
-                  >
-                    Add extra
-                  </button>
+                    </label>
+                    <label className="min-w-0 text-sm font-bold">
+                      Component markup (%)
+                      <input
+                        type="number"
+                        min={0}
+                        max={500}
+                        value={projectPricing.componentMarkupPercent}
+                        onChange={(e) =>
+                          setProjectPricing({
+                            ...projectPricing,
+                            componentMarkupPercent: Math.max(
+                              0,
+                              Math.min(500, Math.round(Number(e.target.value) || 0))
+                            ),
+                          })
+                        }
+                        className={`mt-2 w-full ${inputClass}`}
+                      />
+                    </label>
+                    <label className="min-w-0 text-sm font-bold">
+                      Minimum order (NPR)
+                      <input
+                        type="number"
+                        min={0}
+                        value={projectPricing.minimumOrder}
+                        onChange={(e) =>
+                          setProjectPricing({
+                            ...projectPricing,
+                            minimumOrder: Math.max(0, Math.round(Number(e.target.value) || 0)),
+                          })
+                        }
+                        className={`mt-2 w-full ${inputClass}`}
+                      />
+                    </label>
+                    <label className="sm:col-span-2 min-w-0 text-sm font-bold">
+                      Pricing note
+                      <input
+                        value={projectPricing.note}
+                        onChange={(e) =>
+                          setProjectPricing({
+                            ...projectPricing,
+                            note: e.target.value.slice(0, 300),
+                          })
+                        }
+                        className={`mt-2 w-full ${inputClass}`}
+                        placeholder="Internal note (not shown to customers)"
+                      />
+                    </label>
+                  </div>
                 </div>
 
-                <div className="mt-5">
-                  <p className="text-sm font-bold">Bulk tiers (quantity → % off)</p>
-                  {bulkTiersState.map((tier, index) => (
-                    <div key={index} className="mt-2 flex flex-wrap items-center gap-2">
-                      <label className="text-xs font-bold">
-                        Min qty
+                <div className={editorCard}>
+                  <h2 className={editorCardTitle}>Extras &amp; bulk tiers</h2>
+
+                  <div className="mt-3">
+                    <p className="text-sm font-bold">Optional extras (flat add-ons)</p>
+                    {extrasState.map((extra, index) => (
+                      <div key={extra.id ?? index} className="mt-2 flex flex-wrap items-end gap-2">
                         <input
-                          type="number"
-                          min={1}
-                          value={tier.minQty}
+                          value={extra.name}
+                          aria-label="Extra name"
                           onChange={(e) => {
-                            const next = bulkTiersState.map((t, i) =>
-                              i === index
-                                ? {
-                                    ...t,
-                                    minQty: Math.max(1, Math.round(Number(e.target.value) || 1)),
-                                  }
-                                : t
+                            const next = extrasState.map((x, i) =>
+                              i === index ? { ...x, name: e.target.value.slice(0, 60) } : x
                             );
-                            setBulkTiersState(next);
+                            setExtrasState(next);
                           }}
-                          className={`ml-2 w-24 ${inputClass}`}
+                          className={`min-w-0 flex-1 ${inputClass}`}
+                          placeholder="e.g. On-site training"
                         />
-                      </label>
-                      <label className="text-xs font-bold">
-                        Discount %
                         <input
                           type="number"
                           min={0}
-                          max={90}
-                          value={tier.discountPercent}
+                          aria-label="Extra amount (NPR)"
+                          value={extra.amount}
                           onChange={(e) => {
-                            const next = bulkTiersState.map((t, i) =>
+                            const next = extrasState.map((x, i) =>
                               i === index
                                 ? {
-                                    ...t,
-                                    discountPercent: Math.min(
-                                      90,
-                                      Math.max(0, Math.round(Number(e.target.value) || 0))
-                                    ),
+                                    ...x,
+                                    amount: Math.max(0, Math.round(Number(e.target.value) || 0)),
                                   }
-                                : t
+                                : x
                             );
-                            setBulkTiersState(next);
+                            setExtrasState(next);
                           }}
-                          className={`ml-2 w-24 ${inputClass}`}
+                          className={`w-32 ${inputClass}`}
                         />
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setBulkTiersState(bulkTiersState.filter((_, i) => i !== index))
-                        }
-                        className="rounded-lg border border-line px-3 py-2 text-xs font-black text-red-600"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setBulkTiersState([...bulkTiersState, { minQty: 10, discountPercent: 5 }])
-                    }
-                    className="mt-2 rounded-lg border border-line px-4 py-2 text-xs font-black text-ink hover:border-navy"
-                  >
-                    Add tier
-                  </button>
+                        <button
+                          type="button"
+                          onClick={() => setExtrasState(extrasState.filter((_, i) => i !== index))}
+                          className="rounded-lg border border-line px-3 py-3 text-xs font-black text-red-600"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExtrasState([
+                          ...extrasState,
+                          { id: `extra-${extrasState.length + 1}`, name: "", amount: 0 },
+                        ])
+                      }
+                      className="mt-2 rounded-lg border border-line px-4 py-2 text-xs font-black text-ink hover:border-navy"
+                    >
+                      Add extra
+                    </button>
+                  </div>
+
+                  <div className="mt-5">
+                    <p className="text-sm font-bold">Bulk tiers (quantity → % off)</p>
+                    {bulkTiersState.map((tier, index) => (
+                      <div key={index} className="mt-2 flex flex-wrap items-center gap-2">
+                        <label className="text-xs font-bold">
+                          Min qty
+                          <input
+                            type="number"
+                            min={1}
+                            value={tier.minQty}
+                            onChange={(e) => {
+                              const next = bulkTiersState.map((t, i) =>
+                                i === index
+                                  ? {
+                                      ...t,
+                                      minQty: Math.max(1, Math.round(Number(e.target.value) || 1)),
+                                    }
+                                  : t
+                              );
+                              setBulkTiersState(next);
+                            }}
+                            className={`ml-2 w-24 ${inputClass}`}
+                          />
+                        </label>
+                        <label className="text-xs font-bold">
+                          Discount %
+                          <input
+                            type="number"
+                            min={0}
+                            max={90}
+                            value={tier.discountPercent}
+                            onChange={(e) => {
+                              const next = bulkTiersState.map((t, i) =>
+                                i === index
+                                  ? {
+                                      ...t,
+                                      discountPercent: Math.min(
+                                        90,
+                                        Math.max(0, Math.round(Number(e.target.value) || 0))
+                                      ),
+                                    }
+                                  : t
+                              );
+                              setBulkTiersState(next);
+                            }}
+                            className={`ml-2 w-24 ${inputClass}`}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setBulkTiersState(bulkTiersState.filter((_, i) => i !== index))
+                          }
+                          className="rounded-lg border border-line px-3 py-2 text-xs font-black text-red-600"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setBulkTiersState([...bulkTiersState, { minQty: 10, discountPercent: 5 }])
+                      }
+                      className="mt-2 rounded-lg border border-line px-4 py-2 text-xs font-black text-ink hover:border-navy"
+                    >
+                      Add tier
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {(extrasState.length > 0 ||
-              bulkTiersState.length > 0 ||
-              projectPricing.packageBaseCharge > 0 ||
-              projectPricing.componentMarkupPercent > 0 ||
-              projectPricing.minimumOrder > 0) && (
-              <div className="mt-5 border-t border-line pt-4">
-                <p className="text-xs font-black uppercase tracking-widest text-slate-500">
-                  Live estimate preview
-                </p>
-                <p className="mt-1 text-sm text-muted">
-                  Based on the components currently linked to this project (below) + the pricing
-                  rules above. This preview uses the same calculator the public page will show once
-                  you approve the rates.
-                </p>
-                {estimatePreview.available ? (
-                  <div className="mt-3 rounded-xl border border-line bg-white p-4">
-                    <p className="text-sm text-muted">
-                      Estimated indicative price
-                      {projectPricing.priceStatus === "approved"
-                        ? ""
-                        : " (draft preview — approve above to publish)"}
-                    </p>
-                    <p className="mt-2 font-display text-2xl font-bold text-ink">
-                      {formatNPR(estimatePreview.total)}
-                    </p>
-                    <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-muted">Package base charge</span>
-                        <span className="font-bold text-ink">
-                          {formatNPR(estimatePreview.packageBaseCharge)}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-muted">
-                          Components (
-                          {estimatePreview.componentsTotal > 0 ? "included" : "none linked"})
-                        </span>
-                        <span className="font-bold text-ink">
-                          {formatNPR(estimatePreview.componentsTotal)}
-                        </span>
-                      </div>
-                      {estimatePreview.extrasTotal > 0 && (
+              {(extrasState.length > 0 ||
+                bulkTiersState.length > 0 ||
+                projectPricing.packageBaseCharge > 0 ||
+                projectPricing.componentMarkupPercent > 0 ||
+                projectPricing.minimumOrder > 0) && (
+                <div className="mt-5 border-t border-line pt-4">
+                  <p className="text-xs font-black uppercase tracking-widest text-slate-500">
+                    Live estimate preview
+                  </p>
+                  <p className="mt-1 text-sm text-muted">
+                    Based on the components currently linked to this project (below) + the pricing
+                    rules above. This preview uses the same calculator the public page will show
+                    once you approve the rates.
+                  </p>
+                  {estimatePreview.available ? (
+                    <div className="mt-3 rounded-xl border border-line bg-white p-4">
+                      <p className="text-sm text-muted">
+                        Estimated indicative price
+                        {projectPricing.priceStatus === "approved"
+                          ? ""
+                          : " (draft preview — approve above to publish)"}
+                      </p>
+                      <p className="mt-2 font-display text-2xl font-bold text-ink">
+                        {formatNPR(estimatePreview.total)}
+                      </p>
+                      <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
                         <div className="flex justify-between">
-                          <span className="text-muted">Extras</span>
+                          <span className="text-muted">Package base charge</span>
                           <span className="font-bold text-ink">
-                            {formatNPR(estimatePreview.extrasTotal)}
+                            {formatNPR(estimatePreview.packageBaseCharge)}
                           </span>
                         </div>
-                      )}
-                      {estimatePreview.discountPercent > 0 && (
                         <div className="flex justify-between">
                           <span className="text-muted">
-                            Bulk discount · {estimatePreview.discountPercent}%
+                            Components (
+                            {estimatePreview.componentsTotal > 0 ? "included" : "none linked"})
                           </span>
-                          <span className="font-bold text-red-600">
-                            −{formatNPR(estimatePreview.discountAmount)}
-                          </span>
-                        </div>
-                      )}
-                      {estimatePreview.minimumApplied && (
-                        <div className="flex justify-between">
-                          <span className="text-muted">Minimum order applied</span>
                           <span className="font-bold text-ink">
-                            {formatNPR(estimatePreview.minimumOrder)}
+                            {formatNPR(estimatePreview.componentsTotal)}
                           </span>
                         </div>
-                      )}
-                    </dl>
-                  </div>
-                ) : (
-                  <p className="mt-3 text-sm text-slate-500">{estimatePreview.reason}</p>
-                )}
-              </div>
-            )}
-          </div>
-        </section>
-      )}
+                        {estimatePreview.extrasTotal > 0 && (
+                          <div className="flex justify-between">
+                            <span className="text-muted">Extras</span>
+                            <span className="font-bold text-ink">
+                              {formatNPR(estimatePreview.extrasTotal)}
+                            </span>
+                          </div>
+                        )}
+                        {estimatePreview.discountPercent > 0 && (
+                          <div className="flex justify-between">
+                            <span className="text-muted">
+                              Bulk discount · {estimatePreview.discountPercent}%
+                            </span>
+                            <span className="font-bold text-red-600">
+                              −{formatNPR(estimatePreview.discountAmount)}
+                            </span>
+                          </div>
+                        )}
+                        {estimatePreview.minimumApplied && (
+                          <div className="flex justify-between">
+                            <span className="text-muted">Minimum order applied</span>
+                            <span className="font-bold text-ink">
+                              {formatNPR(estimatePreview.minimumOrder)}
+                            </span>
+                          </div>
+                        )}
+                      </dl>
+                    </div>
+                  ) : (
+                    <p className="mt-3 text-sm text-slate-500">{estimatePreview.reason}</p>
+                  )}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
       {/* project package preview portal — the "eye" button in the list opens
           a full-screen preview. Portal to <body> so the tab track's transform +
