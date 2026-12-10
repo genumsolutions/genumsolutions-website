@@ -5,39 +5,39 @@ import { androidApp, shopApp, remoteApp } from "../lib/company";
 // the page shows when the live manifests cannot be reached. Live values are
 // covered by tests/download-apps.test.ts.
 describe("App Info Versions", () => {
-  it("android app is 5.1.0/101", () => {
-    expect(androidApp.version).toBe("5.1.0");
-    expect(androidApp.versionCode).toBe(101);
+  it("android app is 5.2.0/102", () => {
+    expect(androidApp.version).toBe("5.2.0");
+    expect(androidApp.versionCode).toBe(102);
   });
 
-  it("shop app is 5.2.9/112 (shop, remote control removed)", () => {
-    expect(shopApp.version).toBe("5.2.9");
-    expect(shopApp.versionCode).toBe(112);
+  it("shop app is 5.3.0/113 (shop, remote control removed)", () => {
+    expect(shopApp.version).toBe("5.3.0");
+    expect(shopApp.versionCode).toBe(113);
   });
 
-  it("remote app is 5.2.9/112 with a downloadable build", () => {
-    expect(remoteApp.version).toBe("5.2.9");
-    expect(remoteApp.versionCode).toBe(112);
+  it("remote app is 5.3.0/113 with a downloadable build", () => {
+    expect(remoteApp.version).toBe("5.3.0");
+    expect(remoteApp.versionCode).toBe(113);
   });
 });
 
 // Verify all three apps have download URLs
 describe("App Download URLs", () => {
-  it("android APK URL points to 5.1.0", () => {
-    expect(androidApp.apkUrl).toContain("genum-solutions-5.1.0.apk");
+  it("android APK URL points to 5.2.0", () => {
+    expect(androidApp.apkUrl).toContain("genum-solutions-5.2.0.apk");
   });
 
-  it("shop APK URL points to the published 5.2.9 build", () => {
-    expect(shopApp.apkUrl).toContain("genum-solutions-shop-5.2.9.apk");
+  it("shop APK URL points to the published 5.3.0 build", () => {
+    expect(shopApp.apkUrl).toContain("genum-solutions-shop-5.3.0.apk");
   });
 
-  it("remote APK URL points to the published 5.2.6 build", () => {
+  it("remote APK URL points to the published 5.3.0 build", () => {
     // The old empty-URL pin existed because the bucket file under the remote
     // name was the original app. That file is now a verified remote build, so
     // the fallback can offer it. The protection that matters is in
     // lib/download-apps.ts (packageOptional: false): the remote card is still
     // only downloadable when the live manifest declares the remote package.
-    expect(remoteApp.apkUrl).toContain("genum-solutions-remote-5.2.9.apk");
+    expect(remoteApp.apkUrl).toContain("genum-solutions-remote-5.3.0.apk");
     expect(remoteApp.latestApkUrl).toContain("genum-solutions-remote-latest.apk");
   });
 });
@@ -50,9 +50,9 @@ describe("Download Page Metadata", () => {
     expect(remoteApp.notes).toContain("storefront removed");
   });
 
-  it("split apps share versionCode 112, above the frozen original's 101", () => {
-    expect(androidApp.versionCode).toBe(101);
-    expect(shopApp.versionCode).toBe(112);
-    expect(remoteApp.versionCode).toBe(112);
+  it("split apps share versionCode 113, above the original's 102", () => {
+    expect(androidApp.versionCode).toBe(102);
+    expect(shopApp.versionCode).toBe(113);
+    expect(remoteApp.versionCode).toBe(113);
   });
 });

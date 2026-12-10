@@ -56,8 +56,8 @@ export const company: Company = {
 
 // ---------------------------------------------------------------------------
 // App info - the public /app download is pinned to the exact build in
-// `androidApp` (5.1.0, build 101). The live Supabase release.json manifest
-// advertises the same 5.1.0 build, and it is still NOT read at render time:
+// `androidApp` (5.2.0, build 102). The live Supabase release.json manifest
+// advertises the same 5.2.0 build, and it is still NOT read at render time:
 // an exact APK pinned here, and sync-app-fallback.mjs refuses to overwrite it.
 // ---------------------------------------------------------------------------
 
@@ -89,19 +89,19 @@ export type AppInfo = {
 
 /**
  * The public download is deliberately pinned to the last repo release the
- * owner wants offered (5.1.0, build 101). The live release.json manifest
+ * owner wants offered (5.2.0, build 102). The live release.json manifest
  * is still not consulted here; do not let it overwrite this page. If the pin ever
  * moved, update PINNED_VERSION in scripts/sync-app-fallback.mjs too.
  */
-export const PINNED_APP_VERSION = "5.1.0";
+export const PINNED_APP_VERSION = "5.2.0";
 
 export const androidApp: AppInfo = {
-  version: "5.1.0",
-  versionCode: 101,
-  sizeLabel: "40.2 MB",
+  version: "5.2.0",
+  versionCode: 102,
+  sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.1.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.2.0.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -110,8 +110,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "v5.1.0 — fully native rebuild: native UI, native auth, shared Supabase data, in-app updates.",
-  updatedAt: "2026-12-07T05:05:26.896Z",
+    "v5.2.0 — native UI and auth; admin console cleanup: one sub-tab strip per section, stacked finance view, Learning and company-info fixes, journal article-body editing, project photos.",
+  updatedAt: "2026-12-10T13:19:14.694Z",
 };
 
 /**
@@ -214,16 +214,16 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
 
 /**
  * Shop app info — FALLBACK ONLY, shown when the live manifest cannot be fetched.
- * Kept in step with the published release (5.2.8, build 111) so a network blip
+ * Kept in step with the published release (5.3.0, build 113) so a network blip
  * advertises a real, installable build instead of an old one.
  */
 export const shopApp: AppInfo = {
-  version: "5.2.9",
-  versionCode: 112,
+  version: "5.3.0",
+  versionCode: 113,
   sizeLabel: "37.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.2.9.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.3.0.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-latest.apk",
   releaseUrl:
@@ -232,8 +232,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "v5.2.9 — storefront catalogue, cart, checkout, orders, printing, projects, services; remote control removed; over-the-air updates enabled.",
-  updatedAt: "2026-12-09T10:59:51.372Z",
+    "v5.3.0 — storefront catalogue, cart, checkout, orders, printing, projects and services with the cleaned-up admin console; remote control removed; over-the-air updates enabled.",
+  updatedAt: "2026-12-10T13:24:18.675Z",
 };
 
 /**
@@ -246,12 +246,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "5.2.9",
-  versionCode: 112,
+  version: "5.3.0",
+  versionCode: 113,
   sizeLabel: "38.6 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.2.9.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.3.0.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -260,8 +260,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "v5.2.9 — control app: Home, Projects, Preferences and admin; storefront removed; over-the-air updates enabled.",
-  updatedAt: "2026-12-09T10:35:01.238Z",
+    "v5.3.0 — control app: Home, Projects, Preferences and the cleaned-up admin console; storefront removed; over-the-air updates enabled.",
+  updatedAt: "2026-12-10T13:19:55.137Z",
 };
 
 /**
