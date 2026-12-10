@@ -299,6 +299,7 @@ export default function AdminProjectPackages({
     }[]
   >([]);
   const [linkerBusy, setLinkerBusy] = useState(false);
+  const [linkerExpanded, setLinkerExpanded] = useState(false);
 
   // 2026-11-13: project pricing (mirrors the 3D print studio pricing panel).
   // Loaded when a saved project opens; saved alongside the product via the
@@ -759,121 +760,136 @@ export default function AdminProjectPackages({
               adjusts quantities / removes rows, then saves. */}
           {product.id && product.productType === "Project package" && (
             <div className={`${editorCard} mt-4`}>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className={editorCardTitle}>Components used in this project</h2>
-                <button
-                  type="button"
-                  onClick={() => void saveComponentLinks()}
-                  disabled={linkerBusy}
-                  className="rounded-full bg-navy px-4 py-2 text-xs font-black text-white transition hover:bg-navy-dark disabled:opacity-60"
-                >
-                  {linkerBusy ? "Saving…" : "Save component links"}
-                </button>
-              </div>
-              <p className="mt-1 text-sm text-muted">
-                Pre-filled from the project&rsquo;s materials list where the catalog matched. Link
-                the exact Electronic Products a builder needs — they appear (with quantities) on the
-                project&rsquo;s public page.
-              </p>
-              {linkerLinks.length === 0 && !linkerBusy && (
-                <p className="mt-3 text-sm text-slate-500">
-                  No components linked yet — add from the suggestions below.
-                </p>
-              )}
-              <ul className="mt-3 space-y-2">
-                {linkerLinks.map((link) => {
-                  const linked = products.find((p) => p.id === link.productId);
-                  return (
-                    <li
-                      key={link.productId}
-                      className={`${cardRow} items-center rounded border border-line px-3 py-2`}
+              <button
+                type="button"
+                onClick={() => setLinkerExpanded((v) => !v)}
+                className="flex w-full items-center justify-between gap-2 text-left"
+              >
+                <h2 className={editorCardTitle}>
+                  Components used in this project ({linkerLinks.length})
+                </h2>
+                <span className="text-xs font-bold text-muted">
+                  {linkerExpanded ? "Hide" : "Show"}
+                </span>
+              </button>
+              {linkerExpanded && (
+                <>
+                  <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void saveComponentLinks()}
+                      disabled={linkerBusy}
+                      className="rounded-full bg-navy px-4 py-2 text-xs font-black text-white transition hover:bg-navy-dark disabled:opacity-60"
                     >
-                      <span className="min-w-0 flex-1 truncate text-sm font-bold text-ink">
-                        {linked?.name ?? link.productId}
-                      </span>
-                      <label className="flex items-center gap-2 text-xs font-black text-muted">
-                        Qty
-                        <input
-                          type="number"
-                          min={1}
-                          max={99}
-                          value={link.quantity}
-                          onChange={(e) =>
-                            setLinkerLinks((current) =>
-                              current.map((l) =>
-                                l.productId === link.productId
-                                  ? {
-                                      ...l,
-                                      quantity: Math.max(
-                                        1,
-                                        Math.min(99, Number(e.target.value) || 1)
-                                      ),
-                                    }
-                                  : l
-                              )
-                            )
-                          }
-                          className="w-16 rounded border border-line px-2 py-1 text-right text-sm text-ink"
-                          aria-label={`Quantity for ${linked?.name ?? link.productId}`}
-                        />
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setLinkerLinks((current) =>
-                            current.filter((l) => l.productId !== link.productId)
-                          )
-                        }
-                        className="text-xs font-bold text-red-600 underline"
-                        aria-label={`Remove ${linked?.name ?? link.productId}`}
-                      >
-                        Remove
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              {linkerSuggestions.length > 0 && (
-                <div className="mt-4 border-t border-line pt-3">
-                  <p className="text-xs font-black uppercase tracking-widest text-slate-500">
-                    Matcher suggestions
+                      {linkerBusy ? "Saving…" : "Save component links"}
+                    </button>
+                  </div>
+                  <p className="mt-1 text-sm text-muted">
+                    Pre-filled from the project&rsquo;s materials list where the catalog matched.
+                    Link the exact Electronic Products a builder needs — they appear (with
+                    quantities) on the project&rsquo;s public page.
                   </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {linkerSuggestions.map((s) => {
-                      const already = linkerLinks.some((l) => l.productId === s.productId);
+                  {linkerLinks.length === 0 && !linkerBusy && (
+                    <p className="mt-3 text-sm text-slate-500">
+                      No components linked yet — add from the suggestions below.
+                    </p>
+                  )}
+                  <ul className="mt-3 space-y-2">
+                    {linkerLinks.map((link) => {
+                      const linked = products.find((p) => p.id === link.productId);
                       return (
-                        <button
-                          key={s.label}
-                          type="button"
-                          disabled={!s.productId || already}
-                          onClick={() => {
-                            if (!s.productId) return;
-                            setLinkerLinks((current) => [
-                              ...current,
-                              { productId: s.productId as string, quantity: s.quantity },
-                            ]);
-                          }}
-                          title={
-                            s.productId
-                              ? `matched by ${s.matchedBy} (score ${s.score.toFixed(2)})`
-                              : "no catalog match — generic part"
-                          }
-                          className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
-                            already
-                              ? "border-line bg-mist text-slate-400"
-                              : s.productId
-                                ? "border-navy bg-white text-navy hover:bg-mist"
-                                : "cursor-not-allowed border-dashed border-line text-slate-400"
-                          }`}
+                        <li
+                          key={link.productId}
+                          className={`${cardRow} items-center rounded border border-line px-3 py-2`}
                         >
-                          {already ? "✓ " : "+ "}
-                          {s.label}
-                          {s.quantity > 1 ? ` (×${s.quantity})` : ""}
-                        </button>
+                          <span className="min-w-0 flex-1 truncate text-sm font-bold text-ink">
+                            {linked?.name ?? link.productId}
+                          </span>
+                          <label className="flex items-center gap-2 text-xs font-black text-muted">
+                            Qty
+                            <input
+                              type="number"
+                              min={1}
+                              max={99}
+                              value={link.quantity}
+                              onChange={(e) =>
+                                setLinkerLinks((current) =>
+                                  current.map((l) =>
+                                    l.productId === link.productId
+                                      ? {
+                                          ...l,
+                                          quantity: Math.max(
+                                            1,
+                                            Math.min(99, Number(e.target.value) || 1)
+                                          ),
+                                        }
+                                      : l
+                                  )
+                                )
+                              }
+                              className="w-16 rounded border border-line px-2 py-1 text-right text-sm text-ink"
+                              aria-label={`Quantity for ${linked?.name ?? link.productId}`}
+                            />
+                          </label>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setLinkerLinks((current) =>
+                                current.filter((l) => l.productId !== link.productId)
+                              )
+                            }
+                            className="text-xs font-bold text-red-600 underline"
+                            aria-label={`Remove ${linked?.name ?? link.productId}`}
+                          >
+                            Remove
+                          </button>
+                        </li>
                       );
                     })}
-                  </div>
-                </div>
+                  </ul>
+                  {linkerSuggestions.length > 0 && (
+                    <div className="mt-4 border-t border-line pt-3">
+                      <p className="text-xs font-black uppercase tracking-widest text-slate-500">
+                        Matcher suggestions
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {linkerSuggestions.map((s) => {
+                          const already = linkerLinks.some((l) => l.productId === s.productId);
+                          return (
+                            <button
+                              key={s.label}
+                              type="button"
+                              disabled={!s.productId || already}
+                              onClick={() => {
+                                if (!s.productId) return;
+                                setLinkerLinks((current) => [
+                                  ...current,
+                                  { productId: s.productId as string, quantity: s.quantity },
+                                ]);
+                              }}
+                              title={
+                                s.productId
+                                  ? `matched by ${s.matchedBy} (score ${s.score.toFixed(2)})`
+                                  : "no catalog match — generic part"
+                              }
+                              className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+                                already
+                                  ? "border-line bg-mist text-slate-400"
+                                  : s.productId
+                                    ? "border-navy bg-white text-navy hover:bg-mist"
+                                    : "cursor-not-allowed border-dashed border-line text-slate-400"
+                              }`}
+                            >
+                              {already ? "✓ " : "+ "}
+                              {s.label}
+                              {s.quantity > 1 ? ` (×${s.quantity})` : ""}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}
