@@ -743,33 +743,38 @@ export default function AdminProjectPackages({
           className="min-w-0"
         >
           {/* Sub-tabs for the project editor: Details / Components / Pricing.
-              Components and Pricing only apply to saved project packages. */}
-          <div className="mb-3 flex flex-wrap gap-2">
-            {(
-              [
-                { key: "details", label: "Details" },
-                ...(product.id && product.productType === "Project package"
-                  ? [
-                      { key: "components", label: "Components" },
-                      { key: "pricing", label: "Pricing" },
-                    ]
-                  : []),
-              ] as { key: "details" | "components" | "pricing"; label: string }[]
-            ).map((t) => (
-              <button
-                key={t.key}
-                type="button"
-                onClick={() => setProjectEditorTab(t.key)}
-                className={`rounded-full px-4 py-1.5 text-xs font-black transition ${
-                  projectEditorTab === t.key
-                    ? "bg-navy text-white"
-                    : "border border-line bg-white text-ink hover:border-navy"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
+              Components and Pricing only apply to saved project packages, so an
+              unsaved draft has a single option — a lone "Details" pill floating
+              above the form read like a broken tab strip, so the row is hidden
+              until there is a real choice. */}
+          {product.id && product.productType === "Project package" && (
+            <div className="mb-3 flex flex-wrap gap-2">
+              {(
+                [
+                  { key: "details", label: "Details" },
+                  ...(product.id && product.productType === "Project package"
+                    ? [
+                        { key: "components", label: "Components" },
+                        { key: "pricing", label: "Pricing" },
+                      ]
+                    : []),
+                ] as { key: "details" | "components" | "pricing"; label: string }[]
+              ).map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => setProjectEditorTab(t.key)}
+                  className={`rounded-full px-4 py-1.5 text-xs font-black transition ${
+                    projectEditorTab === t.key
+                      ? "bg-navy text-white"
+                      : "border border-line bg-white text-ink hover:border-navy"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          )}
           {projectEditorTab === "details" && (
             <ProjectEditor
               product={product}

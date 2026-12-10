@@ -16,24 +16,25 @@ import {
   PanelCard,
 } from "./admin-helpers";
 import { inputClass } from "../../lib/styles";
-import AdminSubTabs from "./AdminSubTabs";
 
-// U-UI2 (2026-11-14): sub-tabs for Journal tab.
-const JOURNAL_SUBTABS = ["Posts", "Categories", "Tags"] as const;
-type JournalSubTab = (typeof JOURNAL_SUBTABS)[number];
+// The journal sections live in the Content tab's single sub-tab strip
+// (Services · Pricing · Settings · Journal · Categories · Tags), so this
+// component renders no strip of its own.
+export type JournalSection = "Journal" | "Categories" | "Tags";
 
 export default function AdminJournal({
   setMessage,
   canDelete,
+  section,
 }: {
   setMessage: (msg: string) => void;
   canDelete: boolean;
+  section: JournalSection;
 }) {
   const [posts, setPosts] = useState<JournalItem[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [post, setPost] = useState<JournalItem>(emptyJournal);
   const [busy, setBusy] = useState(false);
-  const [subTab, setSubTab] = useState<JournalSubTab>("Posts");
 
   useEffect(() => {
     void fetch("/api/admin/journal")
@@ -125,15 +126,8 @@ export default function AdminJournal({
 
   return (
     <section aria-label="Journal administration" className="mt-4">
-      <AdminSubTabs
-        items={JOURNAL_SUBTABS}
-        value={subTab}
-        onChange={setSubTab}
-        label="Journal sections"
-      />
-
       <div className="mt-4 grid min-w-0 gap-4 xl:grid-cols-[1fr_1.3fr]">
-        {subTab === "Posts" && (
+        {section === "Journal" && (
           <section aria-label="Journal post list" className={panelListSection}>
             <PanelCard>
               <h2 className={panelTitle}>Journal posts ({posts.length})</h2>
@@ -189,7 +183,7 @@ export default function AdminJournal({
           </section>
         )}
 
-        {subTab === "Categories" && (
+        {section === "Categories" && (
           <PanelCard>
             <h2 className={panelTitle}>Journal categories ({categories.length})</h2>
             <p className="mt-1 text-xs text-slate-500">
@@ -212,7 +206,7 @@ export default function AdminJournal({
           </PanelCard>
         )}
 
-        {subTab === "Tags" && (
+        {section === "Tags" && (
           <PanelCard>
             <h2 className={panelTitle}>Journal tags ({tags.length})</h2>
             <p className="mt-1 text-xs text-slate-500">
@@ -233,7 +227,7 @@ export default function AdminJournal({
           </PanelCard>
         )}
 
-        {subTab === "Posts" && (
+        {section === "Journal" && (
           <section id="journal-editor" aria-label="Journal editor" className="min-w-0">
             <form onSubmit={savePost} className={editorCard}>
               <h2 className={editorCardTitle}>

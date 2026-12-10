@@ -12,7 +12,19 @@ type Props = {
   canDelete: boolean;
 };
 
-const SUBTABS = ["Services", "Journal", "Content"] as const;
+// One flat strip for the whole Content section. The services and journal
+// sections used to render a second (and third) sub-tab row underneath this
+// one; the owner asked for a single set of sub-tabs, so every leaf section is
+// listed here instead.
+const SUBTABS = [
+  "Services",
+  "Pricing",
+  "Settings",
+  "Journal",
+  "Categories",
+  "Tags",
+  "Home copy",
+] as const;
 type SubTab = (typeof SUBTABS)[number];
 
 export default function AdminContent({ setMessage, canDelete }: Props) {
@@ -66,14 +78,18 @@ export default function AdminContent({ setMessage, canDelete }: Props) {
     <div className="mt-4">
       <AdminSubTabs items={SUBTABS} value={subTab} onChange={setSubTab} label="Content sections" />
 
-      {subTab === "Services" && <AdminServices setMessage={setMessage} canDelete={canDelete} />}
+      {(subTab === "Services" || subTab === "Pricing" || subTab === "Settings") && (
+        <AdminServices setMessage={setMessage} canDelete={canDelete} section={subTab} />
+      )}
 
-      {subTab === "Journal" && <AdminJournal setMessage={setMessage} canDelete={canDelete} />}
+      {(subTab === "Journal" || subTab === "Categories" || subTab === "Tags") && (
+        <AdminJournal setMessage={setMessage} canDelete={canDelete} section={subTab} />
+      )}
 
-      {subTab === "Content" && (
+      {subTab === "Home copy" && (
         <div className="space-y-6">
           <PanelCard>
-            <h2 className={editorCardTitle}>Homepage content</h2>
+            <h2 className={editorCardTitle}>Homepage copy</h2>
             {!loaded ? (
               <LoadingRow className="mt-3" />
             ) : (

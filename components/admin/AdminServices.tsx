@@ -17,23 +17,25 @@ import {
   panelTitle,
   PanelCard,
 } from "./admin-helpers";
-import AdminSubTabs from "./AdminSubTabs";
+type Props = {
+  setMessage: (msg: string) => void;
+  canDelete: boolean;
+  /** Which services section to show. The Content tab owns the only sub-tab
+   *  strip — this component must not render a second one. */
+  section: ServicesSection;
+};
 
-type Props = { setMessage: (msg: string) => void; canDelete: boolean };
+// The services sections are part of the Content tab's single sub-tab strip
+// (Services · Pricing · Settings · Journal · …), so there is no local strip here.
+export type ServicesSection = "Services" | "Pricing" | "Settings";
 
-// U-UI2 (2026-11-14): sub-tabs for Services tab — mirroring the 3D Products pattern.
-// Only one sub-tab is visible at a time; the strip scrolls with the panel.
-const SERVICES_SUBTABS = ["General", "Pricing", "Settings"] as const;
-type ServicesSubTab = (typeof SERVICES_SUBTABS)[number];
-
-export default function AdminServices({ setMessage, canDelete }: Props) {
+export default function AdminServices({ setMessage, canDelete, section }: Props) {
   const [services, setServices] = useState<Service[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [service, setService] = useState<Service>(emptyService);
   const [previewService, setPreviewService] = useState<Service | null>(null);
   const [category, setCategory] = useState("All");
   const [busy, setBusy] = useState(false);
-  const [subTab, setSubTab] = useState<ServicesSubTab>("General");
 
   useEffect(() => {
     void fetch("/api/admin/services")
@@ -236,15 +238,12 @@ export default function AdminServices({ setMessage, canDelete }: Props) {
 
   return (
     <>
-      <AdminSubTabs
-        items={SERVICES_SUBTABS}
-        value={subTab}
-        onChange={setSubTab}
-        label="Service sections"
-      />
-
-      <div className="mt-4 grid min-w-0 gap-4 xl:grid-cols-[1fr_1.3fr]">
-        {subTab === "General" && (
+      <div
+        className={`mt-4 grid min-w-0 gap-4 ${
+          section === "Services" ? "xl:grid-cols-[1fr_1.3fr]" : ""
+        }`}
+      >
+        {section === "Services" && (
           <section aria-label="Service list" className={panelListSection}>
             <PanelCard>
               <h2 className={panelTitle}>Services ({filteredServices.length})</h2>
@@ -253,115 +252,120 @@ export default function AdminServices({ setMessage, canDelete }: Props) {
           </section>
         )}
 
-        {subTab === "Pricing" && renderPricingContent()}
+        {section === "Pricing" && renderPricingContent()}
 
-        {subTab === "Settings" && renderSettingsContent()}
+        {section === "Settings" && renderSettingsContent()}
 
-        <section id="service-editor" aria-label="Service editor" className="min-w-0">
-          <form onSubmit={saveServiceItem} className={editorCard}>
-            <h2 className={editorCardTitle}>
-              {services.some((s) => s.id === service.id)
-                ? `Edit ${service.id}`
-                : "Add a new service"}
-            </h2>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <label className="min-w-0 text-sm font-bold">
-                Id
-                <input
-                  value={service.id}
-                  onChange={(e) => updateService("id", e.target.value)}
-                  className={`mt-2 w-full ${inputClass}`}
-                  placeholder="e.g. website-design"
-                />
-              </label>
-              <label className="min-w-0 text-sm font-bold">
-                Name
-                <input
-                  value={service.name}
-                  onChange={(e) => updateService("name", e.target.value)}
-                  className={`mt-2 w-full ${inputClass}`}
-                />
-              </label>
-              <label className="min-w-0 text-sm font-bold">
-                Category
-                <select
-                  value={service.category}
-                  onChange={(e) => updateService("category", e.target.value)}
-                  className={`mt-2 w-full ${inputClass}`}
-                >
-                  {Array.from(new Set([service.category, ...categories])).map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="min-w-0 text-sm font-bold">
-                Price Label
-                <input
-                  value={service.priceLabel}
-                  onChange={(e) => updateService("priceLabel", e.target.value)}
-                  className={`mt-2 w-full ${inputClass}`}
-                  placeholder="from NPR 35,000"
-                />
-              </label>
-              <label className="min-w-0 text-sm font-bold">
-                Tag / Badge
-                <input
-                  value={service.tag}
-                  onChange={(e) => updateService("tag", e.target.value)}
-                  className={`mt-2 w-full ${inputClass}`}
-                  placeholder="Website, Fabrication, etc."
-                />
-              </label>
-              <label className="min-w-0 text-sm font-bold">
-                Sort Order
-                <input
-                  type="number"
-                  value={service.sortOrder}
-                  onChange={(e) => updateService("sortOrder", Number(e.target.value))}
-                  className={`mt-2 w-full ${inputClass}`}
-                />
-              </label>
-              <label className="min-w-0 text-sm font-bold sm:col-span-2">
-                Description
-                <textarea
-                  value={service.description}
-                  onChange={(e) => updateService("description", e.target.value)}
-                  rows={3}
-                  className={`mt-2 w-full ${inputClass}`}
-                />
-              </label>
-              <label className="flex items-center gap-2 text-sm font-bold">
-                <input
-                  type="checkbox"
-                  checked={service.active}
-                  onChange={(e) => updateService("active", e.target.checked)}
-                  className="h-4 w-4"
-                />{" "}
-                Active (visible on site)
-              </label>
-            </div>
-            <SaveBar>
-              <button
-                type="submit"
-                disabled={busy}
-                className="bg-gold px-5 py-3 text-sm font-black text-ink transition hover:bg-gold-dark disabled:opacity-60"
-              >
-                {busy ? "Saving..." : "Save service"}
-              </button>
-              {service.id && (
+        {/* The editor belongs to the Services list only — pricing and settings
+            are read-only summaries, and a stray "Add a new service" form beside
+            them read like a bug. */}
+        {section === "Services" && (
+          <section id="service-editor" aria-label="Service editor" className="min-w-0">
+            <form onSubmit={saveServiceItem} className={editorCard}>
+              <h2 className={editorCardTitle}>
+                {services.some((s) => s.id === service.id)
+                  ? `Edit ${service.id}`
+                  : "Add a new service"}
+              </h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <label className="min-w-0 text-sm font-bold">
+                  Id
+                  <input
+                    value={service.id}
+                    onChange={(e) => updateService("id", e.target.value)}
+                    className={`mt-2 w-full ${inputClass}`}
+                    placeholder="e.g. website-design"
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold">
+                  Name
+                  <input
+                    value={service.name}
+                    onChange={(e) => updateService("name", e.target.value)}
+                    className={`mt-2 w-full ${inputClass}`}
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold">
+                  Category
+                  <select
+                    value={service.category}
+                    onChange={(e) => updateService("category", e.target.value)}
+                    className={`mt-2 w-full ${inputClass}`}
+                  >
+                    {Array.from(new Set([service.category, ...categories])).map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="min-w-0 text-sm font-bold">
+                  Price Label
+                  <input
+                    value={service.priceLabel}
+                    onChange={(e) => updateService("priceLabel", e.target.value)}
+                    className={`mt-2 w-full ${inputClass}`}
+                    placeholder="from NPR 35,000"
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold">
+                  Tag / Badge
+                  <input
+                    value={service.tag}
+                    onChange={(e) => updateService("tag", e.target.value)}
+                    className={`mt-2 w-full ${inputClass}`}
+                    placeholder="Website, Fabrication, etc."
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold">
+                  Sort Order
+                  <input
+                    type="number"
+                    value={service.sortOrder}
+                    onChange={(e) => updateService("sortOrder", Number(e.target.value))}
+                    className={`mt-2 w-full ${inputClass}`}
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold sm:col-span-2">
+                  Description
+                  <textarea
+                    value={service.description}
+                    onChange={(e) => updateService("description", e.target.value)}
+                    rows={3}
+                    className={`mt-2 w-full ${inputClass}`}
+                  />
+                </label>
+                <label className="flex items-center gap-2 text-sm font-bold">
+                  <input
+                    type="checkbox"
+                    checked={service.active}
+                    onChange={(e) => updateService("active", e.target.checked)}
+                    className="h-4 w-4"
+                  />{" "}
+                  Active (visible on site)
+                </label>
+              </div>
+              <SaveBar>
                 <button
-                  type="button"
-                  onClick={() => setService(emptyService)}
-                  className="border border-line px-5 py-3 text-sm font-black text-ink transition hover:border-navy"
+                  type="submit"
+                  disabled={busy}
+                  className="bg-gold px-5 py-3 text-sm font-black text-ink transition hover:bg-gold-dark disabled:opacity-60"
                 >
-                  New service
+                  {busy ? "Saving..." : "Save service"}
                 </button>
-              )}
-            </SaveBar>
-          </form>
-        </section>
+                {service.id && (
+                  <button
+                    type="button"
+                    onClick={() => setService(emptyService)}
+                    className="border border-line px-5 py-3 text-sm font-black text-ink transition hover:border-navy"
+                  >
+                    New service
+                  </button>
+                )}
+              </SaveBar>
+            </form>
+          </section>
+        )}
       </div>
 
       {previewService &&
