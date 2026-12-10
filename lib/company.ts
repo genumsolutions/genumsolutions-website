@@ -93,15 +93,15 @@ export type AppInfo = {
  * is still not consulted here; do not let it overwrite this page. If the pin ever
  * moved, update PINNED_VERSION in scripts/sync-app-fallback.mjs too.
  */
-export const PINNED_APP_VERSION = "5.2.0";
+export const PINNED_APP_VERSION = "5.2.1";
 
 export const androidApp: AppInfo = {
-  version: "5.2.0",
-  versionCode: 102,
+  version: "5.2.1",
+  versionCode: 103,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.2.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.2.1.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -218,12 +218,12 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
  * advertises a real, installable build instead of an old one.
  */
 export const shopApp: AppInfo = {
-  version: "5.3.0",
-  versionCode: 113,
+  version: "5.3.1",
+  versionCode: 114,
   sizeLabel: "37.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.3.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.3.1.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-latest.apk",
   releaseUrl:
@@ -246,12 +246,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "5.3.0",
-  versionCode: 113,
+  version: "5.3.1",
+  versionCode: 114,
   sizeLabel: "38.6 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.3.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.3.1.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:

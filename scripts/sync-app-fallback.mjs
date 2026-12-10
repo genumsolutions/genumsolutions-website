@@ -37,7 +37,7 @@ async function main() {
   // lib/company.ts, whatever else the manifest says.
   // Exit cleanly so the workflow finds no diff (and cannot revert the pin).
   // Keep this in step with PINNED_APP_VERSION in lib/company.ts.
-  const PINNED_VERSION = "5.2.0";
+  const PINNED_VERSION = "5.2.1";
   const manifestVersion = typeof manifest.version === "string" ? manifest.version : null;
   if (manifestVersion !== PINNED_VERSION) {
     console.log(
