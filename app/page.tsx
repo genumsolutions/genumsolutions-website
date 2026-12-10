@@ -8,6 +8,7 @@ import PrintPromoSticker from "../components/PrintPromoSticker";
 import { getPrintContent } from "../lib/print-store";
 import { activePromotion } from "../lib/print";
 import { getTrainingPrograms, getPilotCosts, getCurriculumHighlights } from "../lib/programs-store";
+import { getJournalPosts } from "../lib/journal-store";
 import { getManagedProducts } from "../lib/content-store";
 import { getSiteContent } from "../lib/content-store";
 import { applyScope } from "../lib/catalog";
@@ -109,7 +110,7 @@ export default async function HomePage() {
   // with the bundled lists as fallback — one company story on both surfaces.
   // U-38e: printing models come from the same "3D Models" catalog rows the
   // /3d-printing page shows, so the home strip never drifts from the vertical.
-  const [trainingPrograms, pilotCosts, curriculum, featuredElectronic, printPromo] =
+  const [trainingPrograms, pilotCosts, curriculum, featuredElectronic, printPromo, journalPosts] =
     await Promise.all([
       getTrainingPrograms(),
       getPilotCosts(),
@@ -129,6 +130,9 @@ export default async function HomePage() {
       getPrintContent()
         .then((content) => activePromotion(content.promotions))
         .catch(() => null),
+      getJournalPosts()
+        .then((p) => p.slice(0, 3))
+        .catch(() => []),
     ]);
   // U-46: hero carousel slides — the newest 3D prints + electronic products
   // (already fetched above for the strips; no extra DB round-trip).
@@ -503,6 +507,53 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+
+        {journalPosts.length > 0 && (
+          <section
+            aria-labelledby="journal-heading"
+            className="border-t border-line bg-white py-12 lg:py-16"
+          >
+            <div className="mx-auto max-w-7xl px-5 lg:px-8">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-black uppercase tracking-[.24em] text-navy">
+                    Journal · signals and practice
+                  </p>
+                  <h2
+                    id="journal-heading"
+                    className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl"
+                  >
+                    Notes from the workbench.
+                  </h2>
+                </div>
+                <Link
+                  href="/journal"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-navy underline decoration-gold decoration-2 underline-offset-4 transition hover:text-navy-dark"
+                >
+                  All posts <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+              <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {journalPosts.map((post) => (
+                  <li key={post.id}>
+                    <Link
+                      href="/journal"
+                      className="flex h-full flex-col rounded-2xl border border-line bg-mist p-5 transition hover:-translate-y-0.5 hover:border-navy hover:shadow-lg sm:p-6"
+                    >
+                      <p className="text-xs font-black uppercase tracking-widest text-navy">
+                        {post.tag}
+                      </p>
+                      <h3 className="mt-3 font-display text-lg font-bold leading-snug">
+                        {post.title}
+                      </h3>
+                      <p className="mt-2 flex-1 text-sm leading-6 text-slate-600">{post.text}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section className="border-t border-line bg-ink">
           <div className="mx-auto grid max-w-7xl gap-6 px-5 py-12 text-white sm:grid-cols-1 sm:items-center sm:py-14 lg:grid-cols-[1fr_auto] lg:px-8">
