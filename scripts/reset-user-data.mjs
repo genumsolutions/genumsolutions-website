@@ -51,12 +51,29 @@ const withAccounts = process.argv.includes("--accounts");
 // Order matters only for readability; every table is cleared independently.
 // The second value is the column used for the "every row" filter: `carts` is
 // keyed by user_id, the others by id.
+// User-side tables: activity, profiles, carts, analytics beacons.
 const USER_TABLES = {
   user_activity_log: "id",
+  activity_log: "id",
   car_profiles: "id",
   user_profile_entries: "id",
   carts: "user_id",
   page_views: "id",
+  // Fleet diagnostics + per-user state.
+  car_telemetry: "id",
+  car_connection_sessions: "id",
+  app_logs: "id",
+  device_crash_reports: "id",
+  auth_failures: "id",
+  link_import_attempts: "id",
+  user_collection: "user_id",
+  user_habits: "user_id",
+  user_settings: "user_id",
+  robot_user_settings: "id",
+  user_devices: "user_id",
+  push_tokens: "id",
+  web_push_subscriptions: "id",
+  device_relay_tokens: "device_id",
 };
 
 const headers = {
