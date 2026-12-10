@@ -1,12 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import type { JournalItem } from "./admin-types";
-import { EmptyState, PanelCard, panelListSection, panelTitle } from "./admin-helpers";
+import { emptyJournal } from "./admin-types";
+import {
+  EmptyState,
+  LoadingRow,
+  RowActions,
+  SaveBar,
+  editorCard,
+  editorCardTitle,
+  focusEditor,
+  panelListSection,
+  panelTitle,
+  PanelCard,
+} from "./admin-helpers";
+import { inputClass } from "../../lib/styles";
 import AdminSubTabs from "./AdminSubTabs";
 
-// U-UI2 (2026-11-14): sub-tabs for Journal tab — mirroring the 3D Products pattern.
-// Only one sub-tab is visible at a time; the strip scrolls with the panel.
+// U-UI2 (2026-11-14): sub-tabs for Journal tab.
 const JOURNAL_SUBTABS = ["Posts", "Categories", "Tags"] as const;
 type JournalSubTab = (typeof JOURNAL_SUBTABS)[number];
 
@@ -19,6 +31,8 @@ export default function AdminJournal({
 }) {
   const [posts, setPosts] = useState<JournalItem[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [post, setPost] = useState<JournalItem>(emptyJournal);
+  const [busy, setBusy] = useState(false);
   const [subTab, setSubTab] = useState<JournalSubTab>("Posts");
 
   useEffect(() => {
@@ -28,8 +42,75 @@ export default function AdminJournal({
       .catch(() => setMessage("Could not load journal data."))
       .finally(() => setLoaded(true));
   }, [setMessage]);
-  // TypeScript suppression: canDelete prop received from parent but not used in this version
-  void canDelete;
+
+  function updatePost(key: keyof JournalItem, value: string | number | boolean) {
+    setPost((current) => ({ ...current, [key]: value }));
+  }
+
+  async function savePost(event?: FormEvent) {
+    event?.preventDefault();
+    if (!post.id.trim() || !post.title.trim()) {
+      setMessage("Journal post needs at least an id and title.");
+      return;
+    }
+    setBusy(true);
+    const payload = {
+      ...post,
+      id: post.id.trim(),
+    };
+    try {
+      const response = await fetch("/api/admin/journal", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setMessage(result.error || "Could not save journal post.");
+        return;
+      }
+      const saved: JournalItem = result.post ?? payload;
+      setPosts((current) =>
+        [...current.filter((p) => p.id !== saved.id), saved].sort(
+          (a, b) => a.sortOrder - b.sortOrder
+        )
+      );
+      setPost(emptyJournal);
+      setMessage("Journal post saved.");
+    } catch {
+      setMessage("Could not reach the server to save the journal post.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function removePost(id: string) {
+    if (!window.confirm(`Delete journal post ${id}?`)) return;
+    const response = await fetch(`/api/admin/journal?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    if (response.ok) {
+      setPosts((current) => current.filter((p) => p.id !== id));
+      setMessage("Journal post deleted.");
+      if (post.id === id) setPost(emptyJournal);
+    } else {
+      const result = await response.json().catch(() => ({}));
+      setMessage(result.error || "Could not delete journal post.");
+    }
+  }
+
+  async function toggleVisibility(item: JournalItem) {
+    const payload = { ...item, active: !item.active };
+    const response = await fetch("/api/admin/journal", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (response.ok) {
+      setPosts((current) => current.map((p) => (p.id === item.id ? payload : p)));
+      setMessage(item.active ? "Journal post hidden." : "Journal post shown.");
+    }
+  }
 
   const countBy = (values: string[]) =>
     Array.from(
@@ -39,8 +120,8 @@ export default function AdminJournal({
         return map;
       }, new Map<string, number>())
     ).sort(([a], [b]) => a.localeCompare(b));
-  const categories = countBy(posts.map((post) => post.tag.split("·")[0] ?? ""));
-  const tags = countBy(posts.map((post) => post.tag));
+  const categories = countBy(posts.map((p) => p.tag.split("·")[0] ?? ""));
+  const tags = countBy(posts.map((p) => p.tag));
 
   return (
     <section aria-label="Journal administration" className="mt-4">
@@ -63,8 +144,8 @@ export default function AdminJournal({
               {loaded ? (
                 <div className="mt-3 divide-y divide-line">
                   {posts.map((p) => (
-                    <div key={p.id} className="items-center">
-                      <div>
+                    <div key={p.id} className="flex items-center justify-between gap-3 py-2">
+                      <div className="min-w-0">
                         <span className="block">
                           <strong>{p.title}</strong> <span className="text-slate-400">{p.tag}</span>
                         </span>
@@ -74,11 +155,35 @@ export default function AdminJournal({
                           </span>
                         )}
                       </div>
+                      <RowActions
+                        actions={[
+                          {
+                            label: "Edit",
+                            tone: "navy",
+                            onClick: () => {
+                              setPost(p);
+                              focusEditor("journal-editor");
+                            },
+                          },
+                          {
+                            label: p.active ? "Hide" : "Show",
+                            tone: "ink",
+                            onClick: () => void toggleVisibility(p),
+                          },
+                          {
+                            label: "Delete",
+                            tone: "red",
+                            show: canDelete,
+                            onClick: () => void removePost(p.id),
+                          },
+                        ]}
+                      />
                     </div>
                   ))}
+                  {posts.length === 0 && <EmptyState>No journal posts yet.</EmptyState>}
                 </div>
               ) : (
-                <EmptyState>No journal posts yet.</EmptyState>
+                <LoadingRow className="mt-3" />
               )}
             </PanelCard>
           </section>
@@ -126,6 +231,89 @@ export default function AdminJournal({
               </ul>
             )}
           </PanelCard>
+        )}
+
+        {subTab === "Posts" && (
+          <section id="journal-editor" aria-label="Journal editor" className="min-w-0">
+            <form onSubmit={savePost} className={editorCard}>
+              <h2 className={editorCardTitle}>
+                {posts.some((p) => p.id === post.id) ? `Edit ${post.id}` : "Add a new journal post"}
+              </h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                <label className="min-w-0 text-sm font-bold">
+                  Id
+                  <input
+                    value={post.id}
+                    onChange={(e) => updatePost("id", e.target.value)}
+                    className={`mt-2 w-full ${inputClass}`}
+                    placeholder="e.g. esp32-beginner-project"
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold">
+                  Tag
+                  <input
+                    value={post.tag}
+                    onChange={(e) => updatePost("tag", e.target.value)}
+                    className={`mt-2 w-full ${inputClass}`}
+                    placeholder="Tutorial · Robotics"
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold sm:col-span-2">
+                  Title
+                  <input
+                    value={post.title}
+                    onChange={(e) => updatePost("title", e.target.value)}
+                    className={`mt-2 w-full ${inputClass}`}
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold sm:col-span-2">
+                  Text
+                  <textarea
+                    value={post.text}
+                    onChange={(e) => updatePost("text", e.target.value)}
+                    rows={4}
+                    className={`mt-2 w-full ${inputClass}`}
+                  />
+                </label>
+                <label className="min-w-0 text-sm font-bold">
+                  Sort Order
+                  <input
+                    type="number"
+                    value={post.sortOrder}
+                    onChange={(e) => updatePost("sortOrder", Number(e.target.value))}
+                    className={`mt-2 w-full ${inputClass}`}
+                  />
+                </label>
+                <label className="flex items-center gap-2 text-sm font-bold">
+                  <input
+                    type="checkbox"
+                    checked={post.active}
+                    onChange={(e) => updatePost("active", e.target.checked)}
+                    className="h-4 w-4"
+                  />{" "}
+                  Active (visible on site)
+                </label>
+              </div>
+              <SaveBar>
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="bg-gold px-5 py-3 text-sm font-black text-ink transition hover:bg-gold-dark disabled:opacity-60"
+                >
+                  {busy ? "Saving..." : "Save post"}
+                </button>
+                {post.id && (
+                  <button
+                    type="button"
+                    onClick={() => setPost(emptyJournal)}
+                    className="border border-line px-5 py-3 text-sm font-black text-ink transition hover:border-navy"
+                  >
+                    New post
+                  </button>
+                )}
+              </SaveBar>
+            </form>
+          </section>
         )}
       </div>
     </section>
