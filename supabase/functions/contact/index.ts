@@ -18,6 +18,12 @@ interface ContactForm {
   message: string;
 }
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, apikey, x-client-info",
+};
+
 serve(async (req) => {
   const url = new URL(req.url);
 
@@ -38,7 +44,7 @@ serve(async (req) => {
 
     if (!name || !email || !message) {
       return new Response(JSON.stringify({ error: "Missing required fields" }), {
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...CORS_HEADERS },
         status: 400,
       });
     }
@@ -75,13 +81,13 @@ serve(async (req) => {
     }
 
     return new Response(JSON.stringify({ success: true, persisted: !dbError }), {
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...CORS_HEADERS },
       status: 200,
     });
   } catch (error) {
     console.error("Contact Edge Function error:", error);
     return new Response(JSON.stringify({ error: error.message }), {
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...CORS_HEADERS },
       status: 500,
     });
   }

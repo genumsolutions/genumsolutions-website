@@ -50,9 +50,15 @@ const EXPO_PUSH_ENDPOINT = "https://exp.host/--/api/v2/push/send";
 // Keep in sync with the Android channel the app creates (pushService.ts).
 const CHANNEL_ID = "order-updates";
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, apikey, x-client-info",
+};
+
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...CORS_HEADERS },
     status,
   });
 }

@@ -9,6 +9,12 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey!, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, apikey, x-client-info",
+};
+
 serve(async (req) => {
   const url = new URL(req.url);
 
@@ -36,7 +42,7 @@ serve(async (req) => {
       if (error) console.error("site_content read failed:", error.message);
       if (data)
         return new Response(JSON.stringify({ content: data }), {
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...CORS_HEADERS },
           status: 200,
         });
       // Return defaults if no row exists
@@ -51,7 +57,7 @@ serve(async (req) => {
           },
         }),
         {
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...CORS_HEADERS },
           status: 200,
         }
       );
@@ -69,7 +75,7 @@ serve(async (req) => {
       const callerToken = authHeader.replace(/^Bearer\s+/i, "");
       if (!callerToken) {
         return new Response(JSON.stringify({ error: "Sign in to edit site content." }), {
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...CORS_HEADERS },
           status: 401,
         });
       }
@@ -78,7 +84,7 @@ serve(async (req) => {
       const callerId = userData?.user?.id;
       if (userError || !callerId) {
         return new Response(JSON.stringify({ error: "Sign in to edit site content." }), {
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...CORS_HEADERS },
           status: 401,
         });
       }
@@ -90,7 +96,7 @@ serve(async (req) => {
         .maybeSingle();
       if (callerProfile?.role !== "admin" && callerProfile?.role !== "owner") {
         return new Response(JSON.stringify({ error: "Only admins can edit site content." }), {
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...CORS_HEADERS },
           status: 403,
         });
       }
@@ -98,7 +104,7 @@ serve(async (req) => {
       const { content } = body;
       if (!content?.id) {
         return new Response(JSON.stringify({ error: "Content needs id" }), {
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...CORS_HEADERS },
           status: 400,
         });
       }
@@ -106,19 +112,19 @@ serve(async (req) => {
       const { data, error } = await supabase.from("site_content").upsert(payload).select();
       if (error) throw error;
       return new Response(JSON.stringify({ content: data[0] }), {
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...CORS_HEADERS },
         status: 200,
       });
     }
 
     return new Response(JSON.stringify({ error: "Unknown action" }), {
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...CORS_HEADERS },
       status: 404,
     });
   } catch (error) {
     console.error("Site content Edge Function error:", error);
     return new Response(JSON.stringify({ error: error.message }), {
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...CORS_HEADERS },
       status: 500,
     });
   }

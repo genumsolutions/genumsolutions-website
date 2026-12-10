@@ -11,6 +11,12 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey!, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, apikey, x-client-info",
+};
+
 serve(async (req) => {
   const url = new URL(req.url);
 
@@ -31,7 +37,7 @@ serve(async (req) => {
 
     if (!provider || !providerRef) {
       return new Response(JSON.stringify({ error: "Missing provider or provider_ref" }), {
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...CORS_HEADERS },
         status: 400,
       });
     }
@@ -64,13 +70,13 @@ serve(async (req) => {
     }
 
     return new Response(JSON.stringify({ recorded: true }), {
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...CORS_HEADERS },
       status: 200,
     });
   } catch (error) {
     console.error("Payment webhook error:", error);
     return new Response(JSON.stringify({ error: error.message }), {
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...CORS_HEADERS },
       status: 500,
     });
   }
