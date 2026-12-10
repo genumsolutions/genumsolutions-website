@@ -125,8 +125,19 @@ export default function AdminDashboard({ onOpenOrders }: { onOpenOrders: () => v
                 })}
               </div>
               <div className="mt-1 flex justify-between text-[10px] text-slate-400">
-                <span>{analytics.viewsByDay[0]?.date}</span>
-                <span>{analytics.viewsByDay[analytics.viewsByDay.length - 1]?.date}</span>
+                {(() => {
+                  const days = analytics.viewsByDay;
+                  const fmt = (iso: string) => iso.slice(5);
+                  const idxs = Array.from(
+                    new Set([
+                      0,
+                      Math.floor((days.length - 1) / 3),
+                      Math.floor(((days.length - 1) * 2) / 3),
+                      days.length - 1,
+                    ])
+                  ).filter((i) => i >= 0 && i < days.length);
+                  return idxs.map((i) => <span key={i}>{fmt(days[i]!.date)}</span>);
+                })()}
               </div>
             </div>
           )}

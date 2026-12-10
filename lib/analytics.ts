@@ -68,9 +68,13 @@ export async function getPageViewStats(options: { days?: number } = {}): Promise
   }[];
   const totalViews = totalResult.count ?? allRows.length;
 
+  // Drop known junk paths recorded by the app analytics service before it
+  // learned to report real route names (e.g. "/fs/n"). They are not pages.
+  const isJunkPath = (p: string) => /^\/fs\/[a-z]$/.test(p) || p === "/fs/n";
   // Aggregate top paths
   const pathMap = new Map<string, { count: number; users: Set<string> }>();
   allRows.forEach(({ path, user_id }) => {
+    if (isJunkPath(path)) return;
     const entry = pathMap.get(path) ?? { count: 0, users: new Set() };
     entry.count++;
     if (user_id) entry.users.add(user_id);
