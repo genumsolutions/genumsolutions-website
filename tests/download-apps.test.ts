@@ -100,12 +100,12 @@ describe("getDownloadApps", () => {
     const { apps, liveDataUnavailable } = await getDownloadApps();
 
     expect(liveDataUnavailable).toBe(true);
-    expect(apps.find((app) => app.key === "android")?.apkUrl).toContain("5.2.5");
+    expect(apps.find((app) => app.key === "android")?.apkUrl).toContain("5.2.6");
     expect(apps.find((app) => app.key === "shop")?.apkUrl).toContain("shop-5.3.2");
     // Remote stays uninstallable without a manifest, but not because the
     // fallback lacks a URL any more: it now has one. `packageOptional: false`
     // means no manifest = no proof of package identity = no download.
-    expect(apps.find((app) => app.key === "remote")?.apkUrl).toContain("remote-5.3.5");
+    expect(apps.find((app) => app.key === "remote")?.apkUrl).toContain("remote-5.3.6");
     expect(apps.find((app) => app.key === "remote")?.available).toBe(false);
   });
 });
