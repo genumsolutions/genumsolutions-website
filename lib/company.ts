@@ -96,8 +96,8 @@ export type AppInfo = {
 export const PINNED_APP_VERSION = "5.2.4";
 
 export const androidApp: AppInfo = {
-  version: "5.2.4",
-  versionCode: 106,
+  version: "5.2.3",
+  versionCode: 105,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
