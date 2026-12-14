@@ -93,15 +93,15 @@ export type AppInfo = {
  * is still not consulted here; do not let it overwrite this page. If the pin ever
  * moved, update PINNED_VERSION in scripts/sync-app-fallback.mjs too.
  */
-export const PINNED_APP_VERSION = "5.2.7";
+export const PINNED_APP_VERSION = "5.2.10";
 
 export const androidApp: AppInfo = {
-  version: "5.2.7",
-  versionCode: 109,
+  version: "5.2.10",
+  versionCode: 112,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.2.7.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.2.10.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -246,12 +246,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "5.3.7",
-  versionCode: 120,
+  version: "5.3.10",
+  versionCode: 123,
   sizeLabel: "38.6 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.3.7.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.3.10.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
