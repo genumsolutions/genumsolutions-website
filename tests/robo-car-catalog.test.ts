@@ -197,3 +197,15 @@ describe("resolveCarType", () => {
     expect(resolveCarType("AUTO")?.id).toBe("self-balancing");
   });
 });
+
+describe("database transports for the live cars", () => {
+  // Pins the bundled transport to the live robo_car_modes row after the
+  // 2026-12-14 sync (migration 20261214000000_2wd1m_transport_sync.sql).
+  // Both live cars speak Classic Bluetooth SPP or Wi-Fi, one at a time.
+  // Neither car has a BLE path, so "ble" must never return here.
+  it("lists classic-bt + wifi for 4wd4m and 2wd1m, never ble", () => {
+    expect(CAR_TYPE_MAP["4wd4m"]?.transport).toEqual(["classic-bt", "wifi"]);
+    expect(CAR_TYPE_MAP["2wd1m"]?.transport).toEqual(["classic-bt", "wifi"]);
+    expect(CAR_TYPE_MAP["2wd1m"]?.transport).not.toContain("ble");
+  });
+});
