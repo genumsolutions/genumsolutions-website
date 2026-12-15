@@ -98,7 +98,9 @@ export default function ProductDetailPro({
   useEffect(() => {
     let active = true;
     if (product.productType === "Project package") {
-      fetch(`/api/admin/project-components?projectId=${encodeURIComponent(product.id)}`)
+      // Public read route (2026-12-15): visitors are not staff, so the admin
+      // route returned 401 and the component section never rendered.
+      fetch(`/api/project-components?projectId=${encodeURIComponent(product.id)}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
           if (active && d) setComponentRows(d.components ?? []);

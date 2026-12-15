@@ -145,6 +145,7 @@ export async function PUT(request: Request) {
   // edit would sit invisible until the 5-minute revalidate window. Bust the
   // project page plus every component detail page that lists the link.
   revalidatePath("/projects");
+  revalidatePath(`/products/${projectId}`);
   for (const row of rows) revalidatePath(`/products/${row.productId}`);
   return NextResponse.json({ ok: true, saved: rows.length });
 }
