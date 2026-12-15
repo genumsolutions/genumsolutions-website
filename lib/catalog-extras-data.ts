@@ -13,6 +13,148 @@ import type { Product } from "./catalog";
 /** 3D models — printed on demand, browsed only on /3d-printing. */
 export const catalogModels: Product[] = [
   {
+    id: "lakshmi-idol-on-lotus-diwali-goddess-statue",
+    name: "Lakshmi Idol on Lotus — Diwali Goddess Statue",
+    category: "3D Models",
+    price: 0,
+    priceLabel: "Request quote",
+    sku: "",
+    productType: "Retail kit",
+    note: "",
+    description:
+      "Goddess Lakshmi, the goddess of wealth and prosperity, seated in meditation on a double lotus pedestal. She has four arms: lotus buds in both upper hands, her right lower hand raised in blessing, and her left lower hand cradling a pot of gold coins. Behind her crown, a radiating petal halo frames her face, with carved necklace and waist-belt jewelry in relief and long flowing hair over her shoulders…",
+    specs: ["Compatible: A1", "Weight: 95 g", "Materials: 1"],
+    audience: "Students, schools, hobbyists, and makers",
+    difficulty: "Beginner",
+    warranty: "7-day component replacement for manufacturing defects",
+    stock: 0,
+    delivery: "Ships in 1–2 working days",
+    color: "from-[#dce8ff] to-[#7e9ff2]",
+    inventoryType: "Catalog",
+    active: true,
+    projectOverview: "",
+    estimatedDuration: "",
+    sourceFolder: "",
+    documentationUrl:
+      "https://makerworld.com/en/models/3454052-lakshmi-idol-on-lotus-diwali-goddess-statue?from=search#profileId-3940549",
+    videoUrl: "",
+    maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/479ec77e-6052-4404-ae39-76747b927c47-lakshmi-idol-on-lotus-diwali-goddess-statue.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/479ec77e-6052-4404-ae39-76747b927c47-lakshmi-idol-on-lotus-diwali-goddess-statue.jpg",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/b06f3fed-9e5f-4191-82df-c0acfd44892d-lakshmi-idol-on-lotus-diwali-goddess-statue.jpg",
+    ],
+    importMeta: {
+      tags: [
+        "lakshmi",
+        "lakshmi idol",
+        "goddess",
+        "goddess lakshmi",
+        "diwali",
+        "diwali decor",
+        "home decor",
+        "festival",
+        "hindu goddess",
+        "hindu god",
+        "hindu deity",
+        "diwali gift",
+      ],
+      stats: {
+        likeCount: 101,
+        printCount: 188,
+        commentCount: 8,
+        downloadCount: 404,
+        collectionCount: 390,
+      },
+      creator: "SANCAN",
+      license: "MakerWorld Exclusive License",
+      designId: "3454052",
+      sourceUrl:
+        "https://makerworld.com/en/models/3454052-lakshmi-idol-on-lotus-diwali-goddess-statue?from=search#profileId-3940549",
+      sourceSite: "MakerWorld",
+      subcategory: "Decor",
+      structuredSpecs: [
+        {
+          key: "Compatible",
+          value: "A1",
+        },
+        {
+          key: "Weight",
+          value: "95 g",
+        },
+        {
+          key: "Materials",
+          value: "1",
+        },
+      ],
+    },
+  },
+  {
+    id: "mahakali",
+    name: "MAHAKALI",
+    category: "3D Models",
+    price: 0,
+    priceLabel: "Request quote",
+    sku: "",
+    productType: "Retail kit",
+    note: "",
+    description:
+      "🛕 3D Printed Warrior Goddess Sculpture A highly detailed 3D printed warrior goddess model capturing strength, grace, and divine presence. Perfect for décor, पूजा spaces, or collectors. 📏 Size & Scale Scale: 100% Height: 174 mm Width: 116.98 mm Depth: 112.42 mm ✨ Features High-detail finish Strong & stable base Ideal for display or painting ❤️ Support If you like this model: ⭐ Boost it 📝 Leave a review with your…",
+    specs: ["Compatible: A1", "Weight: 143 g", "Materials: 1"],
+    audience: "Students, schools, hobbyists, and makers",
+    difficulty: "Beginner",
+    warranty: "7-day component replacement for manufacturing defects",
+    stock: 0,
+    delivery: "Ships in 1–2 working days",
+    color: "from-[#dce8ff] to-[#7e9ff2]",
+    inventoryType: "Catalog",
+    active: true,
+    projectOverview: "",
+    estimatedDuration: "",
+    sourceFolder: "",
+    documentationUrl:
+      "https://makerworld.com/en/models/2566757-mahakali?from=search#profileId-2828890",
+    videoUrl: "",
+    maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/62f053ed-f705-4873-9e97-c2f5c4a393c1-mahakali.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/62f053ed-f705-4873-9e97-c2f5c4a393c1-mahakali.jpg",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/d2e288a8-4106-4525-8a90-23832535a60e-mahakali.jpg",
+    ],
+    importMeta: {
+      tags: ["indian", "god", "kali", "divine", "indiangod", "mother"],
+      stats: {
+        likeCount: 26,
+        printCount: 17,
+        commentCount: 1,
+        downloadCount: 64,
+        collectionCount: 92,
+      },
+      creator: "CreationBloop",
+      license: "Standard Digital File License",
+      designId: "2566757",
+      sourceUrl: "https://makerworld.com/en/models/2566757-mahakali?from=search#profileId-2828890",
+      sourceSite: "MakerWorld",
+      subcategory: "Sculptures",
+      structuredSpecs: [
+        {
+          key: "Compatible",
+          value: "A1",
+        },
+        {
+          key: "Weight",
+          value: "143 g",
+        },
+        {
+          key: "Materials",
+          value: "1",
+        },
+      ],
+    },
+  },
+  {
     id: "divine-throne-a-sacred-seat-for-your-home-temple",
     name: "Divine Throne – A Sacred Seat for Your Home Temple",
     category: "3D Models",
@@ -398,148 +540,6 @@ export const catalogModels: Product[] = [
       ],
     },
   },
-  {
-    id: "lakshmi-idol-on-lotus-diwali-goddess-statue",
-    name: "Lakshmi Idol on Lotus — Diwali Goddess Statue",
-    category: "3D Models",
-    price: 0,
-    priceLabel: "Request quote",
-    sku: "",
-    productType: "Retail kit",
-    note: "",
-    description:
-      "Goddess Lakshmi, the goddess of wealth and prosperity, seated in meditation on a double lotus pedestal. She has four arms: lotus buds in both upper hands, her right lower hand raised in blessing, and her left lower hand cradling a pot of gold coins. Behind her crown, a radiating petal halo frames her face, with carved necklace and waist-belt jewelry in relief and long flowing hair over her shoulders…",
-    specs: ["Compatible: A1", "Weight: 95 g", "Materials: 1"],
-    audience: "Students, schools, hobbyists, and makers",
-    difficulty: "Beginner",
-    warranty: "7-day component replacement for manufacturing defects",
-    stock: 0,
-    delivery: "Ships in 1–2 working days",
-    color: "from-[#dce8ff] to-[#7e9ff2]",
-    inventoryType: "Catalog",
-    active: true,
-    projectOverview: "",
-    estimatedDuration: "",
-    sourceFolder: "",
-    documentationUrl:
-      "https://makerworld.com/en/models/3454052-lakshmi-idol-on-lotus-diwali-goddess-statue?from=search#profileId-3940549",
-    videoUrl: "",
-    maintenanceNotes: "",
-    image:
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/479ec77e-6052-4404-ae39-76747b927c47-lakshmi-idol-on-lotus-diwali-goddess-statue.jpg",
-    gallery: [
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/479ec77e-6052-4404-ae39-76747b927c47-lakshmi-idol-on-lotus-diwali-goddess-statue.jpg",
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/b06f3fed-9e5f-4191-82df-c0acfd44892d-lakshmi-idol-on-lotus-diwali-goddess-statue.jpg",
-    ],
-    importMeta: {
-      tags: [
-        "lakshmi",
-        "lakshmi idol",
-        "goddess",
-        "goddess lakshmi",
-        "diwali",
-        "diwali decor",
-        "home decor",
-        "festival",
-        "hindu goddess",
-        "hindu god",
-        "hindu deity",
-        "diwali gift",
-      ],
-      stats: {
-        likeCount: 101,
-        printCount: 188,
-        commentCount: 8,
-        downloadCount: 404,
-        collectionCount: 390,
-      },
-      creator: "SANCAN",
-      license: "MakerWorld Exclusive License",
-      designId: "3454052",
-      sourceUrl:
-        "https://makerworld.com/en/models/3454052-lakshmi-idol-on-lotus-diwali-goddess-statue?from=search#profileId-3940549",
-      sourceSite: "MakerWorld",
-      subcategory: "Decor",
-      structuredSpecs: [
-        {
-          key: "Compatible",
-          value: "A1",
-        },
-        {
-          key: "Weight",
-          value: "95 g",
-        },
-        {
-          key: "Materials",
-          value: "1",
-        },
-      ],
-    },
-  },
-  {
-    id: "mahakali",
-    name: "MAHAKALI",
-    category: "3D Models",
-    price: 0,
-    priceLabel: "Request quote",
-    sku: "",
-    productType: "Retail kit",
-    note: "",
-    description:
-      "🛕 3D Printed Warrior Goddess Sculpture A highly detailed 3D printed warrior goddess model capturing strength, grace, and divine presence. Perfect for décor, पूजा spaces, or collectors. 📏 Size & Scale Scale: 100% Height: 174 mm Width: 116.98 mm Depth: 112.42 mm ✨ Features High-detail finish Strong & stable base Ideal for display or painting ❤️ Support If you like this model: ⭐ Boost it 📝 Leave a review with your…",
-    specs: ["Compatible: A1", "Weight: 143 g", "Materials: 1"],
-    audience: "Students, schools, hobbyists, and makers",
-    difficulty: "Beginner",
-    warranty: "7-day component replacement for manufacturing defects",
-    stock: 0,
-    delivery: "Ships in 1–2 working days",
-    color: "from-[#dce8ff] to-[#7e9ff2]",
-    inventoryType: "Catalog",
-    active: true,
-    projectOverview: "",
-    estimatedDuration: "",
-    sourceFolder: "",
-    documentationUrl:
-      "https://makerworld.com/en/models/2566757-mahakali?from=search#profileId-2828890",
-    videoUrl: "",
-    maintenanceNotes: "",
-    image:
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/62f053ed-f705-4873-9e97-c2f5c4a393c1-mahakali.jpg",
-    gallery: [
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/62f053ed-f705-4873-9e97-c2f5c4a393c1-mahakali.jpg",
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/d2e288a8-4106-4525-8a90-23832535a60e-mahakali.jpg",
-    ],
-    importMeta: {
-      tags: ["indian", "god", "kali", "divine", "indiangod", "mother"],
-      stats: {
-        likeCount: 26,
-        printCount: 17,
-        commentCount: 1,
-        downloadCount: 64,
-        collectionCount: 92,
-      },
-      creator: "CreationBloop",
-      license: "Standard Digital File License",
-      designId: "2566757",
-      sourceUrl: "https://makerworld.com/en/models/2566757-mahakali?from=search#profileId-2828890",
-      sourceSite: "MakerWorld",
-      subcategory: "Sculptures",
-      structuredSpecs: [
-        {
-          key: "Compatible",
-          value: "A1",
-        },
-        {
-          key: "Weight",
-          value: "143 g",
-        },
-        {
-          key: "Materials",
-          value: "1",
-        },
-      ],
-    },
-  },
 ];
 
 /** Project packages — browsed on /projects, built from the Genum source trees. */
@@ -562,6 +562,7 @@ export const catalogPackages: Product[] = [
     stock: 0,
     delivery: "Ships in 1–2 working days",
     color: "from-[#dce8ff] to-[#7e9ff2]",
+    project_category: "Robo Car",
     inventoryType: "Catalog",
     active: true,
     projectOverview:
@@ -701,6 +702,7 @@ export const catalogPackages: Product[] = [
     stock: 0,
     delivery: "Ships in 1–2 working days",
     color: "from-[#dce8ff] to-[#7e9ff2]",
+    project_category: "Robo Car",
     inventoryType: "Catalog",
     active: true,
     projectOverview:
@@ -765,6 +767,7 @@ export const catalogPackages: Product[] = [
     stock: 0,
     delivery: "Ships in 1–2 working days",
     color: "from-[#dce8ff] to-[#7e9ff2]",
+    project_category: "Remote Controller",
     inventoryType: "Catalog",
     active: true,
     projectOverview:
@@ -878,7 +881,7 @@ export const catalogPackages: Product[] = [
  * `lib/catalog-extras-data.test.ts`. Do not edit by hand.
  */
 export const catalogExtrasMeta = {
-  generatedAt: "2026-12-15T14:20:39.210Z",
+  generatedAt: "2026-12-15T14:35:22.771Z",
   newestSourceUpdatedAt: "2026-12-10T10:42:56.628202+00:00",
   counts: {
     models: 7,
@@ -890,12 +893,12 @@ export const catalogExtrasMeta = {
     "self-balancing-basic": "2026-12-10T10:42:56.628202+00:00",
     "esp32-remote": "2026-11-18T12:55:17.919+00:00",
     "smart-dustbin": "2026-12-10T10:42:56.628202+00:00",
+    "lakshmi-idol-on-lotus-diwali-goddess-statue": "2026-11-18T08:33:05.02+00:00",
+    mahakali: "2026-11-18T08:15:59.447+00:00",
     "divine-throne-a-sacred-seat-for-your-home-temple": "2026-11-15T07:16:02.157+00:00",
     "simhavahini-the-divine-mother": "2026-11-15T07:18:54.814+00:00",
     "maha-laxmi": "2026-11-15T07:20:27.045+00:00",
     "shiv-parvati-with-ganesha-and-nandi": "2026-11-18T08:15:37.743+00:00",
     "lord-shiva-statue-seated-blessing-pose-3d-print": "2026-11-09T09:21:17.464+00:00",
-    "lakshmi-idol-on-lotus-diwali-goddess-statue": "2026-11-18T08:33:05.02+00:00",
-    mahakali: "2026-11-18T08:15:59.447+00:00",
   },
 } as const;
