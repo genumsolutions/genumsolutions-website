@@ -77,7 +77,7 @@ describe("catalog-extras snapshot", () => {
     // The fallback is the retail catalog plus the snapshot — the number the
     // About page renders offline must match live.
     expect(localProducts.length).toBe(RETAIL + extras.length);
-    expect(catalogModels).toHaveLength(2);
+    expect(catalogModels).toHaveLength(extras.filter((p) => p.category === "3D Models").length);
     expect(catalogPackages).toHaveLength(5);
   });
 

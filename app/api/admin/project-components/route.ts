@@ -60,7 +60,8 @@ export async function GET(request: Request) {
     const cat = (p.category ?? "").trim().toLowerCase();
     if (cat === "robot cars".toLowerCase()) return false;
     if (cat === "pre-packaged kits".toLowerCase()) return false;
-    if (cat === "3d models") return false;
+    // 3D Models / 3D printing products ARE linkable to a project (owner
+    // 2026-12-15: link the electronic products and the 3D product too).
     return (p.product_type ?? "Retail kit") !== "Project package";
   };
   const catalog: CatalogCandidate[] = (products ?? [])

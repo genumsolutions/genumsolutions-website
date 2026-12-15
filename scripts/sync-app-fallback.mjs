@@ -1,16 +1,17 @@
 // =====================================================================
-// sync-app-fallback.mjs - sync the website's bundled androidApp fallback
-// to the LAST RELEASED build, straight from the live release.json manifest.
+// sync-app-fallback.mjs - sync the website's bundled app fallbacks to the
+// LATEST RELEASED builds of all three apps, straight from the live
+// release*.json manifests (written by the app repos only AFTER an APK upload
+// or OTA publish).
 //
-// The manifest is only written by upload-release.mjs (app repo) AFTER an
-// actual APK upload, so running this script right after a release makes the
-// fallback truthful. It must never be run BEFORE an upload (the bundled
-// fallback must not be bumped in advance — that's what used to make the
-// website advertise versions whose APK isn't ready yet).
+// The /app page reads the live manifests on every request (lib/download-apps.ts),
+// so version, build number, size, download URL, note and date always match the
+// newest release with no website edit. This script only keeps the OFFLINE
+// fallbacks (androidApp / shopApp / remoteApp in lib/company.ts) truthful.
 //
-// Usage (from this website repo, AFTER an upload):
-//   node scripts/sync-app-fallback.mjs
-// Then commit + push the website change (version/size/APK url).
+// There is NO version pin: whatever the manifests say is the current release.
+// Run automatically by .github/workflows/sync-app-fallback.yml on every push
+// and a 6-hourly cron, and locally after a release.
 // =====================================================================
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
@@ -18,126 +19,110 @@ import { fileURLToPath } from "node:url";
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const companyPath = resolve(rootDir, "lib/company.ts");
-const RELEASE_URL =
-  "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json";
+const BASE =
+  "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases";
+
+const APPS = [
+  { key: "androidApp", manifest: "release.json" },
+  { key: "shopApp", manifest: "release-shop.json" },
+  { key: "remoteApp", manifest: "release-remote.json" },
+];
+
+async function fetchManifest(file) {
+  try {
+    const res = await fetch(`${BASE}/${file}?_t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Replace a literal field (`version: "..."`, `versionCode: 123`, ...) inside one block. */
+function replaceLiteral(block, field, newLiteral) {
+  const re = new RegExp(`(\\b${escapeRegExp(field)}:\\s*)("[^"]*"|\\d+)`);
+  if (!re.test(block)) {
+    console.error(`Field '${field}' not found in block; skipping.`);
+    return block;
+  }
+  return block.replace(re, (_m, prefix) => `${prefix}${newLiteral}`);
+}
 
 async function main() {
-  let manifest;
-  try {
-    const res = await fetch(`${RELEASE_URL}?_t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    manifest = await res.json();
-  } catch (err) {
-    console.error(`Error: could not fetch ${RELEASE_URL} (${err.message}).`);
-    console.error("No manifest = no upload yet. Run this AFTER a release upload.");
-    process.exit(1);
-  }
-
-  // Owner pin: the public page offers exactly the version pinned in
-  // lib/company.ts, whatever else the manifest says.
-  // Exit cleanly so the workflow finds no diff (and cannot revert the pin).
-  // Keep this in step with PINNED_APP_VERSION in lib/company.ts.
-  const PINNED_VERSION = "5.2.12";
-  const manifestVersion = typeof manifest.version === "string" ? manifest.version : null;
-  if (manifestVersion !== PINNED_VERSION) {
-    console.log(
-      `Pinned to ${PINNED_VERSION}; live manifest is ${manifestVersion ?? "missing"} - leaving the fallback untouched.`
-    );
-    process.exit(0);
-  }
-
-  const version = manifestVersion;
-  const versionCode =
-    typeof manifest.version_code === "number" && Number.isFinite(manifest.version_code)
-      ? manifest.version_code
-      : null;
-  if (!version || !versionCode) {
-    console.error("Error: manifest is missing version / version_code fields:");
-    console.error(JSON.stringify(manifest, null, 2));
-    process.exit(1);
-  }
-
-  // Read the current company.ts file
   let src = readFileSync(companyPath, "utf8");
+  const changed = [];
 
-  // Update the version, versionCode, and sizeLabel fields.
-  // These patterns match the FULL statement INCLUDING the trailing comma(s) that
-  // follow the value. Historical bug #1: the old patterns stopped short of the
-  // closing quote/comma, so every run added one more `,` / `',` and the file
-  // got progressively corrupted (TS1136/TS1002). The `(?:,'?)*` tail matcher
-  // touches up any already-mangled extra `,'` runs, making the rewrite
-  // self-healing and idempotent (run twice = no diff).
-  // Historical bug #2 (2026-09-23): the patterns assumed SINGLE quotes, but
-  // the pre-commit prettier hook renders company.ts with DOUBLE quotes —
-  // which made every post-C5 sync run exit 1. The patterns are now
-  // quote-agnostic (['\"]) and the replacement preserves whichever quote
-  // style the file currently uses, so prettier never sees a diff to revert.
-  const q = /["']/.exec(src.match(/version:\s*["']\d/)?.[0] ?? "'")?.[0] ?? "'";
-  const versionPattern = new RegExp(`version: ['"]\\d+\\.\\d+\\.\\d+['"](?:,'?)*`);
-  const versionCodePattern = /versionCode: \d+(?:,'?)*/;
-  const sizeLabelPattern = new RegExp(`sizeLabel: ['"][^'"]*['"](?:,'?)*`);
+  for (const app of APPS) {
+    const manifest = await fetchManifest(app.manifest);
+    if (!manifest) {
+      console.log(`${app.key}: manifest ${app.manifest} unavailable - leaving fallback untouched.`);
+      continue;
+    }
+    const version = typeof manifest.version === "string" && manifest.version ? manifest.version : null;
+    const versionCode =
+      typeof manifest.version_code === "number" && Number.isFinite(manifest.version_code)
+        ? manifest.version_code
+        : null;
+    if (!version || !versionCode) {
+      console.error(`${app.key}: manifest ${app.manifest} has no version / version_code - skipping.`);
+      continue;
+    }
 
-  // Check if patterns exist before replacing. The file may use either a
-  // literal version string (version: "5.0.0") or a constant reference
-  // (version: PINNED_APP_VERSION). Both are valid; handle either.
-  const hasLiteralVersion = versionPattern.test(src);
-  const hasRefVersion =
-    /version:\s*PINNED_APP_VERSION\b/.test(src);
-  if (!hasLiteralVersion && !hasRefVersion) {
-    console.error(`Pattern 'version: X.X.X' or 'version: PINNED_APP_VERSION' not found in ${companyPath}`);
-    process.exit(1);
-  }
-  if (!versionCodePattern.test(src)) {
-    console.error(`Pattern 'versionCode: N,' not found in ${companyPath}`);
-    process.exit(1);
-  }
-  // sizeLabel pattern may or may not be present; handle gracefully
-  const sizeLabelExists = sizeLabelPattern.test(src);
+    const startMarker = `export const ${app.key}: AppInfo = {`;
+    const start = src.indexOf(startMarker);
+    if (start < 0) {
+      console.error(`${app.key}: block not found in ${companyPath} - skipping.`);
+      continue;
+    }
+    const end = src.indexOf("\n};", start);
+    if (end < 0) {
+      console.error(`${app.key}: block end not found in ${companyPath} - skipping.`);
+      continue;
+    }
+    const before = src.slice(start, end + 3);
+    let block = before;
 
-  // Replace version: either a literal string or a PINNED_APP_VERSION reference.
-  if (hasLiteralVersion) {
-    src = src.replace(versionPattern, `version: ${q}${version}${q},`);
-  } else {
-    // Constant reference — leave it; the constant already holds the pinned version.
-    // The file already says version: PINNED_APP_VERSION, which resolves to 5.0.1.
-    console.log("Version is a PINNED_APP_VERSION reference — leaving as-is (constant holds the pinned value).");
-  }
-
-  // Replace versionCode
-  src = src.replace(versionCodePattern, `versionCode: ${versionCode},`);
-
-  // Replace sizeLabel if it exists, preserving the original quote style.
-  if (sizeLabelExists) {
-    // Extract the new sizeLabel (use 34.5 MB as default if manifest doesn't have size info)
-    const defaultSizeLabel = "34.5 MB";
-    const newSizeLabel =
-      typeof manifest.sizeLabel === "string" && manifest.sizeLabel !== ""
+    block = replaceLiteral(block, "version", JSON.stringify(version));
+    block = replaceLiteral(block, "versionCode", String(versionCode));
+    const sizeLabel =
+      typeof manifest.sizeLabel === "string" && manifest.sizeLabel
         ? manifest.sizeLabel
-        : defaultSizeLabel;
-    // Detect the quote char used in the existing sizeLabel line
-    const sizeLabelMatch = src.match(sizeLabelPattern);
-    const existingQuote =
-      (sizeLabelMatch && /['"]/.exec(sizeLabelMatch[0])?.[0]) ?? q;
-    src = src.replace(
-      sizeLabelPattern,
-      `sizeLabel: ${existingQuote}${newSizeLabel}${existingQuote},`
-    );
+        : typeof manifest.size_bytes === "number" && manifest.size_bytes > 0
+          ? `${(manifest.size_bytes / 1_000_000).toFixed(1)} MB`
+          : typeof manifest.size_mb === "number" && manifest.size_mb > 0
+            ? `${manifest.size_mb.toFixed(1)} MB`
+            : null;
+    if (sizeLabel) block = replaceLiteral(block, "sizeLabel", JSON.stringify(sizeLabel));
+    const apkUrl =
+      typeof manifest.apkUrl === "string" && manifest.apkUrl
+        ? manifest.apkUrl
+        : `${BASE}/${app.key === "androidApp" ? "genum-solutions" : app.key === "shopApp" ? "genum-solutions-shop" : "genum-solutions-remote"}-${version}.apk`;
+    block = replaceLiteral(block, "apkUrl", JSON.stringify(apkUrl));
+    if (typeof manifest.notes === "string" && manifest.notes) {
+      block = replaceLiteral(block, "notes", JSON.stringify(manifest.notes));
+    }
+    if (typeof manifest.updated_at === "string" && manifest.updated_at) {
+      block = replaceLiteral(block, "updatedAt", JSON.stringify(manifest.updated_at));
+    }
+
+    if (block !== before) {
+      src = src.slice(0, start) + block + src.slice(end + 3);
+      changed.push(`${app.key} -> ${version} (${versionCode})`);
+    }
   }
 
-  // Check if anything actually changed
-  const srcChanged = src !== readFileSync(companyPath, "utf8");
-
-  if (!srcChanged) {
-    console.log("No changes needed - fallback already matches the live manifest.");
-    console.log(`  ${version} (${versionCode})`);
+  if (changed.length === 0) {
+    console.log("No changes needed - all app fallbacks already match the live manifests.");
     return;
   }
-
   writeFileSync(companyPath, src, "utf8");
-  console.log(`lib/company.ts fallback synced to live release: ${version} (${versionCode})`);
-  console.log("Commit + push this website change so future fallback use is accurate:");
-  console.log("  git add lib/company.ts");
-  console.log('  git commit -m "chore: sync app fallback to released v' + version + '"');
+  console.log(`lib/company.ts fallbacks synced to the live releases:\n  ${changed.join("\n  ")}`);
+  console.log("Commit + push this website change so the fallback stays truthful:");
+  console.log("  git add lib/company.ts && git commit -m \"chore: sync app fallbacks to released versions\"");
 }
 
 main().catch((err) => {

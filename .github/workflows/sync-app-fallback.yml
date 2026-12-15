@@ -1,6 +1,6 @@
 # =====================================================================
-# Sync app fallback - keeps lib/company.ts -> androidApp truthful with the
-# LAST RELEASED build, automatically.
+# Sync app fallback - keeps lib/company.ts -> androidApp, shopApp and remoteApp
+# truthful with the LAST RELEASED build of each app, automatically (no pin).
 #
 # The /app download page reads the LIVE release.json manifest (written by
 # upload-release.mjs only AFTER an APK upload), so it always shows the real
@@ -30,7 +30,7 @@ concurrency:
 
 jobs:
   sync:
-    name: Sync lib/company.ts to the live release
+    name: Sync app fallbacks to the live releases
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -76,6 +76,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Fallback already matches the live release - no commit needed."
           else
-            git commit -m "chore: sync app fallback to released version"
+            git commit -m "chore: sync app fallbacks to released versions"
             git push
           fi

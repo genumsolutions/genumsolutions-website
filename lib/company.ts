@@ -55,10 +55,14 @@ export const company: Company = {
 };
 
 // ---------------------------------------------------------------------------
-// App info - the public /app download is pinned to the exact build in
-// `androidApp` (5.2.0, build 102). The live Supabase release.json manifest
-// advertises the same 5.2.0 build, and it is still NOT read at render time:
-// an exact APK pinned here, and sync-app-fallback.mjs refuses to overwrite it.
+// App info - /app reads the LIVE release manifests (release.json,
+// release-shop.json, release-remote.json) on every request (lib/download-apps.ts),
+// so every version upgrade or OTA update shows at once with no site edit.
+// The three objects below are FALLBACKS only (network outage / dev), and
+// scripts/sync-app-fallback.mjs auto-updates them from the same manifests
+// (triggered on every push + 6-hourly cron). Do not pin a version here and do
+// not hand-edit these numbers: bump the app, release it, and the sync workflow
+// updates this file in the same cycle.
 // ---------------------------------------------------------------------------
 
 export type AppInfo = {
@@ -88,20 +92,17 @@ export type AppInfo = {
 };
 
 /**
- * The public download is deliberately pinned to the last repo release the
- * owner wants offered (5.2.0, build 102). The live release.json manifest
- * is still not consulted here; do not let it overwrite this page. If the pin ever
- * moved, update PINNED_VERSION in scripts/sync-app-fallback.mjs too.
+ * Fallback for the original app (network outage / dev only). Synced from
+ * release.json by scripts/sync-app-fallback.mjs; the live page always uses
+ * the manifest first (lib/download-apps.ts).
  */
-export const PINNED_APP_VERSION = "5.2.12";
-
 export const androidApp: AppInfo = {
-  version: "5.2.12",
-  versionCode: 114,
+  version: "5.2.13",
+  versionCode: 115,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.2.12.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.2.13.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -110,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "v5.2.0 — native UI and auth; admin console cleanup: one sub-tab strip per section, stacked finance view, Learning and company-info fixes, journal article-body editing, project photos.",
-  updatedAt: "2026-12-10T13:19:14.694Z",
+    "OTA · fix(pro): set APP_VERSION to 5.2.13 to match app.json (f7fff4225b34174c1b58cf086e2b9465ccba7a77)",
+  updatedAt: "2026-12-15T13:32:03.109Z",
 };
 
 /**
@@ -204,9 +205,8 @@ export function visibleReleaseNote(notes?: string): string | undefined {
 }
 
 /**
- * The app info /app shows: the pinned `androidApp` build. This intentionally
- * ignores release.json so the public download stays on the pinned 5.1.0.
- * Non-mutating; safe to call from server components.
+ * Legacy helper kept for compatibility. /app uses getDownloadApps() (live
+ * manifests first); this returns the synced fallback only.
  */
 export async function getLiveAppInfo(): Promise<AppInfo> {
   return { ...androidApp };
@@ -214,16 +214,15 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
 
 /**
  * Shop app info — FALLBACK ONLY, shown when the live manifest cannot be fetched.
- * Kept in step with the published release (5.3.0, build 113) so a network blip
- * advertises a real, installable build instead of an old one.
+ * Synced from release-shop.json by scripts/sync-app-fallback.mjs.
  */
 export const shopApp: AppInfo = {
-  version: "5.3.3",
-  versionCode: 116,
+  version: "5.3.4",
+  versionCode: 117,
   sizeLabel: "37.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.3.3.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.3.4.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-latest.apk",
   releaseUrl:
@@ -232,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "v5.3.0 — storefront catalogue, cart, checkout, orders, printing, projects and services with the cleaned-up admin console; remote control removed; over-the-air updates enabled.",
-  updatedAt: "2026-12-10T13:24:18.675Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (1ab72eaf6462)",
+  updatedAt: "2026-12-15T13:33:48.155Z",
 };
 
 /**
@@ -246,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "5.3.12",
-  versionCode: 125,
+  version: "5.3.13",
+  versionCode: 126,
   sizeLabel: "38.6 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.3.12.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.3.13.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -260,13 +259,13 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "v5.3.0 — control app: Home, Projects, Preferences and the cleaned-up admin console; storefront removed; over-the-air updates enabled.",
-  updatedAt: "2026-12-10T13:19:55.137Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (f47b7d30a531)",
+  updatedAt: "2026-12-15T13:36:26.232Z",
 };
 
 /**
- * Legacy refresh helper (kept for compatibility). Returns the same pinned
- * build and keeps the module-level `androidApp` in sync for existing callers.
+ * Legacy refresh helper (kept for compatibility). Returns the fallback build
+ * and keeps the module-level `androidApp` in sync for existing callers.
  */
 export async function refreshAndroidAppInfo(): Promise<AppInfo> {
   const live = await getLiveAppInfo();

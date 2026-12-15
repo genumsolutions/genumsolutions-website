@@ -6,12 +6,168 @@
  * 3D models and project packages the owner created through the admin panel and
  * link-import, which exist only in the database. Without them the offline
  * fallback reports 0 models / 0 packages while the live site reports
- * 2 / 5, so the fallback is the wrong shape.
+ * 7 / 5, so the fallback is the wrong shape.
  */
 import type { Product } from "./catalog";
 
 /** 3D models — printed on demand, browsed only on /3d-printing. */
 export const catalogModels: Product[] = [
+  {
+    id: "divine-throne-a-sacred-seat-for-your-home-temple",
+    name: "Divine Throne – A Sacred Seat for Your Home Temple",
+    category: "3D Models",
+    price: 0,
+    priceLabel: "Request quote",
+    sku: "",
+    productType: "Retail kit",
+    note: "",
+    description:
+      "🪷 Divine Throne – A Sacred Seat for Your Home Temple Boost Me 🙏 If this design brings you joy, please consider giving it a Boost. Your support helps me continue creating meaningful, high-quality printable designs for the maker community. Bring traditional Indian artistry to your home mandir with Divine Throne , an intricately detailed miniature throne designed to give your sacred space an elegant and devotional…",
+    specs: ["Compatible: A1", "Weight: 456 g", "Materials: 1"],
+    audience: "Students, schools, hobbyists, and makers",
+    difficulty: "Beginner",
+    warranty: "7-day component replacement for manufacturing defects",
+    stock: 0,
+    delivery: "Ships in 1-2 working days",
+    color: "from-[#dce8ff] to-[#7e9ff2]",
+    inventoryType: "Catalog",
+    active: true,
+    projectOverview: "",
+    estimatedDuration: "",
+    sourceFolder: "",
+    documentationUrl:
+      "https://makerworld.com/en/models/3468202-divine-throne-a-sacred-seat-for-your-home-temple?from=recommend#profileId-3958513",
+    videoUrl: "",
+    maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/73d4523d-5f2e-412e-b3b6-0dc9fb68494e-linkimport.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/73d4523d-5f2e-412e-b3b6-0dc9fb68494e-linkimport.jpg",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/5a85ca6b-d742-405d-a4e6-3059e7295418-linkimport.jpg",
+    ],
+    importMeta: {
+      tags: [
+        "temple",
+        "home temple",
+        "mandir",
+        "temple throne",
+        "divine throne",
+        "divine",
+        "throne",
+        "hindu decor",
+        "hindu",
+        "decor",
+        "indian temple",
+        "indian",
+      ],
+      stats: {
+        likeCount: 104,
+        printCount: 32,
+        commentCount: 0,
+        downloadCount: 260,
+        collectionCount: 424,
+      },
+      creator: "CreationBloop",
+      license: "Standard Digital File License",
+      designId: "3468202",
+      sourceUrl:
+        "https://makerworld.com/en/models/3468202-divine-throne-a-sacred-seat-for-your-home-temple?from=recommend#profileId-3958513",
+      sourceSite: "MakerWorld",
+      subcategory: "Other Art Models",
+      structuredSpecs: [
+        {
+          key: "Compatible",
+          value: "A1",
+        },
+        {
+          key: "Weight",
+          value: "456 g",
+        },
+        {
+          key: "Materials",
+          value: "1",
+        },
+      ],
+    },
+  },
+  {
+    id: "simhavahini-the-divine-mother",
+    name: "Simhavahini – The Divine Mother",
+    category: "3D Models",
+    price: 0,
+    priceLabel: "Request quote",
+    sku: "",
+    productType: "Retail kit",
+    note: "",
+    description:
+      "🦁 Simhavahini – The Divine Mother Boost Me 🙏 If this design brings you joy, please consider giving it a Boost. Your support helps me continue creating meaningful, high-quality printable designs for the maker community. Bring the presence of Maa Durga in her majestic Simhavahini form to your space with this intricately detailed 3D-printable model…",
+    specs: ["Compatible: A1", "Weight: 398 g", "Materials: 1"],
+    audience: "Students, schools, hobbyists, and makers",
+    difficulty: "Beginner",
+    warranty: "7-day component replacement for manufacturing defects",
+    stock: 0,
+    delivery: "Ships in 1-2 working days",
+    color: "from-[#dce8ff] to-[#7e9ff2]",
+    inventoryType: "Catalog",
+    active: true,
+    projectOverview: "",
+    estimatedDuration: "",
+    sourceFolder: "",
+    documentationUrl:
+      "https://makerworld.com/en/models/3319888-simhavahini-the-divine-mother?from=search",
+    videoUrl: "",
+    maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/5f1da781-d004-434a-8d7e-94be3f65829f-linkimport.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/5f1da781-d004-434a-8d7e-94be3f65829f-linkimport.jpg",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/cf6f58cd-423b-4bf7-a7c5-6c90c049d523-linkimport.jpg",
+    ],
+    importMeta: {
+      tags: [
+        "simhavahini",
+        "durga",
+        "maa durga",
+        "durga maa",
+        "goddess durga",
+        "durga statue",
+        "hindu goddess",
+        "hindu",
+        "deity anhpq",
+        "shakti",
+        "adya shakti",
+        "sherawali",
+      ],
+      stats: {
+        likeCount: 151,
+        printCount: 198,
+        commentCount: 13,
+        downloadCount: 434,
+        collectionCount: 614,
+      },
+      creator: "CreationBloop",
+      license: "Standard Digital File License",
+      designId: "3319888",
+      sourceUrl:
+        "https://makerworld.com/en/models/3319888-simhavahini-the-divine-mother?from=search",
+      sourceSite: "MakerWorld",
+      subcategory: "Sculptures",
+      structuredSpecs: [
+        {
+          key: "Compatible",
+          value: "A1",
+        },
+        {
+          key: "Weight",
+          value: "398 g",
+        },
+        {
+          key: "Materials",
+          value: "1",
+        },
+      ],
+    },
+  },
   {
     id: "maha-laxmi",
     name: "MAHA LAXMI",
@@ -28,7 +184,7 @@ export const catalogModels: Product[] = [
     difficulty: "Beginner",
     warranty: "7-day component replacement for manufacturing defects",
     stock: 0,
-    delivery: "Ships in 1–2 working days",
+    delivery: "Ships in 1-2 working days",
     color: "from-[#dce8ff] to-[#7e9ff2]",
     inventoryType: "Catalog",
     active: true,
@@ -40,14 +196,10 @@ export const catalogModels: Product[] = [
     videoUrl: "",
     maintenanceNotes: "",
     image:
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/22a53183-1d65-4006-8cc5-49a770e06bb9-maha-laxmi.webp",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/ae3dd7c2-8deb-4f7c-830b-a5df1098bab7-linkimport.jpg",
     gallery: [
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/22a53183-1d65-4006-8cc5-49a770e06bb9-maha-laxmi.webp",
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/039b08c6-dfaa-4069-85fc-b451b34b4d20-maha-laxmi.webp",
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/911470dc-52b6-4094-9d78-9e5d40f65e45-maha-laxmi.webp",
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/b56fdd4f-80bc-4895-b841-15e1ec43542d-maha-laxmi.webp",
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/8184e25e-f687-4665-be5e-113b1a7bcee3-maha-laxmi.webp",
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/84f7a16c-0787-4576-a79d-5f13590bdb32-maha-laxmi.webp",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/ae3dd7c2-8deb-4f7c-830b-a5df1098bab7-linkimport.jpg",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/75d3dd17-3bf5-43bf-becc-0507e1722987-linkimport.jpg",
     ],
     importMeta: {
       tags: [
@@ -65,11 +217,11 @@ export const catalogModels: Product[] = [
         "puja decor",
       ],
       stats: {
-        likeCount: 146,
-        printCount: 179,
-        commentCount: 13,
-        downloadCount: 419,
-        collectionCount: 637,
+        likeCount: 169,
+        printCount: 193,
+        commentCount: 18,
+        downloadCount: 444,
+        collectionCount: 711,
       },
       creator: "CreationBloop",
       license: "MakerWorld Exclusive License",
@@ -86,6 +238,84 @@ export const catalogModels: Product[] = [
         {
           key: "Weight",
           value: "161 g",
+        },
+        {
+          key: "Materials",
+          value: "1",
+        },
+      ],
+    },
+  },
+  {
+    id: "shiv-parvati-with-ganesha-and-nandi",
+    name: "Shiv Parvati with Ganesha & Nandi",
+    category: "3D Models",
+    price: 0,
+    priceLabel: "Request quote",
+    sku: "",
+    productType: "Retail kit",
+    note: "",
+    description:
+      "🛕 Product Title Shiv Parvati with Ganesha & Nandi – 3D Printed Divine Idol | Premium Home Décor Showpiece ⭐ Key Features (Bullet Points) Beautiful Family Form – Lord Shiva & Goddess Parvati seated together with Ganesha and Nandi High-Quality 3D Print – Clean details, smooth finish, and strong base Compact & Elegant Size – Perfect for home temple, desk, shelf, or office Minimalist Grey Finish – Looks premium and…",
+    specs: ["Compatible: A1", "Weight: 50 g", "Materials: 1"],
+    audience: "Students, schools, hobbyists, and makers",
+    difficulty: "Beginner",
+    warranty: "7-day component replacement for manufacturing defects",
+    stock: 0,
+    delivery: "Ships in 1–2 working days",
+    color: "from-[#dce8ff] to-[#7e9ff2]",
+    inventoryType: "Catalog",
+    active: true,
+    projectOverview: "",
+    estimatedDuration: "",
+    sourceFolder: "",
+    documentationUrl:
+      "https://makerworld.com/en/models/2290585-shiv-parvati-with-ganesha-nandi?from=search#profileId-2499221",
+    videoUrl: "",
+    maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/9c124b20-0076-4b0a-a9a8-dc3664e2fcb0-shiv-parvati-with-ganesha-and-nandi.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/9c124b20-0076-4b0a-a9a8-dc3664e2fcb0-shiv-parvati-with-ganesha-and-nandi.jpg",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/ba8f7eab-b03f-43e2-ad6f-28e5cc7b73ce-shiv-parvati-with-ganesha-and-nandi.jpg",
+    ],
+    importMeta: {
+      tags: [
+        "shiv",
+        "shiva",
+        "god",
+        "hindu",
+        "ganesh",
+        "ganpati",
+        "ganesha",
+        "idol",
+        "decor",
+        "gift",
+        "figurine",
+        "Ganpati",
+      ],
+      stats: {
+        likeCount: 438,
+        printCount: 857,
+        commentCount: 88,
+        downloadCount: 1559,
+        collectionCount: 1622,
+      },
+      creator: "Kartik",
+      license: "Standard Digital File License",
+      designId: "2290585",
+      sourceUrl:
+        "https://makerworld.com/en/models/2290585-shiv-parvati-with-ganesha-nandi?from=search#profileId-2499221",
+      sourceSite: "MakerWorld",
+      subcategory: "Decor",
+      structuredSpecs: [
+        {
+          key: "Compatible",
+          value: "A1",
+        },
+        {
+          key: "Weight",
+          value: "50 g",
         },
         {
           key: "Materials",
@@ -123,10 +353,6 @@ export const catalogModels: Product[] = [
     maintenanceNotes: "",
     image:
       "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/6e618de1-6e10-4b65-babb-20df580b595c-linkimport.webp",
-    gallery: [
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/6e618de1-6e10-4b65-babb-20df580b595c-linkimport.webp",
-      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/56c28f52-500a-4fec-b7d0-c13d27a5a901-linkimport.webp",
-    ],
     importMeta: {
       tags: [
         "ord shiva 3d print",
@@ -172,6 +398,148 @@ export const catalogModels: Product[] = [
       ],
     },
   },
+  {
+    id: "lakshmi-idol-on-lotus-diwali-goddess-statue",
+    name: "Lakshmi Idol on Lotus — Diwali Goddess Statue",
+    category: "3D Models",
+    price: 0,
+    priceLabel: "Request quote",
+    sku: "",
+    productType: "Retail kit",
+    note: "",
+    description:
+      "Goddess Lakshmi, the goddess of wealth and prosperity, seated in meditation on a double lotus pedestal. She has four arms: lotus buds in both upper hands, her right lower hand raised in blessing, and her left lower hand cradling a pot of gold coins. Behind her crown, a radiating petal halo frames her face, with carved necklace and waist-belt jewelry in relief and long flowing hair over her shoulders…",
+    specs: ["Compatible: A1", "Weight: 95 g", "Materials: 1"],
+    audience: "Students, schools, hobbyists, and makers",
+    difficulty: "Beginner",
+    warranty: "7-day component replacement for manufacturing defects",
+    stock: 0,
+    delivery: "Ships in 1–2 working days",
+    color: "from-[#dce8ff] to-[#7e9ff2]",
+    inventoryType: "Catalog",
+    active: true,
+    projectOverview: "",
+    estimatedDuration: "",
+    sourceFolder: "",
+    documentationUrl:
+      "https://makerworld.com/en/models/3454052-lakshmi-idol-on-lotus-diwali-goddess-statue?from=search#profileId-3940549",
+    videoUrl: "",
+    maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/479ec77e-6052-4404-ae39-76747b927c47-lakshmi-idol-on-lotus-diwali-goddess-statue.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/479ec77e-6052-4404-ae39-76747b927c47-lakshmi-idol-on-lotus-diwali-goddess-statue.jpg",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/b06f3fed-9e5f-4191-82df-c0acfd44892d-lakshmi-idol-on-lotus-diwali-goddess-statue.jpg",
+    ],
+    importMeta: {
+      tags: [
+        "lakshmi",
+        "lakshmi idol",
+        "goddess",
+        "goddess lakshmi",
+        "diwali",
+        "diwali decor",
+        "home decor",
+        "festival",
+        "hindu goddess",
+        "hindu god",
+        "hindu deity",
+        "diwali gift",
+      ],
+      stats: {
+        likeCount: 101,
+        printCount: 188,
+        commentCount: 8,
+        downloadCount: 404,
+        collectionCount: 390,
+      },
+      creator: "SANCAN",
+      license: "MakerWorld Exclusive License",
+      designId: "3454052",
+      sourceUrl:
+        "https://makerworld.com/en/models/3454052-lakshmi-idol-on-lotus-diwali-goddess-statue?from=search#profileId-3940549",
+      sourceSite: "MakerWorld",
+      subcategory: "Decor",
+      structuredSpecs: [
+        {
+          key: "Compatible",
+          value: "A1",
+        },
+        {
+          key: "Weight",
+          value: "95 g",
+        },
+        {
+          key: "Materials",
+          value: "1",
+        },
+      ],
+    },
+  },
+  {
+    id: "mahakali",
+    name: "MAHAKALI",
+    category: "3D Models",
+    price: 0,
+    priceLabel: "Request quote",
+    sku: "",
+    productType: "Retail kit",
+    note: "",
+    description:
+      "🛕 3D Printed Warrior Goddess Sculpture A highly detailed 3D printed warrior goddess model capturing strength, grace, and divine presence. Perfect for décor, पूजा spaces, or collectors. 📏 Size & Scale Scale: 100% Height: 174 mm Width: 116.98 mm Depth: 112.42 mm ✨ Features High-detail finish Strong & stable base Ideal for display or painting ❤️ Support If you like this model: ⭐ Boost it 📝 Leave a review with your…",
+    specs: ["Compatible: A1", "Weight: 143 g", "Materials: 1"],
+    audience: "Students, schools, hobbyists, and makers",
+    difficulty: "Beginner",
+    warranty: "7-day component replacement for manufacturing defects",
+    stock: 0,
+    delivery: "Ships in 1–2 working days",
+    color: "from-[#dce8ff] to-[#7e9ff2]",
+    inventoryType: "Catalog",
+    active: true,
+    projectOverview: "",
+    estimatedDuration: "",
+    sourceFolder: "",
+    documentationUrl:
+      "https://makerworld.com/en/models/2566757-mahakali?from=search#profileId-2828890",
+    videoUrl: "",
+    maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/62f053ed-f705-4873-9e97-c2f5c4a393c1-mahakali.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/62f053ed-f705-4873-9e97-c2f5c4a393c1-mahakali.jpg",
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/d2e288a8-4106-4525-8a90-23832535a60e-mahakali.jpg",
+    ],
+    importMeta: {
+      tags: ["indian", "god", "kali", "divine", "indiangod", "mother"],
+      stats: {
+        likeCount: 26,
+        printCount: 17,
+        commentCount: 1,
+        downloadCount: 64,
+        collectionCount: 92,
+      },
+      creator: "CreationBloop",
+      license: "Standard Digital File License",
+      designId: "2566757",
+      sourceUrl: "https://makerworld.com/en/models/2566757-mahakali?from=search#profileId-2828890",
+      sourceSite: "MakerWorld",
+      subcategory: "Sculptures",
+      structuredSpecs: [
+        {
+          key: "Compatible",
+          value: "A1",
+        },
+        {
+          key: "Weight",
+          value: "143 g",
+        },
+        {
+          key: "Materials",
+          value: "1",
+        },
+      ],
+    },
+  },
 ];
 
 /** Project packages — browsed on /projects, built from the Genum source trees. */
@@ -180,9 +548,9 @@ export const catalogPackages: Product[] = [
     id: "4wd4m-basic",
     name: "4WD4M Car",
     category: "Robot Cars",
-    price: 0,
-    priceLabel: "Request quote",
-    sku: "",
+    price: 14500,
+    priceLabel: "From NPR 14,500",
+    sku: "GEN-4WD4MBASIC",
     productType: "Project package",
     note: "4WD car driven by the GENUM app, website or the car-served web page.",
     description:
@@ -194,7 +562,6 @@ export const catalogPackages: Product[] = [
     stock: 0,
     delivery: "Ships in 1–2 working days",
     color: "from-[#dce8ff] to-[#7e9ff2]",
-    project_category: "Robo Car",
     inventoryType: "Catalog",
     active: true,
     projectOverview:
@@ -239,18 +606,23 @@ export const catalogPackages: Product[] = [
     documentationUrl: "",
     videoUrl: "",
     maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/4wd4m-car.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/4wd4m-car.jpg",
+    ],
   },
   {
     id: "2wd1m-basic",
     name: "2WD1M Car",
     category: "Robot Cars",
-    price: 0,
-    priceLabel: "Request quote",
-    sku: "",
+    price: 8500,
+    priceLabel: "From NPR 8,500",
+    sku: "GEN-2WD1MBASIC",
     productType: "Project package",
     note: "2WD car with one drive motor plus a steering servo.",
     description:
-      "Two-wheel car with a steering servo (2WD1M), driven over Bluetooth SPP by the hand-held ESP32 remote or app. Signed SPD (±255) controls the rear drive motor and SERVO (0..180) steers.",
+      "Two-wheel car with a steering servo (2WD1M), driven by the hand-held ESP32 remote, the Bluetooth app, or the car webpage over Wi-Fi. Signed SPD (±255) drives the rear motor; SERVO (0..180) steers. One 2S pack feeds the L298N motor driver and the LM2596 buck (5.35 V) for the ESP32 and servo; the OLED runs from the ESP32 3.7 V side.",
     specs: [],
     audience: "Students, schools, hobbyists, and makers",
     difficulty: "Beginner",
@@ -295,9 +667,9 @@ export const catalogPackages: Product[] = [
       "Wire the one 2S pack (2 x 3.7 V batteries in one holder) to the L298N and to the LM2596 buck at 5.35 V for the ESP32 and servo",
       "Build with arduino-cli (PartitionScheme=huge_app required)",
       "Flash and pair via Bluetooth (PIN 1234)",
-      "Drive with the ESP REMOTE or app in 2WD1M mode",
+      "Drive with the ESP REMOTE, the app (Bluetooth), or the car webpage (Wi-Fi) in 2WD1M mode",
     ],
-    controlMethods: ["ESP REMOTE two-joystick (2WD1M)", "Bluetooth SPP app"],
+    controlMethods: ["ESP REMOTE two-joystick (2WD1M)", "Bluetooth SPP app", "Car webpage (Wi-Fi)"],
     prerequisites: ["Arduino Core for ESP32 (3.3.x)", "U8g2 (SH1106 OLED)"],
     deliverables: ["Genum_2WD1M_CAR_NEW source tree", "Wiring reference + build metadata"],
     estimatedDuration: "2 hours",
@@ -305,14 +677,19 @@ export const catalogPackages: Product[] = [
     documentationUrl: "",
     videoUrl: "",
     maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/2wd1m-car.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/2wd1m-car.jpg",
+    ],
   },
   {
     id: "self-balancing-basic",
     name: "Self-Balancing Car",
     category: "Robot Cars",
-    price: 0,
-    priceLabel: "Request quote",
-    sku: "",
+    price: 16500,
+    priceLabel: "From NPR 16,500",
+    sku: "GEN-SELFBALANC",
     productType: "Project package",
     note: "Self-balancing two-wheel bot with live PID tuning.",
     description:
@@ -324,7 +701,6 @@ export const catalogPackages: Product[] = [
     stock: 0,
     delivery: "Ships in 1–2 working days",
     color: "from-[#dce8ff] to-[#7e9ff2]",
-    project_category: "Robo Car",
     inventoryType: "Catalog",
     active: true,
     projectOverview:
@@ -365,14 +741,19 @@ export const catalogPackages: Product[] = [
     documentationUrl: "",
     videoUrl: "",
     maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/self-balancing-car.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/self-balancing-car.jpg",
+    ],
   },
   {
     id: "esp32-remote",
     name: "ESP32 Remote Controller",
-    category: "Robot Cars",
-    price: 0,
-    priceLabel: "Request quote",
-    sku: "",
+    category: "Remote Controller",
+    price: 4500,
+    priceLabel: "From NPR 4,500",
+    sku: "GEN-ESP32REMOT",
     productType: "Project package",
     note: "Hand-held ESP32 remote that drives the 2WD1M, self-balancing and wireless cars.",
     description:
@@ -384,7 +765,6 @@ export const catalogPackages: Product[] = [
     stock: 0,
     delivery: "Ships in 1–2 working days",
     color: "from-[#dce8ff] to-[#7e9ff2]",
-    project_category: "Remote Controller",
     inventoryType: "Catalog",
     active: true,
     projectOverview:
@@ -423,14 +803,19 @@ export const catalogPackages: Product[] = [
     documentationUrl: "",
     videoUrl: "",
     maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/esp32-remote-car.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/esp32-remote-car.jpg",
+    ],
   },
   {
     id: "smart-dustbin",
     name: "Smart Dustbin",
     category: "Robot Cars",
-    price: 0,
-    priceLabel: "Request quote",
-    sku: "",
+    price: 9500,
+    priceLabel: "From NPR 9,500",
+    sku: "GEN-SMARTDUSTB",
     productType: "Project package",
     note: "Hands-free lid that opens on approach, with persisted usage count.",
     description:
@@ -480,6 +865,11 @@ export const catalogPackages: Product[] = [
     documentationUrl: "",
     videoUrl: "",
     maintenanceNotes: "",
+    image:
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/smart-dustbin-kit.jpg",
+    gallery: [
+      "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/smart-dustbin-kit.jpg",
+    ],
   },
 ];
 
@@ -488,19 +878,24 @@ export const catalogPackages: Product[] = [
  * `lib/catalog-extras-data.test.ts`. Do not edit by hand.
  */
 export const catalogExtrasMeta = {
-  generatedAt: "2026-11-10T09:18:34.723Z",
-  newestSourceUpdatedAt: "2026-11-09T09:21:17.464+00:00",
+  generatedAt: "2026-12-15T14:20:39.210Z",
+  newestSourceUpdatedAt: "2026-12-10T10:42:56.628202+00:00",
   counts: {
-    models: 2,
+    models: 7,
     packages: 5,
   },
   sourceUpdatedAt: {
-    "4wd4m-basic": "2026-11-07T11:28:22.76712+00:00",
-    "2wd1m-basic": "2026-11-07T11:28:22.76712+00:00",
-    "self-balancing-basic": "2026-11-07T11:28:22.76712+00:00",
-    "esp32-remote": "2026-11-07T11:28:22.76712+00:00",
-    "smart-dustbin": "2026-11-07T11:28:22.76712+00:00",
-    "maha-laxmi": "2026-11-09T09:15:35.002+00:00",
+    "4wd4m-basic": "2026-12-10T10:42:56.628202+00:00",
+    "2wd1m-basic": "2026-12-10T10:42:56.628202+00:00",
+    "self-balancing-basic": "2026-12-10T10:42:56.628202+00:00",
+    "esp32-remote": "2026-11-18T12:55:17.919+00:00",
+    "smart-dustbin": "2026-12-10T10:42:56.628202+00:00",
+    "divine-throne-a-sacred-seat-for-your-home-temple": "2026-11-15T07:16:02.157+00:00",
+    "simhavahini-the-divine-mother": "2026-11-15T07:18:54.814+00:00",
+    "maha-laxmi": "2026-11-15T07:20:27.045+00:00",
+    "shiv-parvati-with-ganesha-and-nandi": "2026-11-18T08:15:37.743+00:00",
     "lord-shiva-statue-seated-blessing-pose-3d-print": "2026-11-09T09:21:17.464+00:00",
+    "lakshmi-idol-on-lotus-diwali-goddess-statue": "2026-11-18T08:33:05.02+00:00",
+    mahakali: "2026-11-18T08:15:59.447+00:00",
   },
 } as const;

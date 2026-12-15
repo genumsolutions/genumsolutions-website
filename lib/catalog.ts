@@ -192,7 +192,10 @@ export function scopeForProduct(
  */
 export function detailCatalog(all: Product[], product: Product): Product[] {
   const own = scopeForProduct(product);
-  const scopes: string[] = own === "projects" ? ["projects", "components"] : [own, "projects"];
+  // A project can link Electronic Products AND 3D Models (owner
+  // 2026-12-15), so its payload includes the models scope to resolve them.
+  const scopes: string[] =
+    own === "projects" ? ["projects", "components", "models"] : [own, "projects"];
   const merged = new Map<string, Product>();
   for (const scope of scopes) {
     for (const row of applyScope(all, scope)) merged.set(row.id, row);

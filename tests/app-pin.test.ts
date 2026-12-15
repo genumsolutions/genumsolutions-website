@@ -1,16 +1,27 @@
 import { describe, expect, it } from "vitest";
 
-import { androidApp, PINNED_APP_VERSION } from "../lib/company";
+import { androidApp, remoteApp, shopApp, type AppInfo } from "../lib/company";
 
-// The owner wants the public /app download pinned to the 5.2.0 repo release.
-describe("public app download pin", () => {
-  it("offers the 5.2.12 APK, versionCode 114", () => {
-    expect(PINNED_APP_VERSION).toBe("5.2.12");
-    expect(androidApp.version).toBe("5.2.12");
-    expect(androidApp.versionCode).toBe(114);
-    expect(androidApp.sizeLabel).toBe("40.3 MB");
-    expect(androidApp.minAndroid).toBe("7.0+");
-    expect(androidApp.apkUrl).toContain("genum-solutions-5.2.12.apk");
-    expect(androidApp.latestApkUrl).toContain("genum-solutions-latest.apk");
-  });
+// The public /app page is dynamic (live release manifests first, see
+// lib/download-apps.ts). These bundled fallbacks are synced automatically by
+// scripts/sync-app-fallback.mjs after every release (no version pin).
+describe("bundled app fallbacks stay well-formed and match their own version", () => {
+  const apps: [string, AppInfo][] = [
+    ["original", androidApp],
+    ["shop", shopApp],
+    ["remote", remoteApp],
+  ];
+
+  for (const [label, app] of apps) {
+    it(`${label}: version, build, size and APK URL agree with each other`, () => {
+      expect(app.version).toMatch(/^\d+\.\d+\.\d+$/);
+      expect(Number.isInteger(app.versionCode)).toBe(true);
+      expect(app.versionCode).toBeGreaterThan(0);
+      expect(app.sizeLabel).toMatch(/^[\d.]+ MB$/);
+      expect(app.minAndroid).toBe("7.0+");
+      expect(app.apkUrl).toContain(`-${app.version}.apk`);
+      expect(app.latestApkUrl).toContain("-latest.apk");
+      expect(app.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    });
+  }
 });

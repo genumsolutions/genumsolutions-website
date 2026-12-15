@@ -303,6 +303,25 @@ export default function AdminProjectPackages({
   >([]);
   const [linkerBusy, setLinkerBusy] = useState(false);
   const [linkerExpanded, setLinkerExpanded] = useState(false);
+  // 2026-12-15: manual catalog picker so staff can link ANY Electronic
+  // Product or 3D product (not only what the matcher suggests).
+  const [linkerPick, setLinkerPick] = useState("");
+  const linkerCatalogOptions = useMemo(() => {
+    const reserved = new Set(["robot cars", "pre-packaged kits", "prepackaged kits"]);
+    return products
+      .filter((p) => {
+        if (!p.id || p.id === product.id || p.active === false) return false;
+        const cat = (p.category || "").trim().toLowerCase();
+        if (reserved.has(cat)) return false;
+        return (p.productType || "Retail kit") !== "Project package";
+      })
+      .slice()
+      .sort(
+        (a, b) =>
+          (a.category || "").localeCompare(b.category || "") ||
+          (a.name || "").localeCompare(b.name || "")
+      );
+  }, [products, product.id]);
 
   // 2026-11-13: project pricing (mirrors the 3D print studio pricing panel).
   // Loaded when a saved project opens; saved alongside the product via the
@@ -827,14 +846,46 @@ export default function AdminProjectPackages({
                     </div>
                     <p className="mt-1 text-sm text-muted">
                       Pre-filled from the project&rsquo;s materials list where the catalog matched.
-                      Link the exact Electronic Products a builder needs — they appear (with
-                      quantities) on the project&rsquo;s public page.
+                      Link the exact Electronic Products and 3D products a builder needs — they
+                      appear (with quantities and prices) on the project&rsquo;s public page.
                     </p>
                     {linkerLinks.length === 0 && !linkerBusy && (
                       <p className="mt-3 text-sm text-slate-500">
-                        No components linked yet — add from the suggestions below.
+                        No components linked yet — add from the catalog or the suggestions below.
                       </p>
                     )}
+                    <div className="mt-3 flex flex-wrap items-center gap-2 rounded border border-line bg-mist/40 p-2">
+                      <select
+                        value={linkerPick}
+                        onChange={(e) => setLinkerPick(e.target.value)}
+                        aria-label="Pick a catalog product to link"
+                        className="min-w-0 flex-1 rounded border border-line bg-white px-2 py-1.5 text-sm text-ink"
+                      >
+                        <option value="">Add a product from the catalog…</option>
+                        {linkerCatalogOptions
+                          .filter((p) => !linkerLinks.some((l) => l.productId === p.id))
+                          .map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.name} — {p.category || "uncategorised"}
+                            </option>
+                          ))}
+                      </select>
+                      <button
+                        type="button"
+                        disabled={!linkerPick}
+                        onClick={() => {
+                          if (!linkerPick) return;
+                          setLinkerLinks((current) => [
+                            ...current,
+                            { productId: linkerPick, quantity: 1 },
+                          ]);
+                          setLinkerPick("");
+                        }}
+                        className="rounded-full bg-navy px-3 py-1.5 text-xs font-black text-white disabled:opacity-50"
+                      >
+                        Add
+                      </button>
+                    </div>
                     <ul className="mt-3 space-y-2">
                       {linkerLinks.map((link) => {
                         const linked = products.find((p) => p.id === link.productId);
@@ -845,6 +896,11 @@ export default function AdminProjectPackages({
                           >
                             <span className="min-w-0 flex-1 truncate text-sm font-bold text-ink">
                               {linked?.name ?? link.productId}
+                              {linked?.category ? (
+                                <span className="ml-2 text-xs font-normal text-muted">
+                                  {linked.category}
+                                </span>
+                              ) : null}
                             </span>
                             <label className="flex items-center gap-2 text-xs font-black text-muted">
                               Qty

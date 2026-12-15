@@ -75,9 +75,8 @@ const DEFINITIONS: Definition[] = [
 
 async function readManifest(file: string): Promise<Record<string, unknown> | null> {
   try {
-    const response = await fetch(`${BASE}/${file}`, {
-      next: { revalidate: 300 },
-    });
+    // No cache: a version upgrade or OTA publish shows on the next request.
+    const response = await fetch(`${BASE}/${file}`, { cache: "no-store" });
     if (!response.ok) return null;
     return (await response.json()) as Record<string, unknown>;
   } catch {

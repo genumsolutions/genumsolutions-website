@@ -261,3 +261,31 @@ The storefront follows a defense-in-depth posture suitable for a client deployme
 npm.cmd run lint
 npm.cmd run build && npm.cmd run start
 ```
+
+## Dynamic app releases and 2WD1M project data (updated 2026-12-15)
+
+- **/app download page is dynamic:** `lib/download-apps.ts` fetches the live
+  `release.json`, `release-shop.json` and `release-remote.json` manifests on
+  every request (`cache: "no-store"`). Version, build number, size, APK link,
+  note and publish date update automatically after each app version upgrade or
+  OTA update. Do not pin or hand-edit versions in `lib/company.ts`.
+- **Fallbacks auto-sync:** the three `AppInfo` objects in `lib/company.ts`
+  (`androidApp`, `shopApp`, `remoteApp`) are offline fallbacks only.
+  `scripts/sync-app-fallback.mjs` rewrites all three from the same manifests
+  on every push and a 6-hourly cron (`.github/workflows/sync-app-fallback.yml`).
+- **2WD1M project record lives in Supabase `products` (`2wd1m-basic`):** the
+  full 12-item material list, build steps, Wi-Fi + Bluetooth control methods,
+  Robo Car category and pricing (NPR 8,500 base, approved) are DB fields.
+  Linked parts live in `project_components` (11 catalog links: ESP32, L298N,
+  BO motor pair, SG90 servo, LM2596, 1.3in OLED, tactile switch, 2S holder,
+  2 x 18650 battery, ball bearings, jumper wires). The website page, app page
+  and admin panels all read these same rows.
+- **Admin editing for future projects:** Admin -> Projects -> open a project ->
+  Components tab now has "Add a product from the catalog" and lists Electronic
+  Products AND 3D Products. Materials, pricing and links save to the DB; the
+  public project pages show them (3D products resolve in the payload too).
+- **Generated copies:** after a DB project edit run
+  `npm run snapshot:catalog-extras` (website) and
+  `npx tsx scripts/generate-bundled-catalog.mts` in `genumsolutions-app/mobile`
+  (then copy `bundledProducts.ts` to remote/shop). Never hand-edit the
+  generated snapshot or bundled catalog.
