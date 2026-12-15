@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { androidApp, remoteApp, shopApp } from "../lib/company";
 import { getDownloadApps } from "../lib/download-apps";
 
 const BASE = "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases";
@@ -100,12 +101,14 @@ describe("getDownloadApps", () => {
     const { apps, liveDataUnavailable } = await getDownloadApps();
 
     expect(liveDataUnavailable).toBe(true);
-    expect(apps.find((app) => app.key === "android")?.apkUrl).toContain("-5.2.13.apk");
-    expect(apps.find((app) => app.key === "shop")?.apkUrl).toContain("shop-5.3.4");
+    // The fallbacks auto-sync after each release, so compare against the
+    // current fallback data instead of fixed version numbers.
+    expect(apps.find((app) => app.key === "android")?.apkUrl).toBe(androidApp.apkUrl);
+    expect(apps.find((app) => app.key === "shop")?.apkUrl).toBe(shopApp.apkUrl);
     // Remote stays uninstallable without a manifest, but not because the
     // fallback lacks a URL any more: it now has one. `packageOptional: false`
     // means no manifest = no proof of package identity = no download.
-    expect(apps.find((app) => app.key === "remote")?.apkUrl).toContain("remote-5.3.13");
+    expect(apps.find((app) => app.key === "remote")?.apkUrl).toBe(remoteApp.apkUrl);
     expect(apps.find((app) => app.key === "remote")?.available).toBe(false);
   });
 });
