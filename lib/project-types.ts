@@ -44,7 +44,7 @@ export const PROJECT_TYPES: ProjectType[] = [
     sourceFolder: "Genum_2WD1M_CAR · Genum_2WD1M_CAR_NEW",
     productId: "2wd1m-basic",
     summary:
-      "Two-wheel drive with a single motor channel per side; the smallest kit that still teaches steering and speed.",
+      "One BO motor drives the car and a steering servo turns the front wheels; one 2S pack feeds the motor driver and the logic buck.",
     modes: ["2wd1m"],
   },
   {
