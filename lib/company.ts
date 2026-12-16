@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "5.2.16",
-  versionCode: 118,
+  version: "5.2.17",
+  versionCode: 119,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.2.16.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-5.2.17.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (5e0997f12195)",
-  updatedAt: "2026-12-15T16:58:14.219Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (41fe9144129d)",
+  updatedAt: "2026-12-16T12:26:17.964Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "5.3.16",
-  versionCode: 129,
+  version: "5.3.17",
+  versionCode: 130,
   sizeLabel: "38.6 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.3.16.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-5.3.17.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (b7c2938e61a3)",
-  updatedAt: "2026-12-15T17:06:31.085Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (873b7d2b6615)",
+  updatedAt: "2026-12-16T12:29:28.387Z",
 };
 
 /**
