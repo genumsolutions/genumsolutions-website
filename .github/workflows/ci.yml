@@ -1,3 +1,5 @@
+# BIG FILES ON D: on the owner PC keep caches, downloads and build outputs on D: (linked) or in the E: repos. Never fill C:.
+# Local rule doc: BIG-FILES-ON-D.md at the E:/Project root. Junction map: D:/DevCache/LOCATION-NOTE.txt (do not delete the junctions).
 name: CI
 
 on:
