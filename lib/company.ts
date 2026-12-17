@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "6.0.1",
+  version: "6.0.0",
   versionCode: 120,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.1.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.0.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (e895c386d164)",
-  updatedAt: "2026-12-18T03:00:00.000Z",
+    "OTA · feat: persist maxSpeedCap, rampEnabled, and steerLimit from car telemetry to app prefs (c99f4fac8b6581ed5fef2b633c65fef43d46ea64)",
+  updatedAt: "2026-12-17T20:31:46.189Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "6.0.1",
+  version: "6.0.0",
   versionCode: 131,
   sizeLabel: "38.6 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.1.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.0.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (a35b5b16b452)",
-  updatedAt: "2026-12-18T03:00:00.000Z",
+    "OTA · feat: persist maxSpeedCap, rampEnabled, and steerLimit from car telemetry to app prefs (e2c854ab09782e43ee60150a7785eea161e006f4)",
+  updatedAt: "2026-12-17T20:32:48.391Z",
 };
 
 /**
