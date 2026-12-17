@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "6.0.0",
+  version: "6.0.1",
   versionCode: 120,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.1.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -112,7 +112,7 @@ export const androidApp: AppInfo = {
   packageId: "com.genumsolutions.app",
   notes:
     "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (e895c386d164)",
-  updatedAt: "2026-12-16T19:26:48.229Z",
+  updatedAt: "2026-12-18T03:00:00.000Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "6.0.0",
+  version: "6.0.1",
   versionCode: 131,
   sizeLabel: "38.6 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.1.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -260,7 +260,7 @@ export const remoteApp: AppInfo = {
   packageId: "com.genumsolutions.remote",
   notes:
     "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (a35b5b16b452)",
-  updatedAt: "2026-12-16T17:09:40.534Z",
+  updatedAt: "2026-12-18T03:00:00.000Z",
 };
 
 /**
