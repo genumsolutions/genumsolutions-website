@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "6.0.0",
-  versionCode: 120,
+  version: "6.0.7",
+  versionCode: 127,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.7.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · feat: persist maxSpeedCap, rampEnabled, and steerLimit from car telemetry to app prefs (c99f4fac8b6581ed5fef2b633c65fef43d46ea64)",
-  updatedAt: "2026-12-17T20:31:46.189Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (4f77268ace39)",
+  updatedAt: "2026-12-18T17:49:38.591Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "6.0.0",
-  versionCode: 131,
-  sizeLabel: "38.6 MB",
+  version: "6.0.7",
+  versionCode: 138,
+  sizeLabel: "38.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.7.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · feat: persist maxSpeedCap, rampEnabled, and steerLimit from car telemetry to app prefs (e2c854ab09782e43ee60150a7785eea161e006f4)",
-  updatedAt: "2026-12-17T20:32:48.391Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (398c2287f915)",
+  updatedAt: "2026-12-18T17:41:40.574Z",
 };
 
 /**
