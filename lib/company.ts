@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "6.0.7",
-  versionCode: 127,
+  version: "6.0.12",
+  versionCode: 132,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.7.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.12.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (4f77268ace39)",
-  updatedAt: "2026-12-18T17:49:38.591Z",
+    "OTA · feat(conn): add all comm-type stubs (ESP-NOW, MQTT, RF, Zigbee, Thread, UART, I2C, SPI, CAN, RS485, Modbus, CoAP) and fill telemetry tab (a62ba63df3fbd77f7ca8502bcfae834e9dec1137)",
+  updatedAt: "2026-12-20T19:37:26.002Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "6.0.7",
-  versionCode: 138,
+  version: "6.0.12",
+  versionCode: 143,
   sizeLabel: "38.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.7.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.12.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (398c2287f915)",
-  updatedAt: "2026-12-18T17:41:40.574Z",
+    "OTA · feat(conn): add all comm-type stubs (ESP-NOW, MQTT, RF, Zigbee, Thread, UART, I2C, SPI, CAN, RS485, Modbus, CoAP) and fill telemetry tab (638bf3e56f58c385ac22178ed445488007e1e8c1)",
+  updatedAt: "2026-12-20T19:37:14.185Z",
 };
 
 /**
