@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (025e61560872)",
-  updatedAt: "2026-12-20T21:18:32.444Z",
+    "OTA · chore: remove unused useViewport import in RemoteControlScreen (ee35503eaf0efc5bcd8dba6ddd4d2ce08a0ea4f5)",
+  updatedAt: "2026-12-20T22:19:52.077Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (15fb70cbd202)",
-  updatedAt: "2026-12-20T21:15:04.264Z",
+    "OTA · chore: remove unused useViewport import in RemoteControlScreen (b7dc723775bf916ba982bf58272fbacb75cc93f0)",
+  updatedAt: "2026-12-20T22:19:17.620Z",
 };
 
 /**
