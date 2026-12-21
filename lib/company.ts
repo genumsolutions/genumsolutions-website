@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "6.0.15",
-  versionCode: 135,
+  version: "6.0.18",
+  versionCode: 138,
   sizeLabel: "40.3 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.15.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.18.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · chore: remove unused useViewport import in RemoteControlScreen (ee35503eaf0efc5bcd8dba6ddd4d2ce08a0ea4f5)",
-  updatedAt: "2026-12-20T22:19:52.077Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (f7f558c377f7)",
+  updatedAt: "2026-12-21T10:43:17.828Z",
 };
 
 /**
@@ -219,7 +219,7 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
 export const shopApp: AppInfo = {
   version: "5.3.6",
   versionCode: 119,
-  sizeLabel: "37.7 MB",
+  sizeLabel: "37.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.3.6.apk",
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (da4e61061a57)",
-  updatedAt: "2026-12-15T15:04:42.404Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (241a5dd6d0a5)",
+  updatedAt: "2026-12-21T06:38:48.154Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "6.0.15",
-  versionCode: 146,
+  version: "6.0.18",
+  versionCode: 149,
   sizeLabel: "38.7 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.15.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.18.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · chore: remove unused useViewport import in RemoteControlScreen (b7dc723775bf916ba982bf58272fbacb75cc93f0)",
-  updatedAt: "2026-12-20T22:19:17.620Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (82af26284088)",
+  updatedAt: "2026-12-21T10:39:26.142Z",
 };
 
 /**
