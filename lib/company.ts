@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · chore(cleanup): remove dead code and residues; 6.0.26 (2df5393f439c2b8be400b4eb0e4bdad0def7a137)",
-  updatedAt: "2026-12-22T17:58:15.745Z",
+    "OTA · fix(connectivity): skip RFCOMM settle wait when dialling a different device (60d8c99ede18f4a2e48eb4c68a2afb18bc0a8f69)",
+  updatedAt: "2026-12-23T09:30:10.153Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · chore(cleanup): remove dead code and residues; 6.0.26 (e27d51b2e5756aa6b50160f2922031170db9618b)",
-  updatedAt: "2026-12-22T17:58:17.868Z",
+    "OTA · fix(connectivity): skip RFCOMM settle wait when dialling a different device (87a430dabc97c9556ba0c39c32dbf7ce35037c06)",
+  updatedAt: "2026-12-23T09:30:07.540Z",
 };
 
 /**
