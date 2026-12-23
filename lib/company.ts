@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix(connectivity): skip RFCOMM settle wait when dialling a different device (60d8c99ede18f4a2e48eb4c68a2afb18bc0a8f69)",
-  updatedAt: "2026-12-23T09:30:10.153Z",
+    "OTA · Fix carOledSlot variable ordering for TypeScript compile (0c4ce3b1c98b1866940fd2ef1e53225e58e88130)",
+  updatedAt: "2026-12-23T18:43:57.207Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix(connectivity): skip RFCOMM settle wait when dialling a different device (87a430dabc97c9556ba0c39c32dbf7ce35037c06)",
-  updatedAt: "2026-12-23T09:30:07.540Z",
+    "OTA · Fix carOledSlot variable ordering for TypeScript compile (be79f47ce354d8da8b38b0f2faf7ac02aad093a7)",
+  updatedAt: "2026-12-23T18:44:24.017Z",
 };
 
 /**
