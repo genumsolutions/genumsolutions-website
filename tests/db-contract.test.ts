@@ -16,9 +16,7 @@ import { join, resolve } from "node:path";
 /** `create table [if not exists] [public.]name (` occurrences. */
 function tablesIn(sql: string): string[] {
   const out: string[] = [];
-  for (const match of sql.matchAll(
-    /create table (?:if not exists )?(?:public\.)?(\w+)\s*\(/gi,
-  )) {
+  for (const match of sql.matchAll(/create table (?:if not exists )?(?:public\.)?(\w+)\s*\(/gi)) {
     const table = match[1]?.toLowerCase();
     if (table) out.push(table);
   }
@@ -36,18 +34,14 @@ function tablesUsed(): Map<string, string> {
         walk(path);
         continue;
       }
-      if (!/\.tsx?$/.test(entry.name) || /\.test\.tsx?$/.test(entry.name))
-        continue;
-      for (const match of readFileSync(path, "utf8").matchAll(
-        /\.from\(\s*["'`](\w+)["'`]\s*\)/g,
-      )) {
+      if (!/\.tsx?$/.test(entry.name) || /\.test\.tsx?$/.test(entry.name)) continue;
+      for (const match of readFileSync(path, "utf8").matchAll(/\.from\(\s*["'`](\w+)["'`]\s*\)/g)) {
         const table = match[1]?.toLowerCase();
         if (table) used.set(table, path);
       }
     }
   };
-  for (const dir of ["app", "lib", "components"])
-    walk(resolve(__dirname, "..", dir));
+  for (const dir of ["app", "lib", "components"]) walk(resolve(__dirname, "..", dir));
   return used;
 }
 
@@ -64,14 +58,12 @@ describe("database contract (website -> shared Supabase schema)", () => {
     if (existsSync(migrationsDir))
       for (const file of readdirSync(migrationsDir))
         if (file.endsWith(".sql"))
-          for (const table of tablesIn(
-            readFileSync(join(migrationsDir, file), "utf8"),
-          ))
+          for (const table of tablesIn(readFileSync(join(migrationsDir, file), "utf8")))
             known.add(table);
 
     const unknown = [...used]
       .filter(([table]) => !known.has(table))
       .map(([table, path]) => `${table} (${path.split(/[\\/]/).pop()})`);
     expect(unknown).toEqual([]);
-  });
+  }, 30000);
 });

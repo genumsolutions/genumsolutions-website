@@ -33,8 +33,12 @@ describe("Download Page Metadata", () => {
     }
   });
 
-  it("split apps keep distinct versionCodes above the original's 105", () => {
-    expect(new Set(apps.map(([, app]) => app.versionCode)).size).toBe(apps.length);
+  it("split apps keep distinct package identities above the original's 105", () => {
+    // The original app and the remote app are versioned in lockstep (same
+    // versionCode), so identity is checked by packageId and APK URL, not by a
+    // unique versionCode.
+    expect(new Set(apps.map(([, app]) => app.packageId)).size).toBe(apps.length);
+    expect(new Set(apps.map(([, app]) => app.apkUrl)).size).toBe(apps.length);
     expect(shopApp.versionCode).toBeGreaterThan(105);
     expect(remoteApp.versionCode).toBeGreaterThan(105);
   });
