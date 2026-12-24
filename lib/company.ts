@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · Fix: update Genum_2WD1M_CAR_NEW references to Genum_2WD1M_CAR (204cf856dabc39eebce3e30cb121e0508e42fe9b)",
-  updatedAt: "2026-12-24T05:50:15.989Z",
+    "OTA · Fix: car truth mode and name, OLED mirror matches firmware, router/setting status words (48b82d85895b853d1b1b07ab716ef1fa4d24b2e5)",
+  updatedAt: "2026-12-24T12:22:36.940Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (241a5dd6d0a5)",
-  updatedAt: "2026-12-21T06:38:48.154Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (88ce56e15f43)",
+  updatedAt: "2026-12-24T06:45:47.134Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · Fix: update Genum_2WD1M_CAR_NEW references to Genum_2WD1M_CAR (e7bef31e34f695b6a03797e46addabe5e6fea3e1)",
-  updatedAt: "2026-12-24T05:50:02.153Z",
+    "OTA · Fix: car truth mode and name, OLED mirror matches firmware, router/setting status words (59ed28e3adf9b0d048daf4b8ed3c1629a1c0b7ca)",
+  updatedAt: "2026-12-24T12:24:16.373Z",
 };
 
 /**
