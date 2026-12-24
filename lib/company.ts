@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · Fix carOledSlot variable ordering for TypeScript compile (0c4ce3b1c98b1866940fd2ef1e53225e58e88130)",
-  updatedAt: "2026-12-23T18:43:57.207Z",
+    "OTA · Fix: update Genum_2WD1M_CAR_NEW references to Genum_2WD1M_CAR (204cf856dabc39eebce3e30cb121e0508e42fe9b)",
+  updatedAt: "2026-12-24T05:50:15.989Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · Fix carOledSlot variable ordering for TypeScript compile (be79f47ce354d8da8b38b0f2faf7ac02aad093a7)",
-  updatedAt: "2026-12-23T18:44:24.017Z",
+    "OTA · Fix: update Genum_2WD1M_CAR_NEW references to Genum_2WD1M_CAR (e7bef31e34f695b6a03797e46addabe5e6fea3e1)",
+  updatedAt: "2026-12-24T05:50:02.153Z",
 };
 
 /**
