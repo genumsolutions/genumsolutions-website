@@ -3,7 +3,7 @@
 //
 // The root of this repo holds the source projects (Genum_2WD1M_CAR,
 // Genum_4WD4M_CAR, Genum_SELF_BALANCE_CAR, Genum_REMOTE_ESP32,
-// Genum_SMART_DUSTBIN, Genum_WIRELESS_CAR, Genum_2WD1M_CAR_NEW), and the
+// Genum_SMART_DUSTBIN, Genum_WIRELESS_CAR, Genum_2WD1M_CAR), and the
 // `robo_car_modes` table holds the driving modes those projects demonstrate.
 // Until now /projects listed the catalog but never said which of those builds
 // exist — so a visitor could not tell that obstacle avoidance, path following,
@@ -41,7 +41,7 @@ export const PROJECT_TYPES: ProjectType[] = [
   {
     id: "2wd1m",
     name: "2WD1M Car",
-    sourceFolder: "Genum_2WD1M_CAR · Genum_2WD1M_CAR_NEW",
+    sourceFolder: "Genum_2WD1M_CAR",
     productId: "2wd1m-basic",
     summary:
       "One BO motor drives the car and a steering servo turns the front wheels; one 2S pack feeds the motor driver and the logic buck.",
@@ -86,7 +86,7 @@ export const PROJECT_TYPES: ProjectType[] = [
   {
     id: "path-follow",
     name: "Path-Following Car",
-    sourceFolder: "Genum_2WD1M_CAR_NEW",
+    sourceFolder: "Genum_2WD1M_CAR",
     productId: "path-follow-basic",
     summary: "IR array follows a taped line, with the same motor layer as the manual cars.",
     modes: ["path-follow"],
