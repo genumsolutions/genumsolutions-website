@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · Phase 1-4: ecosystem unification, product status, REQ_STATE/device logs, capability gating (5d695e84c8be1321a6d14efe4a7f68f2d68bcb92)",
-  updatedAt: "2026-12-25T18:05:02.285Z",
+    "OTA · Phase 6A/6B: layered admin user detail + per-robot profile pages, clear-all-logs action (53a764e82ddc2e2b936b4ded712d3d13325c75cd)",
+  updatedAt: "2026-12-25T21:27:24.346Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (88ce56e15f43)",
-  updatedAt: "2026-12-24T06:45:47.134Z",
+    "OTA · CI: make OTA publish non-fatal (Expo token permission issue) (380484426165dbfa2fbd8c232d0a83f65bedf16a)",
+  updatedAt: "2026-12-25T20:12:14.556Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · Phase 1-4: ecosystem unification, product status, REQ_STATE/device logs (3a968d89d77d1db05b1dd078f33f72507eb14a40)",
-  updatedAt: "2026-12-25T18:04:45.782Z",
+    "OTA · Phase 6B: layered per-robot profile page (UserRobotProfileScreen) (e999eaa63d78cd73b3f2910a38bbbd6ae982592b)",
+  updatedAt: "2026-12-25T21:27:32.661Z",
 };
 
 /**
