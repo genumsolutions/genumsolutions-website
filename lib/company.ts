@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · Fix: Wi-Fi in use locks the tab and dims the other Wi-Fi modes (5b5441ba5baa25719a2b8f519daaf2be51e323b7)",
-  updatedAt: "2026-12-25T15:56:15.222Z",
+    "OTA · Phase 1-4: ecosystem unification, product status, REQ_STATE/device logs, capability gating (5d695e84c8be1321a6d14efe4a7f68f2d68bcb92)",
+  updatedAt: "2026-12-25T18:05:02.285Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · Fix: Wi-Fi in use locks the tab and dims the other Wi-Fi modes (a346bbc82a026b752c4b673cb51235275ae92b8c)",
-  updatedAt: "2026-12-25T15:56:39.060Z",
+    "OTA · Phase 1-4: ecosystem unification, product status, REQ_STATE/device logs (3a968d89d77d1db05b1dd078f33f72507eb14a40)",
+  updatedAt: "2026-12-25T18:04:45.782Z",
 };
 
 /**
