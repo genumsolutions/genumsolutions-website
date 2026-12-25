@@ -1682,7 +1682,7 @@ create table if not exists public.project_pricing (
   -- when the owner approved / last withdrew
   price_approved_at timestamptz,
   -- who approved / last withdrew
-  price_approved_by text not null default ''',
+  price_approved_by text not null default '',
   note text not null default '',
   updated_at timestamptz not null default now(),
   constraint project_pricing_price_status_check check (price_status in ('draft', 'approved'))

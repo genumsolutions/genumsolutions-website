@@ -1,0 +1,552 @@
+Table_Name;Column_Name;Data_Type;Foreign_Key;Used_In_Repos;Domain_Category;User_Editable;Admin_Staff_Managed;Default_Value;Notes
+profiles;id;uuid;auth.users(id);website;pro;remote;shop;Identity/RBAC;No;Yes (admin promote);N/A;Primary key; auto-created on signup
+profiles;name;text;;website;pro;remote;shop;Identity;Yes;Yes;'';Display name
+profiles;phone;text;;website;pro;remote;shop;Identity;Yes;Yes;'';Phone
+profiles;address;text;;website;pro;remote;shop;Identity;Yes;Yes;'';Address
+profiles;role;text;;website;pro;remote;shop;RBAC;No (protected);Yes;customer;customer/staff/admin/owner; protect_role_column trigger
+profiles;theme_preference;text;;website;pro;remote;shop;Preferences;Yes;Yes;system;system/light/dim
+profiles;tier;text;;website;pro;remote;shop;RBAC;No (protected);Yes;free;free/pro; protect_tier_column trigger
+profiles;avatar_url;text;;website;pro;remote;shop;Identity;Yes;Yes;null;Avatar URL
+profiles;avatar_color;text;;website;pro;remote;shop;Identity;Yes;Yes;null;Avatar color
+profiles;city;text;;website;pro;remote;shop;Identity;Yes;Yes;null;City
+profiles;country;text;;website;pro;remote;shop;Identity;Yes;Yes;null;Country
+profiles;timezone;text;;website;pro;remote;shop;Identity;Yes;Yes;null;Timezone
+profiles;units;text;;website;pro;remote;shop;Identity;Yes;Yes;null;Units
+profiles;locale;text;;website;pro;remote;shop;Identity;Yes;Yes;null;Locale
+profiles;last_seen_at;timestamptz;;website;pro;remote;shop;Identity;No;Yes;null;Last seen
+profiles;onboarding_step;text;;website;pro;remote;shop;Identity;Yes;Yes;null;Onboarding step
+profiles;created_at;timestamptz;;website;pro;remote;shop;Identity;No;No;now();Created
+user_settings;user_id;uuid;auth.users(id);website;pro;remote;shop;Preferences;Yes (own);Yes;N/A;One JSONB blob per user
+user_settings;settings;jsonb;;website;pro;remote;shop;Preferences;Yes (own);Yes;{};Arbitrary customization
+user_settings;created_at;timestamptz;;website;pro;remote;shop;Preferences;No;No;now();Created
+user_settings;updated_at;timestamptz;;website;pro;remote;shop;Preferences;No;No;now();Updated
+user_preferences;user_id;uuid;auth.users(id);website;pro;remote;shop;Preferences;Yes (own);Yes;N/A;Alias-style per-user prefs (blueprint). NOTE: blueprint lists user_preferences; code uses user_settings + robot_user_settings + car_profiles. Consider unifying.
+user_preferences;preferences;jsonb;;website;pro;remote;shop;Preferences;Yes;Yes;{};NEEDS_MANUAL_INPUT (table not present in schema.sql; add if required)
+projects;id;text;products(id);website;pro;remote;shop;Catalog;No;Staff;N/A;Project packages (robo car; smart home; etc.)
+projects;name;text;;website;pro;remote;shop;Catalog;No;Staff;'';Project name
+projects;category;text;;website;pro;remote;shop;Catalog;No;Staff;'';Project category
+projects;car_mode_id;text;robo_car_modes(id);website;pro;remote;shop;Catalog;No;Staff;null;Linked car mode
+projects;project_overview;text;;website;pro;remote;shop;Catalog;No;Staff;'';Overview
+projects;materials_required;jsonb;;website;pro;remote;shop;Catalog;No;Staff;[];BOM list
+projects;build_steps;jsonb;;website;pro;remote;shop;Catalog;No;Staff;[];Build steps
+projects;control_methods;jsonb;;website;pro;remote;shop;Catalog;No;Staff;[];Control methods
+projects;prerequisites;jsonb;;website;pro;remote;shop;Catalog;No;Staff;[];Prerequisites
+projects;estimated_duration;text;;website;pro;remote;shop;Catalog;No;Staff;'';Duration
+projects;source_folder;text;;website;pro;remote;shop;Catalog;No;Staff;'';Source folder
+user_devices;user_id;uuid;auth.users(id);website;pro;remote;shop;Device registry;Yes (own);Yes;N/A;Per-user device name/notes
+user_devices;device_id;uuid;devices(id);website;pro;remote;shop;Device registry;Yes (own);Yes;N/A;Physical device
+user_devices;display_name;text;;website;pro;remote;shop;Device registry;Yes;Yes;'';Custom device name
+user_devices;is_favourite;boolean;;website;pro;remote;shop;Device registry;Yes;Yes;false;Favourite flag
+user_devices;notes;text;;website;pro;remote;shop;Device registry;Yes;Yes;'';Notes
+user_devices;created_at;timestamptz;;website;pro;remote;shop;Device registry;No;No;now();Created
+user_devices;updated_at;timestamptz;;website;pro;remote;shop;Device registry;No;No;now();Updated
+control_profiles;user_id;uuid;auth.users(id);website;pro;remote;shop;Control;Yes (own);Yes;N/A;Blueprint: control panel settings. NOTE: code uses car_profiles + robot_user_settings. Consider unifying naming.
+control_profiles;profile_key;text;;website;pro;remote;shop;Control;Yes;Yes;'';NEEDS_MANUAL_INPUT (not present in schema.sql)
+device_logs;id;uuid;;website;pro;remote;shop;Telemetry/Logs;No;Staff read;N/A;Blueprint: boot/telemetry/health logs. NOTE: code uses device_crash_reports + app_logs + car_telemetry. Consider unifying.
+device_logs;device_id;uuid;devices(id);website;pro;remote;shop;Telemetry/Logs;No;Staff;N/A;NEEDS_MANUAL_INPUT (not present; use device_crash_reports)
+shop_products;id;text;;website;pro;remote;shop;Shop;No;Staff;N/A;Blueprint: shop_products. NOTE: code uses products table (category Retail kit etc.). Use products.
+shop_products;name;text;;website;pro;remote;shop;Shop;No;Staff;'';NEEDS_MANUAL_INPUT
+orders;id;uuid;;website;pro;remote;shop;Shop/Orders;No (system);Staff;gen_random_uuid();Order id
+orders;user_id;uuid;auth.users(id);website;pro;remote;shop;Shop/Orders;No (system);Staff;N/A;Buyer
+orders;items;jsonb;;website;pro;remote;shop;Shop/Orders;No;Staff;[];Order lines
+orders;total_npr;integer;;website;pro;remote;shop;Shop/Orders;No;Staff;0;Total NPR
+orders;status;text;;website;pro;remote;shop;Shop/Orders;No;Staff;pending;pending/paid/fulfilled/cancelled
+orders;provider;text;;website;pro;remote;shop;Shop/Orders;No;Staff;cod;esewa/khalti/cod
+orders;customer_name;text;;website;pro;remote;shop;Shop/Orders;Yes;Staff;'';Customer name
+orders;email;text;;website;pro;remote;shop;Shop/Orders;Yes;Staff;'';Email
+orders;phone;text;;website;pro;remote;shop;Shop/Orders;Yes;Staff;'';Phone
+orders;address;text;;website;pro;remote;shop;Shop/Orders;Yes;Staff;'';Address
+orders;provider_ref;text;;website;pro;remote;shop;Shop/Orders;No;Staff;null;Provider ref
+orders;created_at;timestamptz;;website;pro;remote;shop;Shop/Orders;No;No;now();Created
+orders;updated_at;timestamptz;;website;pro;remote;shop;Shop/Orders;No;No;now();Updated
+order_items;order_id;uuid;orders(id);website;pro;remote;shop;Shop/Orders;No;Staff;N/A;Blueprint: separate order_items. NOTE: code stores items as JSONB in orders.items. Consider normalizing.
+order_items;product_id;text;products(id);website;pro;remote;shop;Shop/Orders;No;Staff;N/A;NEEDS_MANUAL_INPUT (not present)
+order_items;quantity;integer;;website;pro;remote;shop;Shop/Orders;No;Staff;1;NEEDS_MANUAL_INPUT (not present)
+order_items;unit_price;integer;;website;pro;remote;shop;Shop/Orders;No;Staff;0;NEEDS_MANUAL_INPUT (not present)
+learning_tracks;id;text;;website;pro;remote;shop;Learning;No;Staff;N/A;Blueprint: learning_tracks. NOTE: code uses training_programs + curriculum_highlights. Consider mapping.
+learning_tracks;title;text;;website;pro;remote;shop;Learning;No;Staff;'';NEEDS_MANUAL_INPUT (not present)
+learning_tracks;description;text;;website;pro;remote;shop;Learning;No;Staff;'';NEEDS_MANUAL_INPUT (not present)
+student_progress;user_id;uuid;auth.users(id);website;pro;remote;shop;Learning;Yes (own);Staff;N/A;Blueprint: student_progress. NOTE: not present; track via user_habits or new table.
+student_progress;track_id;text;;website;pro;remote;shop;Learning;Yes;Staff;N/A;NEEDS_MANUAL_INPUT (not present)
+student_progress;completed_at;timestamptz;;website;pro;remote;shop;Learning;Yes;Staff;null;NEEDS_MANUAL_INPUT (not present)
+service_bookings;id;uuid;;website;pro;remote;shop;Services;Yes (own create);Staff;gen_random_uuid();Blueprint: service_bookings. NOTE: code uses print_quote_requests for 3D prints; services table is catalog. Consider generalizing.
+service_bookings;user_id;uuid;auth.users(id);website;pro;remote;shop;Services;Yes;Staff;N/A;NEEDS_MANUAL_INPUT (not present)
+service_bookings;service_id;text;services(id);website;pro;remote;shop;Services;Yes;Staff;N/A;NEEDS_MANUAL_INPUT (not present)
+service_bookings;status;text;;website;pro;remote;shop;Services;No;Staff;new;NEEDS_MANUAL_INPUT (not present)
+journals;journal_posts.id;text;;website;pro;remote;shop;Content;No;Staff;N/A;Journal posts (code: journal_posts)
+journals;journal_posts.tag;text;;website;pro;remote;shop;Content;No;Staff;'';Tag
+journals;journal_posts.title;text;;website;pro;remote;shop;Content;No;Staff;'';Title
+journals;journal_posts.text;text;;website;pro;remote;shop;Content;No;Staff;'';Body
+journals;journal_posts.active;boolean;;website;pro;remote;shop;Content;No;Staff;true;Active
+journals;journal_posts.sort_order;integer;;website;pro;remote;shop;Content;No;Staff;0;Sort
+contacts;customer_messages.id;uuid;;website;pro;remote;shop;Contact;Yes (own/anon);Staff;gen_random_uuid();Contact messages
+contacts;customer_messages.name;text;;website;pro;remote;shop;Contact;Yes;Staff;'';Name
+contacts;customer_messages.email;text;;website;pro;remote;shop;Contact;Yes;Staff;'';Email
+contacts;customer_messages.message;text;;website;pro;remote;shop;Contact;Yes;Staff;'';Message
+contacts;customer_messages.status;text;;website;pro;remote;shop;Contact;No;Staff;new;new/replied
+admin_overrides;id;uuid;;website;pro;remote;shop;Admin;No;Admin/Owner;gen_random_uuid();Blueprint: admin_overrides. NOTE: not present; admin actions tracked in activity_log. Consider adding if needed.
+admin_overrides;target_table;text;;website;pro;remote;shop;Admin;No;Admin;'';NEEDS_MANUAL_INPUT (not present)
+admin_overrides;target_id;text;;website;pro;remote;shop;Admin;No;Admin;'';NEEDS_MANUAL_INPUT (not present)
+admin_overrides;override_json;jsonb;;website;pro;remote;shop;Admin;No;Admin;{};NEEDS_MANUAL_INPUT (not present)
+products;id;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;N/A;Products (incl. project packages)
+products;name;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Name
+products;category;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Category
+products;project_category;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;null;Project category
+products;price;integer;;website;pro;remote;shop;Shop/Catalog;No;Staff;0;Price
+products;price_label;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;Request quote;Price label
+products;sku;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';SKU
+products;product_type;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;Retail kit;Retail kit/Project package
+products;inventory_type;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;Catalog;Catalog
+products;active;boolean;;website;pro;remote;shop;Shop/Catalog;No;Staff;true;Active
+products;project_overview;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Overview
+products;objectives;jsonb;;website;pro;remote;shop;Shop/Catalog;No;Staff;[];Objectives
+products;materials_required;jsonb;;website;pro;remote;shop;Shop/Catalog;No;Staff;[];Materials
+products;learning_outcomes;jsonb;;website;pro;remote;shop;Shop/Catalog;No;Staff;[];Learning outcomes
+products;build_steps;jsonb;;website;pro;remote;shop;Shop/Catalog;No;Staff;[];Build steps
+products;control_methods;jsonb;;website;pro;remote;shop;Shop/Catalog;No;Staff;[];Control methods
+products;prerequisites;jsonb;;website;pro;remote;shop;Shop/Catalog;No;Staff;[];Prerequisites
+products;deliverables;jsonb;;website;pro;remote;shop;Shop/Catalog;No;Staff;[];Deliverables
+products;estimated_duration;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Duration
+products;source_folder;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Source folder
+products;documentation_url;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Docs URL
+products;video_url;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Video URL
+products;maintenance_notes;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Maintenance
+products;note;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Note
+products;description;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Description
+products;specs;jsonb;;website;pro;remote;shop;Shop/Catalog;No;Staff;[];Specs
+products;audience;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Audience
+products;difficulty;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;Beginner;Difficulty
+products;warranty;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Warranty
+products;stock;integer;;website;pro;remote;shop;Shop/Catalog;No;Staff;0;Stock
+products;delivery;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;'';Delivery
+products;color;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;gradient;Color
+products;badge;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;null;Badge
+products;supplier;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;null;Supplier
+products;image_url;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;null;Image
+products;gallery;text[];;website;pro;remote;shop;Shop/Catalog;No;Staff;{};Gallery
+products;import_meta;jsonb;;website;pro;remote;shop;Shop/Catalog;No;Staff;{};Import meta
+products;sort_order;integer;;website;pro;remote;shop;Shop/Catalog;No;Staff;1000;Sort
+products;car_mode_id;text;robo_car_modes(id);website;pro;remote;shop;Shop/Catalog;No;Staff;null;Car mode FK
+products;print_category;text;;website;pro;remote;shop;3D Print;No;Staff;'';Print category
+products;material;text;;website;pro;remote;shop;3D Print;No;Staff;'';Material
+products;dimensions;text;;website;pro;remote;shop;3D Print;No;Staff;'';Dimensions
+products;weight_grams;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Weight grams
+products;customization;jsonb;;website;pro;remote;shop;3D Print;No;Staff;[];Customization
+products;featured_print;boolean;;website;pro;remote;shop;3D Print;No;Staff;false;Featured print
+products;created_at;timestamptz;;website;pro;remote;shop;Shop/Catalog;No;No;now();Created
+products;updated_at;timestamptz;;website;pro;remote;shop;Shop/Catalog;No;No;now();Updated
+project_categories;id;text;;website;pro;remote;shop;Catalog;No;Staff;N/A;Project categories
+project_categories;name;text;;website;pro;remote;shop;Catalog;No;Staff;'';Name
+project_categories;icon;text;;website;pro;remote;shop;Catalog;No;Staff;cpu;Icon
+project_categories;car_type;text;;website;pro;remote;shop;Catalog;No;Staff;null;Default car type
+project_categories;hardware;jsonb;;website;pro;remote;shop;Catalog;No;Staff;[];Hardware BOM
+project_categories;capabilities;jsonb;;website;pro;remote;shop;Catalog;No;Staff;[];Capabilities
+project_categories;capability_labels;jsonb;;website;pro;remote;shop;Catalog;No;Staff;{};Labels
+project_categories;capability_notes;jsonb;;website;pro;remote;shop;Catalog;No;Staff;{};Notes
+project_categories;car_mode_ids;jsonb;;website;pro;remote;shop;Catalog;No;Staff;[];Linked car modes
+project_categories;sort_order;integer;;website;pro;remote;shop;Catalog;No;Staff;1000;Sort
+project_categories;created_at;timestamptz;;website;pro;remote;shop;Catalog;No;No;now();Created
+project_categories;updated_at;timestamptz;;website;pro;remote;shop;Catalog;No;No;now();Updated
+robo_car_modes;id;text;;website;pro;remote;shop;Firmware modes;No;Staff;N/A;Car modes (9 incl. ESP_SER/ESP_CLI legacy)
+robo_car_modes;name;text;;website;pro;remote;shop;Firmware modes;No;Staff;'';Name
+robo_car_modes;token;text;;website;pro;remote;shop;Firmware modes;No;Staff;'';Token
+robo_car_modes;device_index;integer;;website;pro;remote;shop;Firmware modes;No;Staff;0;Device index
+robo_car_modes;car;text;;website;pro;remote;shop;Firmware modes;No;Staff;'';Car
+robo_car_modes;wheel;text;;website;pro;remote;shop;Firmware modes;No;Staff;'';Wheel
+robo_car_modes;steering;text;;website;pro;remote;shop;Firmware modes;No;Staff;'';Steering
+robo_car_modes;sensors;text;;website;pro;remote;shop;Firmware modes;No;Staff;[];Sensors
+robo_car_modes;transport;text;;website;pro;remote;shop;Firmware modes;No;Staff;[];Transport
+robo_car_modes;remote_with;text;;website;pro;remote;shop;Firmware modes;No;Staff;'';Remote with
+robo_car_modes;controls;text;;website;pro;remote;shop;Firmware modes;No;Staff;[];Controls
+robo_car_modes;requires_connection;boolean;;website;pro;remote;shop;Firmware modes;No;Staff;true;Requires connection
+robo_car_modes;blurb;text;;website;pro;remote;shop;Firmware modes;No;Staff;'';Blurb
+robo_car_modes;sort_order;integer;;website;pro;remote;shop;Firmware modes;No;Staff;1000;Sort
+robo_car_modes;created_at;timestamptz;;website;pro;remote;shop;Firmware modes;No;No;now();Created
+robo_car_modes;updated_at;timestamptz;;website;pro;remote;shop;Firmware modes;No;No;now();Updated
+robo_car_modes_flags;mode_id;text;robo_car_modes(id);website;pro;remote;shop;Firmware modes;No;Staff;N/A;Planned flags
+robo_car_modes_flags;is_planned;boolean;;website;pro;remote;shop;Firmware modes;No;Staff;false;Planned
+robo_car_modes_flags;firmware_repo;text;;website;pro;remote;shop;Firmware modes;No;Staff;null;Firmware repo
+robo_car_modes_flags;note;text;;website;pro;remote;shop;Firmware modes;No;Staff;'';Note
+robo_car_modes_flags;updated_at;timestamptz;;website;pro;remote;shop;Firmware modes;No;No;now();Updated
+device_models;id;text;;website;pro;remote;shop;Device registry;No;Staff;N/A;Model catalogue
+device_models;display_name;text;;website;pro;remote;shop;Device registry;No;Staff;'';Display name
+device_models;repo;text;;website;pro;remote;shop;Device registry;No;Staff;'';Repo
+device_models;fw_name;text;;website;pro;remote;shop;Device registry;No;Staff;'';FW name
+device_models;fw_version;text;;website;pro;remote;shop;Device registry;No;Staff;'';FW version
+device_models;bt_name;text;;website;pro;remote;shop;Device registry;No;Staff;null;BT name
+device_models;ap_ssid;text;;website;pro;remote;shop;Device registry;No;Staff;null;AP SSID
+device_models;ap_ip;text;;website;pro;remote;shop;Device registry;No;Staff;null;AP IP
+device_models;ap_subnet;text;;website;pro;remote;shop;Device registry;No;Staff;null;AP subnet
+device_models;transports;jsonb;;website;pro;remote;shop;Device registry;No;Staff;[];Transports
+device_models;sort_order;integer;;website;pro;remote;shop;Device registry;No;Staff;100;Sort
+device_models;created_at;timestamptz;;website;pro;remote;shop;Device registry;No;No;now();Created
+device_models;updated_at;timestamptz;;website;pro;remote;shop;Device registry;No;No;now();Updated
+devices;id;uuid;;website;pro;remote;shop;Device registry;No;Staff;gen_random_uuid();Physical unit
+devices;unique_id;text;;website;pro;remote;shop;Device registry;No;Staff;N/A;Stable profile key
+devices;model_id;text;device_models(id);website;pro;remote;shop;Device registry;No;Staff;null;Model
+devices;fw_version;text;;website;pro;remote;shop;Device registry;No;Staff;'';Reported FW
+devices;nickname;text;;website;pro;remote;shop;Device registry;No;Staff;'';Nickname
+devices;last_seen_at;timestamptz;;website;pro;remote;shop;Device registry;No;Staff;null;Last seen
+devices;created_at;timestamptz;;website;pro;remote;shop;Device registry;No;No;now();Created
+devices;updated_at;timestamptz;;website;pro;remote;shop;Device registry;No;No;now();Updated
+device_relay_tokens;device_id;uuid;devices(id);website;pro;remote;shop;Security;No;Service role only;N/A;Relay token digest (service-role only)
+device_relay_tokens;token_digest;text;;website;pro;remote;shop;Security;No;Service role only;N/A;SHA-256 digest
+device_relay_tokens;created_at;timestamptz;;website;pro;remote;shop;Security;No;Service role only;now();Created
+device_relay_tokens;updated_at;timestamptz;;website;pro;remote;shop;Security;No;Service role only;now();Updated
+device_crash_reports;id;uuid;;website;pro;remote;shop;Diagnostics;No;Staff;gen_random_uuid();Crash report
+device_crash_reports;device_id;uuid;devices(id);website;pro;remote;shop;Diagnostics;No;Staff;null;Device
+device_crash_reports;board_id;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';Board id
+device_crash_reports;model_id;text;;website;pro;remote;shop;Diagnostics;No;Staff;null;Model
+device_crash_reports;fw_version;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';FW version
+device_crash_reports;app_version;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';App version
+device_crash_reports;platform;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';Platform
+device_crash_reports;connection_method;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';Connection method
+device_crash_reports;ssid;text;;website;pro;remote;shop;Diagnostics;No;Staff;null;SSID
+device_crash_reports;ip;text;;website;pro;remote;shop;Diagnostics;No;Staff;null;IP
+device_crash_reports;reset_reason;text;;website;pro;remote;shop;Diagnostics;No;Staff;null;Reset reason
+device_crash_reports;boot_count;integer;;website;pro;remote;shop;Diagnostics;No;Staff;null;Boot count
+device_crash_reports;crash_count;integer;;website;pro;remote;shop;Diagnostics;No;Staff;null;Crash count
+device_crash_reports;last_crash_phase;text;;website;pro;remote;shop;Diagnostics;No;Staff;null;Last crash phase
+device_crash_reports;last_crash_heap;integer;;website;pro;remote;shop;Diagnostics;No;Staff;null;Last crash heap
+device_crash_reports;free_heap;integer;;website;pro;remote;shop;Diagnostics;No;Staff;null;Free heap
+device_crash_reports;uptime_ms;bigint;;website;pro;remote;shop;Diagnostics;No;Staff;null;Uptime ms
+device_crash_reports;status_json;jsonb;;website;pro;remote;shop;Diagnostics;No;Staff;null;Status JSON
+device_crash_reports;has_crash;boolean;;website;pro;remote;shop;Diagnostics;No;Staff;false;Has crash
+device_crash_reports;reported_at;timestamptz;;website;pro;remote;shop;Diagnostics;No;Staff;now();Reported
+device_crash_reports;synced_at;timestamptz;;website;pro;remote;shop;Diagnostics;No;Staff;now();Synced
+device_crash_reports;sync_status;text;;website;pro;remote;shop;Diagnostics;No;Staff;synced;pending/synced/failed
+device_crash_reports;user_id;uuid;auth.users(id);website;pro;remote;shop;Diagnostics;No;Staff;null;User
+device_crash_reports;session_id;text;;website;pro;remote;shop;Diagnostics;No;Staff;null;Session id
+app_logs;id;uuid;;website;pro;remote;shop;Diagnostics;No;Staff;gen_random_uuid();App log
+app_logs;user_id;uuid;auth.users(id);website;pro;remote;shop;Diagnostics;No;Staff;null;User
+app_logs;device_id;uuid;devices(id);website;pro;remote;shop;Diagnostics;No;Staff;null;Device
+app_logs;app_version;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';App version
+app_logs;platform;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';Platform
+app_logs;scope;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';Scope
+app_logs;level;text;;website;pro;remote;shop;Diagnostics;No;Staff;error;info/warn/error
+app_logs;message;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';Message
+app_logs;detail;jsonb;;website;pro;remote;shop;Diagnostics;No;Staff;null;Detail
+app_logs;created_at;timestamptz;;website;pro;remote;shop;Diagnostics;No;No;now();Created
+robot_user_settings;id;uuid;;website;pro;remote;shop;Robot prefs;Yes (own);Staff;gen_random_uuid();Per-user robot preferences
+robot_user_settings;user_id;uuid;auth.users(id);website;pro;remote;shop;Robot prefs;Yes (own);Staff;N/A;User
+robot_user_settings;robot_id;text;;website;pro;remote;shop;Robot prefs;Yes (own);Staff;'';Robot id
+robot_user_settings;robot_name;text;;website;pro;remote;shop;Robot prefs;Yes (own);Staff;'';Robot name
+robot_user_settings;settings;jsonb;;website;pro;remote;shop;Robot prefs;Yes (own);Staff;{};Settings (command codes; tuning; telemetry channels)
+robot_user_settings;created_at;timestamptz;;website;pro;remote;shop;Robot prefs;No;No;now();Created
+robot_user_settings;updated_at;timestamptz;;website;pro;remote;shop;Robot prefs;No;No;now();Updated
+car_profiles;id;uuid;;website;pro;remote;shop;Car identity;Yes (own);Staff;gen_random_uuid();Per-user per-car settings + wifi history
+car_profiles;user_id;uuid;auth.users(id);website;pro;remote;shop;Car identity;Yes (own);Staff;N/A;User
+car_profiles;profile_key;text;;website;pro;remote;shop;Car identity;Yes (own);Staff;'';Stable profile key (fw:boardId / bt-mac / wifi:ssid)
+car_profiles;car_name;text;;website;pro;remote;shop;Car identity;Yes (own);Staff;'';Car name
+car_profiles;unique_id;text;;website;pro;remote;shop;Car identity;Yes (own);Staff;'';Unique id
+car_profiles;settings;jsonb;;website;pro;remote;shop;Car identity;Yes (own);Staff;{};Mode/speed/steer/trim/webpage/theme/ramp/remember_last
+car_profiles;wifi_history;jsonb;;website;pro;remote;shop;Car identity;Yes (own);Staff;[];Saved router SSIDs (names only)
+car_profiles;created_at;timestamptz;;website;pro;remote;shop;Car identity;No;No;now();Created
+car_profiles;updated_at;timestamptz;;website;pro;remote;shop;Car identity;No;No;now();Updated
+car_telemetry;id;uuid;;website;pro;remote;shop;Telemetry;Yes (own);Staff;gen_random_uuid();Telemetry data points
+car_telemetry;user_id;uuid;auth.users(id);website;pro;remote;shop;Telemetry;Yes (own);Staff;N/A;User
+car_telemetry;profile_key;text;;website;pro;remote;shop;Telemetry;Yes (own);Staff;'';Profile key
+car_telemetry;recorded_at;timestamptz;;website;pro;remote;shop;Telemetry;No;Staff;now();Recorded
+car_telemetry;data;jsonb;;website;pro;remote;shop;Telemetry;Yes (own);Staff;{};Battery;rssi;mode;speed
+car_telemetry;type;text;;website;pro;remote;shop;Telemetry;Yes (own);Staff;generic;generic/battery/rssi/mode/speed
+car_telemetry;source;text;;website;pro;remote;shop;Telemetry;Yes (own);Staff;app;app/car/remote
+car_connection_sessions;id;uuid;;website;pro;remote;shop;Telemetry;Yes (own);Staff;gen_random_uuid();Connection session
+car_connection_sessions;user_id;uuid;auth.users(id);website;pro;remote;shop;Telemetry;Yes (own);Staff;N/A;User
+car_connection_sessions;profile_key;text;;website;pro;remote;shop;Telemetry;Yes (own);Staff;'';Profile key
+car_connection_sessions;connected_at;timestamptz;;website;pro;remote;shop;Telemetry;No;Staff;now();Connected
+car_connection_sessions;disconnected_at;timestamptz;;website;pro;remote;shop;Telemetry;Yes (own);Staff;null;Disconnected
+car_connection_sessions;remote_capabilities;jsonb;;website;pro;remote;shop;Telemetry;Yes (own);Staff;{};Remote capabilities
+car_connection_sessions;app_preferences;jsonb;;website;pro;remote;shop;Telemetry;Yes (own);Staff;{};App prefs for link
+car_connection_sessions;performance_metrics;jsonb;;website;pro;remote;shop;Telemetry;Yes (own);Staff;{};RSSI;IP;mode
+car_connection_sessions;created_at;timestamptz;;website;pro;remote;shop;Telemetry;No;No;now();Created
+user_habits;user_id;uuid;auth.users(id);website;pro;remote;shop;Analytics;Yes (own);Staff;N/A;Aggregated habits
+user_habits;viewed_count;integer;;website;pro;remote;shop;Analytics;No (RPC);Staff;0;Views
+user_habits;search_count;integer;;website;pro;remote;shop;Analytics;No (RPC);Staff;0;Searches
+user_habits;cart_adds;integer;;website;pro;remote;shop;Analytics;No (RPC);Staff;0;Cart adds
+user_habits;orders_placed;integer;;website;pro;remote;shop;Analytics;No (RPC);Staff;0;Orders
+user_habits;last_viewed_at;timestamptz;;website;pro;remote;shop;Analytics;No (RPC);Staff;null;Last viewed
+user_habits;last_search_at;timestamptz;;website;pro;remote;shop;Analytics;No (RPC);Staff;null;Last search
+user_habits;last_cart_at;timestamptz;;website;pro;remote;shop;Analytics;No (RPC);Staff;null;Last cart
+user_habits;last_order_at;timestamptz;;website;pro;remote;shop;Analytics;No (RPC);Staff;null;Last order
+user_habits;updated_at;timestamptz;;website;pro;remote;shop;Analytics;No;No;now();Updated
+user_activity_log;id;uuid;;website;pro;remote;shop;Audit;No;Staff read;gen_random_uuid();Per-user activity log
+user_activity_log;user_id;uuid;auth.users(id);website;pro;remote;shop;Audit;No;Staff read;N/A;User
+user_activity_log;action;text;;website;pro;remote;shop;Audit;No;Staff read;'';Action
+user_activity_log;entity_type;text;;website;pro;remote;shop;Audit;No;Staff read;'';Entity type
+user_activity_log;entity_id;uuid;;website;pro;remote;shop;Audit;No;Staff read;null;Entity id
+user_activity_log;details;jsonb;;website;pro;remote;shop;Audit;No;Staff read;{};Details
+user_activity_log;created_at;timestamptz;;website;pro;remote;shop;Audit;No;No;now();Created
+user_profile_entries;id;uuid;;website;pro;remote;shop;Profile;Yes (own);Staff read;gen_random_uuid();Per-user profile entries
+user_profile_entries;user_id;uuid;auth.users(id);website;pro;remote;shop;Profile;Yes (own);Staff read;N/A;User
+user_profile_entries;type_id;uuid;profile_entry_types(id);website;pro;remote;shop;Profile;Yes (own);Staff read;N/A;Type
+user_profile_entries;title;text;;website;pro;remote;shop;Profile;Yes (own);Staff read;'';Title
+user_profile_entries;body;jsonb;;website;pro;remote;shop;Profile;Yes (own);Staff read;{};Body
+user_profile_entries;created_at;timestamptz;;website;pro;remote;shop;Profile;No;No;now();Created
+user_profile_entries;updated_at;timestamptz;;website;pro;remote;shop;Profile;No;No;now();Updated
+profile_entry_types;id;uuid;;website;pro;remote;shop;Profile;No;Admin;gen_random_uuid();Entry types
+profile_entry_types;name;text;;website;pro;remote;shop;Profile;No;Admin;'';Name
+profile_entry_types;description;text;;website;pro;remote;shop;Profile;No;Admin;'';Description
+profile_entry_types;created_at;timestamptz;;website;pro;remote;shop;Profile;No;No;now();Created
+carts;user_id;uuid;auth.users(id);website;pro;remote;shop;Shop/Cart;Yes (own);No;N/A;Cart (one row per user)
+carts;lines;jsonb;;website;pro;remote;shop;Shop/Cart;Yes (own);No;[];Cart lines
+carts;updated_at;timestamptz;;website;pro;remote;shop;Shop/Cart;No;No;now();Updated
+transactions;id;uuid;;website;pro;remote;shop;Payments;No;Staff read;gen_random_uuid();Payment ledger (append-only)
+transactions;order_id;uuid;orders(id);website;pro;remote;shop;Payments;No;Staff read;N/A;Order
+transactions;user_id;uuid;auth.users(id);website;pro;remote;shop;Payments;No;Staff read;null;User
+transactions;provider;text;;website;pro;remote;shop;Payments;No;Staff read;N/A;esewa/khalti/cod
+transactions;provider_ref;text;;website;pro;remote;shop;Payments;No;Staff read;'';Provider ref
+transactions;amount_npr;integer;;website;pro;remote;shop;Payments;No;Staff read;0;Amount
+transactions;currency;text;;website;pro;remote;shop;Payments;No;Staff read;NPR;Currency
+transactions;status;text;;website;pro;remote;shop;Payments;No;Staff read;N/A;initiated/succeeded/failed
+transactions;raw_payload;jsonb;;website;pro;remote;shop;Payments;No;Staff read;{};Raw payload
+transactions;created_at;timestamptz;;website;pro;remote;shop;Payments;No;No;now();Created
+services;id;text;;website;pro;remote;shop;Services catalog;No;Staff;N/A;Services (manageable)
+services;name;text;;website;pro;remote;shop;Services catalog;No;Staff;'';Name
+services;category;text;;website;pro;remote;shop;Services catalog;No;Staff;General;Category
+services;price_label;text;;website;pro;remote;shop;Services catalog;No;Staff;Request quote;Price label
+services;description;text;;website;pro;remote;shop;Services catalog;No;Staff;'';Description
+services;tag;text;;website;pro;remote;shop;Services catalog;No;Staff;'';Tag
+services;sort_order;integer;;website;pro;remote;shop;Services catalog;No;Staff;1000;Sort
+services;active;boolean;;website;pro;remote;shop;Services catalog;No;Staff;true;Active
+services;created_at;timestamptz;;website;pro;remote;shop;Services catalog;No;No;now();Created
+services;updated_at;timestamptz;;website;pro;remote;shop;Services catalog;No;No;now();Updated
+activity_log;id;uuid;;website;pro;remote;shop;Audit;No;Staff read;gen_random_uuid();Admin actions/order events/signups
+activity_log;user_id;uuid;auth.users(id);website;pro;remote;shop;Audit;No;Staff read;null;User
+activity_log;action;text;;website;pro;remote;shop;Audit;No;Staff read;'';Action
+activity_log;entity_type;text;;website;pro;remote;shop;Audit;No;Staff read;'';Entity type
+activity_log;entity_id;text;;website;pro;remote;shop;Audit;No;Staff read;null;Entity id
+activity_log;details;jsonb;;website;pro;remote;shop;Audit;No;Staff read;{};Details
+activity_log;created_at;timestamptz;;website;pro;remote;shop;Audit;No;No;now();Created
+page_views;id;uuid;;website;pro;remote;shop;Analytics;No;Staff read;gen_random_uuid();Page views
+page_views;path;text;;website;pro;remote;shop;Analytics;No;Staff read;'';Path
+page_views;user_id;uuid;auth.users(id);website;pro;remote;shop;Analytics;No;Staff read;null;User
+page_views;referrer;text;;website;pro;remote;shop;Analytics;No;Staff read;null;Referrer
+page_views;created_at;timestamptz;;website;pro;remote;shop;Analytics;No;No;now();Created
+push_tokens;id;uuid;;website;pro;remote;shop;Notifications;Yes (own);No;gen_random_uuid();Expo push tokens
+push_tokens;user_id;uuid;auth.users(id);website;pro;remote;shop;Notifications;Yes (own);No;N/A;User
+push_tokens;token;text;;website;pro;remote;shop;Notifications;Yes (own);No;'';Token
+push_tokens;platform;text;;website;pro;remote;shop;Notifications;Yes (own);No;android;Platform
+push_tokens;created_at;timestamptz;;website;pro;remote;shop;Notifications;No;No;now();Created
+push_tokens;updated_at;timestamptz;;website;pro;remote;shop;Notifications;No;No;now();Updated
+web_push_subscriptions;id;uuid;;website;pro;remote;shop;Notifications;Yes (own);No;gen_random_uuid();Web push subs
+web_push_subscriptions;user_id;uuid;auth.users(id);website;pro;remote;shop;Notifications;Yes (own);No;N/A;User
+web_push_subscriptions;endpoint;text;;website;pro;remote;shop;Notifications;Yes (own);No;'';Endpoint
+web_push_subscriptions;p256dh;text;;website;pro;remote;shop;Notifications;Yes (own);No;'';p256dh
+web_push_subscriptions;auth;text;;website;pro;remote;shop;Notifications;Yes (own);No;'';auth
+web_push_subscriptions;user_agent;text;;website;pro;remote;shop;Notifications;Yes (own);No;'';User agent
+web_push_subscriptions;created_at;timestamptz;;website;pro;remote;shop;Notifications;No;No;now();Created
+web_push_subscriptions;updated_at;timestamptz;;website;pro;remote;shop;Notifications;No;No;now();Updated
+newsletter_subscribers;id;uuid;;website;pro;remote;shop;Marketing;Anon insert;Staff;gen_random_uuid();Newsletter
+newsletter_subscribers;email;text;;website;pro;remote;shop;Marketing;Anon insert;Staff;N/A;Email (unique)
+newsletter_subscribers;source;text;;website;pro;remote;shop;Marketing;Anon insert;Staff;footer;footer/checkout
+newsletter_subscribers;status;text;;website;pro;remote;shop;Marketing;No;Staff;subscribed;Status
+newsletter_subscribers;created_at;timestamptz;;website;pro;remote;shop;Marketing;No;No;now();Created
+newsletter_subscribers;updated_at;timestamptz;;website;pro;remote;shop;Marketing;No;No;now();Updated
+journal_posts;id;text;;website;pro;remote;shop;Content;No;Staff;N/A;Journal posts
+journal_posts;tag;text;;website;pro;remote;shop;Content;No;Staff;'';Tag
+journal_posts;title;text;;website;pro;remote;shop;Content;No;Staff;'';Title
+journal_posts;text;text;;website;pro;remote;shop;Content;No;Staff;'';Body
+journal_posts;active;boolean;;website;pro;remote;shop;Content;No;Staff;true;Active
+journal_posts;sort_order;integer;;website;pro;remote;shop;Content;No;Staff;0;Sort
+journal_posts;created_at;timestamptz;;website;pro;remote;shop;Content;No;No;now();Created
+journal_posts;updated_at;timestamptz;;website;pro;remote;shop;Content;No;No;now();Updated
+training_programs;id;text;;website;pro;remote;shop;Learning;No;Staff;N/A;Training programs
+training_programs;title;text;;website;pro;remote;shop;Learning;No;Staff;'';Title
+training_programs;audience;text;;website;pro;remote;shop;Learning;No;Staff;'';Audience
+training_programs;description;text;;website;pro;remote;shop;Learning;No;Staff;'';Description
+training_programs;duration;text;;website;pro;remote;shop;Learning;No;Staff;'';Duration
+training_programs;outcome;text;;website;pro;remote;shop;Learning;No;Staff;'';Outcome
+training_programs;active;boolean;;website;pro;remote;shop;Learning;No;Staff;true;Active
+training_programs;sort_order;integer;;website;pro;remote;shop;Learning;No;Staff;0;Sort
+training_programs;created_at;timestamptz;;website;pro;remote;shop;Learning;No;No;now();Created
+training_programs;updated_at;timestamptz;;website;pro;remote;shop;Learning;No;No;now();Updated
+pilot_cost_lines;id;text;;website;pro;remote;shop;Learning;No;Staff;N/A;Pilot cost lines
+pilot_cost_lines;item;text;;website;pro;remote;shop;Learning;No;Staff;'';Item
+pilot_cost_lines;cost;text;;website;pro;remote;shop;Learning;No;Staff;'';Cost
+pilot_cost_lines;note;text;;website;pro;remote;shop;Learning;No;Staff;'';Note
+pilot_cost_lines;active;boolean;;website;pro;remote;shop;Learning;No;Staff;true;Active
+pilot_cost_lines;sort_order;integer;;website;pro;remote;shop;Learning;No;Staff;0;Sort
+pilot_cost_lines;created_at;timestamptz;;website;pro;remote;shop;Learning;No;No;now();Created
+pilot_cost_lines;updated_at;timestamptz;;website;pro;remote;shop;Learning;No;No;now();Updated
+curriculum_highlights;id;text;;website;pro;remote;shop;Learning;No;Staff;N/A;Curriculum highlights
+curriculum_highlights;age_band;text;;website;pro;remote;shop;Learning;No;Staff;'';Age band
+curriculum_highlights;items;jsonb;;website;pro;remote;shop;Learning;No;Staff;[];Items
+curriculum_highlights;active;boolean;;website;pro;remote;shop;Learning;No;Staff;true;Active
+curriculum_highlights;sort_order;integer;;website;pro;remote;shop;Learning;No;Staff;0;Sort
+curriculum_highlights;created_at;timestamptz;;website;pro;remote;shop;Learning;No;No;now();Created
+curriculum_highlights;updated_at;timestamptz;;website;pro;remote;shop;Learning;No;No;now();Updated
+company_info;id;integer;;website;pro;remote;shop;Company;No;Staff;1;Company info (single row)
+company_info;name;text;;website;pro;remote;shop;Company;No;Staff;'';Name
+company_info;short_name;text;;website;pro;remote;shop;Company;No;Staff;'';Short name
+company_info;address;text;;website;pro;remote;shop;Company;No;Staff;'';Address
+company_info;city;text;;website;pro;remote;shop;Company;No;Staff;'';City
+company_info;country;text;;website;pro;remote;shop;Company;No;Staff;'';Country
+company_info;email;text;;website;pro;remote;shop;Company;No;Staff;'';Email
+company_info;phone;text;;website;pro;remote;shop;Company;No;Staff;'';Phone
+company_info;pan;text;;website;pro;remote;shop;Company;No;Staff;'';PAN
+company_info;vat_label;text;;website;pro;remote;shop;Company;No;Staff;'';VAT label
+company_info;description;text;;website;pro;remote;shop;Company;No;Staff;'';Description
+company_info;whatsapp_number;text;;website;pro;remote;shop;Company;No;Staff;'';WhatsApp number
+company_info;facebook_url;text;;website;pro;remote;shop;Company;No;Staff;'';Facebook
+company_info;instagram_url;text;;website;pro;remote;shop;Company;No;Staff;'';Instagram
+company_info;tiktok_url;text;;website;pro;remote;shop;Company;No;Staff;'';TikTok
+company_info;linkedin_url;text;;website;pro;remote;shop;Company;No;Staff;'';LinkedIn
+company_info;youtube_url;text;;website;pro;remote;shop;Company;No;Staff;'';YouTube
+company_info;created_at;timestamptz;;website;pro;remote;shop;Company;No;No;now();Created
+company_info;updated_at;timestamptz;;website;pro;remote;shop;Company;No;No;now();Updated
+site_content;id;integer;;website;pro;remote;shop;Content;No;Staff;1;Site content (single row)
+site_content;home_title;text;;website;pro;remote;shop;Content;No;Staff;'';Home title
+site_content;home_body;text;;website;pro;remote;shop;Content;No;Staff;'';Home body
+site_content;updated_at;timestamptz;;website;pro;remote;shop;Content;No;No;now();Updated
+project_components;project_id;text;products(id);website;pro;remote;shop;Catalog;No;Staff;N/A;Project->component links
+project_components;product_id;text;products(id);website;pro;remote;shop;Catalog;No;Staff;N/A;Component product
+project_components;quantity;integer;;website;pro;remote;shop;Catalog;No;Staff;1;Quantity
+project_components;sort_order;integer;;website;pro;remote;shop;Catalog;No;Staff;100;Sort
+project_components;created_at;timestamptz;;website;pro;remote;shop;Catalog;No;No;now();Created
+project_pricing;id;text;products(id);website;pro;remote;shop;Pricing;No;Staff;N/A;Project pricing
+project_pricing;package_base_charge;integer;;website;pro;remote;shop;Pricing;No;Staff;0;Base charge
+project_pricing;component_markup_percent;integer;;website;pro;remote;shop;Pricing;No;Staff;0;Markup %
+project_pricing;extras;jsonb;;website;pro;remote;shop;Pricing;No;Staff;[];Extras
+project_pricing;bulk_tiers;jsonb;;website;pro;remote;shop;Pricing;No;Staff;[];Bulk tiers
+project_pricing;minimum_order;integer;;website;pro;remote;shop;Pricing;No;Staff;0;Minimum
+project_pricing;price_status;text;;website;pro;remote;shop;Pricing;No;Admin;draft;draft/approved
+project_pricing;price_approved_at;timestamptz;;website;pro;remote;shop;Pricing;No;Admin;null;Approved at
+project_pricing;price_approved_by;text;;website;pro;remote;shop;Pricing;No;Admin;'';Approved by
+project_pricing;note;text;;website;pro;remote;shop;Pricing;No;Staff;'';Note
+project_pricing;updated_at;timestamptz;;website;pro;remote;shop;Pricing;No;No;now();Updated
+user_collection;user_id;uuid;auth.users(id);website;pro;remote;shop;Profile;Yes (own);No;auth.uid();Saved cards
+user_collection;item_id;text;;website;pro;remote;shop;Profile;Yes (own);No;N/A;Item id
+user_collection;item_kind;text;;website;pro;remote;shop;Profile;Yes (own);No;product;product/service
+user_collection;created_at;timestamptz;;website;pro;remote;shop;Profile;No;No;now();Created
+link_import_attempts;id;bigint;;website;pro;remote;shop;Admin;No;Staff read;identity;Link import attempts
+link_import_attempts;host;text;;website;pro;remote;shop;Admin;No;Staff read;'';Host
+link_import_attempts;provider;text;;website;pro;remote;shop;Admin;No;Staff read;null;Provider
+link_import_attempts;provider_label;text;;website;pro;remote;shop;Admin;No;Staff read;null;Provider label
+link_import_attempts;outcome;text;;website;pro;remote;shop;Admin;No;Staff read;'';Outcome
+link_import_attempts;error;text;;website;pro;remote;shop;Admin;No;Staff read;null;Error
+link_import_attempts;created_at;timestamptz;;website;pro;remote;shop;Admin;No;No;now();Created
+auth_failures;id;bigint;;website;pro;remote;shop;Security;No;Service role only;identity;Auth failures (rate limit)
+auth_failures;email;text;;website;pro;remote;shop;Security;No;Service role only;'';Email
+auth_failures;ip;text;;website;pro;remote;shop;Security;No;Service role only;null;IP
+auth_failures;created_at;timestamptz;;website;pro;remote;shop;Security;No;Service role only;now();Created
+print_categories;id;text;;website;pro;remote;shop;3D Print;No;Staff;N/A;Print categories
+print_categories;name;text;;website;pro;remote;shop;3D Print;No;Staff;'';Name
+print_categories;description;text;;website;pro;remote;shop;3D Print;No;Staff;'';Description
+print_categories;image_url;text;;website;pro;remote;shop;3D Print;No;Staff;'';Image
+print_categories;sort_order;integer;;website;pro;remote;shop;3D Print;No;Staff;1000;Sort
+print_categories;active;boolean;;website;pro;remote;shop;3D Print;No;Staff;true;Active
+print_categories;created_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Created
+print_categories;updated_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Updated
+print_materials;id;text;;website;pro;remote;shop;3D Print;No;Staff;N/A;Materials + rates
+print_materials;name;text;;website;pro;remote;shop;3D Print;No;Staff;'';Name
+print_materials;description;text;;website;pro;remote;shop;3D Print;No;Staff;'';Description
+print_materials;rate_per_gram;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Rate/g (0 = unpublished)
+print_materials;note;text;;website;pro;remote;shop;3D Print;No;Staff;'';Note
+print_materials;sort_order;integer;;website;pro;remote;shop;3D Print;No;Staff;1000;Sort
+print_materials;active;boolean;;website;pro;remote;shop;3D Print;No;Staff;true;Active
+print_materials;created_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Created
+print_materials;updated_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Updated
+print_settings;id;integer;;website;pro;remote;shop;3D Print;No;Staff;1;Settings (single row)
+print_settings;calculator_enabled;boolean;;website;pro;remote;shop;3D Print;No;Staff;false;Calculator enabled
+print_settings;minimum_order;integer;;website;pro;remote;shop;3D Print;No;Staff;300;Minimum order
+print_settings;design_base_charge;integer;;website;pro;remote;shop;3D Print;No;Staff;2500;Design base charge
+print_settings;finishing_charges;jsonb;;website;pro;remote;shop;3D Print;No;Staff;[];Finishing charges
+print_settings;bulk_tiers;jsonb;;website;pro;remote;shop;3D Print;No;Staff;[];Bulk tiers
+print_settings;disclaimer;text;;website;pro;remote;shop;3D Print;No;Staff;'';Disclaimer
+print_settings;hero_image;text;;website;pro;remote;shop;3D Print;No;Staff;'';Hero image
+print_settings;materials_intro;text;;website;pro;remote;shop;3D Print;No;Staff;'';Materials intro
+print_settings;pricing_status;text;;website;pro;remote;shop;3D Print;No;Admin;draft;draft/approved
+print_settings;pricing_approved_at;timestamptz;;website;pro;remote;shop;3D Print;No;Admin;null;Approved at
+print_settings;pricing_approved_by;text;;website;pro;remote;shop;3D Print;No;Admin;'';Approved by
+print_settings;updated_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Updated
+print_promotions;id;uuid;;website;pro;remote;shop;3D Print;No;Staff;gen_random_uuid();Promotions
+print_promotions;title;text;;website;pro;remote;shop;3D Print;No;Staff;'';Title
+print_promotions;body;text;;website;pro;remote;shop;3D Print;No;Staff;'';Body
+print_promotions;image_url;text;;website;pro;remote;shop;3D Print;No;Staff;'';Image
+print_promotions;cta_label;text;;website;pro;remote;shop;3D Print;No;Staff;'';CTA label
+print_promotions;cta_href;text;;website;pro;remote;shop;3D Print;No;Staff;'';CTA href
+print_promotions;discount_type;text;;website;pro;remote;shop;3D Print;No;Staff;none;none/percent/flat
+print_promotions;discount_value;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Discount value
+print_promotions;starts_at;timestamptz;;website;pro;remote;shop;3D Print;No;Staff;null;Starts
+print_promotions;ends_at;timestamptz;;website;pro;remote;shop;3D Print;No;Staff;null;Ends
+print_promotions;active;boolean;;website;pro;remote;shop;3D Print;No;Staff;false;Active
+print_promotions;sort_order;integer;;website;pro;remote;shop;3D Print;No;Staff;1000;Sort
+print_promotions;created_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Created
+print_promotions;updated_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Updated
+print_gallery;id;uuid;;website;pro;remote;shop;3D Print;No;Staff;gen_random_uuid();Gallery
+print_gallery;image_url;text;;website;pro;remote;shop;3D Print;No;Staff;'';Image
+print_gallery;caption;text;;website;pro;remote;shop;3D Print;No;Staff;'';Caption
+print_gallery;category;text;;website;pro;remote;shop;3D Print;No;Staff;'';Category
+print_gallery;featured;boolean;;website;pro;remote;shop;3D Print;No;Staff;false;Featured
+print_gallery;active;boolean;;website;pro;remote;shop;3D Print;No;Staff;true;Active
+print_gallery;sort_order;integer;;website;pro;remote;shop;3D Print;No;Staff;1000;Sort
+print_gallery;created_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Created
+print_gallery;updated_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Updated
+print_quote_requests;id;uuid;;website;pro;remote;shop;3D Print;Yes (own create);Staff;gen_random_uuid();Quote requests
+print_quote_requests;user_id;uuid;auth.users(id);website;pro;remote;shop;3D Print;Yes (own);Staff;null;User
+print_quote_requests;name;text;;website;pro;remote;shop;3D Print;Yes;Staff;'';Name
+print_quote_requests;email;text;;website;pro;remote;shop;3D Print;Yes;Staff;'';Email
+print_quote_requests;phone;text;;website;pro;remote;shop;3D Print;Yes;Staff;'';Phone
+print_quote_requests;description;text;;website;pro;remote;shop;3D Print;Yes;Staff;'';Description
+print_quote_requests;material;text;;website;pro;remote;shop;3D Print;Yes;Staff;'';Material
+print_quote_requests;quantity;integer;;website;pro;remote;shop;3D Print;Yes;Staff;1;Quantity
+print_quote_requests;dimensions;text;;website;pro;remote;shop;3D Print;Yes;Staff;'';Dimensions
+print_quote_requests;timeline;text;;website;pro;remote;shop;3D Print;Yes;Staff;'';Timeline
+print_quote_requests;reference_urls;text[];;website;pro;remote;shop;3D Print;Yes;Staff;{};Reference URLs
+print_quote_requests;file_urls;text[];;website;pro;remote;shop;3D Print;Yes;Staff;{};File URLs
+print_quote_requests;status;text;;website;pro;remote;shop;3D Print;No;Staff;new;new/reviewing/needs_info/quoted/approved/printing/ready/completed/rejected/cancelled
+print_quote_requests;admin_notes;text;;website;pro;remote;shop;3D Print;No;Staff;'';Admin notes
+print_quote_requests;quoted_amount;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Quoted amount
+print_quote_requests;estimated_grams;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Estimated grams
+print_quote_requests;print_hours;numeric;;website;pro;remote;shop;3D Print;No;Staff;0;Print hours
+print_quote_requests;reprint;boolean;;website;pro;remote;shop;3D Print;No;Staff;false;Reprint
+print_quote_requests;created_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Created
+print_quote_requests;updated_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Updated
+print_costing;id;integer;;website;pro;remote;shop;3D Print;No;Staff;1;Internal costing (single row)
+print_costing;filament_cost_per_gram;numeric;;website;pro;remote;shop;3D Print;No;Staff;0;Filament cost/g
+print_costing;wastage_percent;integer;;website;pro;remote;shop;3D Print;No;Staff;10;Wastage %
+print_costing;electricity_rate_per_kwh;numeric;;website;pro;remote;shop;3D Print;No;Staff;0;Electricity rate
+print_costing;printer_watts;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Printer watts
+print_costing;machine_cost;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Machine cost
+print_costing;machine_life_hours;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Machine life hours
+print_costing;maintenance_per_hour;numeric;;website;pro;remote;shop;3D Print;No;Staff;0;Maintenance/hour
+print_costing;labour_per_hour;numeric;;website;pro;remote;shop;3D Print;No;Staff;0;Labour/hour
+print_costing;packaging_per_job;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Packaging/job
+print_costing;payment_fee_percent;numeric;;website;pro;remote;shop;3D Print;No;Staff;0;Payment fee %
+print_costing;overhead_per_month;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Overhead/month
+print_costing;monthly_order_target;integer;;website;pro;remote;shop;3D Print;No;Staff;0;Monthly order target
+print_costing;target_margin_percent;integer;;website;pro;remote;shop;3D Print;No;Staff;60;Target margin %
+print_costing;notes;text;;website;pro;remote;shop;3D Print;No;Staff;'';Notes
+print_costing;updated_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Updated
+print_services;id;uuid;;website;pro;remote;shop;3D Print;No;Staff;gen_random_uuid();Custom services strip
+print_services;title;text;;website;pro;remote;shop;3D Print;No;Staff;'';Title
+print_services;description;text;;website;pro;remote;shop;3D Print;No;Staff;'';Description
+print_services;price_note;text;;website;pro;remote;shop;3D Print;No;Staff;'';Price note
+print_services;sort_order;integer;;website;pro;remote;shop;3D Print;No;Staff;1000;Sort
+print_services;active;boolean;;website;pro;remote;shop;3D Print;No;Staff;true;Active
+print_services;created_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Created
+print_services;updated_at;timestamptz;;website;pro;remote;shop;3D Print;No;No;now();Updatedproducts;status;text;;website;pro;remote;shop;Shop/Catalog;No;Staff;active;active/upcoming/retired (Phase 2 additive)
+control_profiles;id;uuid;;website;pro;remote;shop;Control;Yes (own);Staff;gen_random_uuid();Per-user control panel settings (Phase 2)
+control_profiles;user_id;uuid;auth.users(id);website;pro;remote;shop;Control;Yes (own);Staff;N/A;User
+control_profiles;profile_key;text;;website;pro;remote;shop;Control;Yes (own);Staff;'';Profile key
+control_profiles;settings;jsonb;;website;pro;remote;shop;Control;Yes (own);Staff;{};Control settings
+control_profiles;created_at;timestamptz;;website;pro;remote;shop;Control;No;No;now();Created
+control_profiles;updated_at;timestamptz;;website;pro;remote;shop;Control;No;No;now();Updated
+device_logs;id;uuid;;website;pro;remote;shop;Diagnostics;No;Staff;gen_random_uuid();Boot/telemetry/health logs (Phase 2)
+device_logs;device_id;uuid;devices(id);website;pro;remote;shop;Diagnostics;No;Staff;null;Device
+device_logs;user_id;uuid;auth.users(id);website;pro;remote;shop;Diagnostics;No;Staff;null;User
+device_logs;level;text;;website;pro;remote;shop;Diagnostics;No;Staff;info;info/warn/error
+device_logs;message;text;;website;pro;remote;shop;Diagnostics;No;Staff;'';Message
+device_logs;detail;jsonb;;website;pro;remote;shop;Diagnostics;No;Staff;{};Detail
+device_logs;created_at;timestamptz;;website;pro;remote;shop;Diagnostics;No;No;now();Created
+admin_overrides;id;uuid;;website;pro;remote;shop;Admin;No;Admin;gen_random_uuid();Admin override records (Phase 2)
+admin_overrides;admin_user_id;uuid;auth.users(id);website;pro;remote;shop;Admin;No;Admin;null;Admin user
+admin_overrides;target_table;text;;website;pro;remote;shop;Admin;No;Admin;'';Target table
+admin_overrides;target_id;text;;website;pro;remote;shop;Admin;No;Admin;'';Target id
+admin_overrides;override_json;jsonb;;website;pro;remote;shop;Admin;No;Admin;{};Override JSON
+admin_overrides;reason;text;;website;pro;remote;shop;Admin;No;Admin;'';Reason
+admin_overrides;created_at;timestamptz;;website;pro;remote;shop;Admin;No;No;now();Created
+user_preferences;user_id;uuid;auth.users(id);website;pro;remote;shop;Preferences;Yes (own);Yes;N/A;Per-user preferences blob (Phase 2)
+user_preferences;preferences;jsonb;;website;pro;remote;shop;Preferences;Yes (own);Yes;{};Preferences
+user_preferences;created_at;timestamptz;;website;pro;remote;shop;Preferences;No;No;now();Created
+user_preferences;updated_at;timestamptz;;website;pro;remote;shop;Preferences;No;No;now();Updated

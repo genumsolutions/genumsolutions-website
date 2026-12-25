@@ -1,0 +1,45 @@
+Param_Or_Command;Category;Supported_Devices;Direction;Payload_Or_Type;Default_Value;GPIO_Pins;User_Editable;Admin_Override;DB_Column_Mapping
+speed;Telemetry;2WD1M;4WD4M;Balance Bot;Obstacle Avoidance;Car->App;Integer 0-255;100;N/A;Yes;Yes;car_profiles.settings.speed (JSONB)
+max_speed;Telemetry;2WD1M;4WD4M;Balance Bot;Obstacle Avoidance;Car->App;Integer 0-255;250;N/A;Yes;Yes;car_profiles.settings.max_speed
+steering;Telemetry;2WD1M ONLY;Car->App;Integer 0-180 (servo angle);35;SERVO_PIN 27 (car);Yes;Yes;car_profiles.settings.steering
+max_steering;Telemetry;2WD1M ONLY;Car->App;Integer 0-60 (limit);60;SERVO_PIN 27 (car);Yes;Yes;car_profiles.settings.max_steering
+remember_last;Telemetry;All 4 robots (2WD1M;4WD4M;Balance Bot;Obstacle Avoidance);Car->App;Boolean (ON/OFF);OFF;N/A;Yes;Yes;car_profiles.settings.remember_last
+TRIM;Telemetry;2WD1M ONLY;Car->App;Integer -45..45;0;N/A;Yes;Yes;car_profiles.settings.trim
+webpage;Telemetry;All 4 robots;Car->App;Boolean (ON/OFF);OFF;N/A;Yes;Yes;car_profiles.settings.webpage
+Theme;Telemetry;All 4 robots;Car->App;Enum A/B;A;N/A;Yes;Yes;car_profiles.settings.theme
+Ramp;Telemetry;All 4 robots;Car->App;Boolean (ON/OFF);ON;N/A;Yes;Yes;car_profiles.settings.ramp
+DEFAULT_MODE;Telemetry;All 4 robots;Car->App;Enum (4WDM;2WD1M;AUTO;OBS_US;PATH;etc.);2WD1M;N/A;Yes;Yes;car_profiles.settings.default_mode
+MODE;Telemetry/Command;All cars + ESP remote;Bidirectional;Enum token (4WD4M;2WD1M;AUTO;OBS_US;OBS_IR;PATH;MAN);N/A;N/A;Yes (via app/remote);Yes;car_profiles.settings.mode; robo_car_modes table
+SPD (signed speed);Command;2WD1M;App/Remote->Car;Signed integer -255..255;0;Motor ENA/ENB pins 25/26;Yes;Yes;N/A (runtime)
+SERVO;Command;2WD1M;App/Remote->Car;Integer 0..180;90;SERVO_PIN 27;Yes;Yes;N/A (runtime)
+TRIM (runtime);Command;2WD1M;App/Remote->Car;Integer -45..45;0;N/A;Yes;Yes;car_profiles.settings.trim
+REQ_STATE;Command;All cars + ESP remote;App/Remote->Car;String token "REQ_STATE";N/A;N/A;No (handshake);No;Triggers STATE broadcast
+STATE;Telemetry;All cars + ESP remote;Car->App/Remote;String "STATE;MODE=..;SPD=..;STATUS=..;PROJ=..";N/A;N/A;No (read-only mirror);No;Parsed by carProtocol.ts; car_telemetry
+TEL;/TEL data;Telemetry;Balance Bot (AUTO);Car->App;String "TEL;..." (Kp;Ki;Kd;OUT;OFF; etc.);N/A;N/A;No;No;car_telemetry.data (JSONB)
+PID tuning (Kp/Ki/Kd/OUT/OFF);Command;Balance Bot;App/Remote->Car;Float values;N/A;N/A;Yes (AUTO mode);Yes;robot_user_settings.settings
+WIFICFG;Command;All cars;App->Car;String "WIFICFG;SSID=..;PASS=..";N/A;N/A;Yes (Wi-Fi provisioning);Yes;car_profiles.wifi_history (names only; passwords never stored)
+ROUTERS;Command;All cars;Bidirectional;String list of saved router SSIDs;N/A;N/A;Yes;Yes;car_profiles.wifi_history (JSONB)
+Wi-Fi use state (wifiEnabled/btEnabled);Telemetry/Command;All cars;Bidirectional;Boolean flags;DEFAULT_WIFI_ENABLED true; DEFAULT_BT_ENABLED true;N/A;Yes;Yes;car_profiles.settings (JSONB)
+webpage toggle;Command;All cars;App->Car;Boolean;OFF;N/A;Yes;Yes;car_profiles.settings.webpage
+Theme toggle;Command;All cars;App->Car;Enum A/B;A;N/A;Yes;Yes;car_profiles.settings.theme
+Ramp toggle;Command;All cars;App->Car;Boolean;ON;N/A;Yes;Yes;car_profiles.settings.ramp
+remember_last toggle;Command;All cars;App->Car;Boolean;OFF;N/A;Yes;Yes;car_profiles.settings.remember_last
+mode change;Command;All cars + ESP remote;App/Remote->Car;Mode token;N/A;N/A;Yes;Yes;car_profiles.settings.mode; user_activity_log
+factory reset (FACTORY;RESET);Command;All cars;App->Car;String token;N/A;N/A;Yes (admin/user);Yes;device_crash_reports / app_logs
+MODE_NAMES list;Config;ESP remote;N/A;7 modes: 4WD4M;PATH;OBS_US;OBS_IR;MAN;AUTO;2WD1M;N/A;N/A;No;No;robo_car_modes table (9 rows incl. ESP_SER/ESP_CLI legacy)
+JOY1 (X/Y/SW);Hardware input;ESP remote;Remote->Car;Analog 0-4095 + digital;center 2048;JOY_X 34; JOY_Y 35; JOY_SW 25;N/A;No;No;N/A
+JOY2 (X/Y/SW);Hardware input;ESP remote;Remote->Car;Analog 0-4095 + digital;center 2048;JOY2_X 32; JOY2_Y 33; JOY2_SW 14;N/A;No;No;N/A
+BTN_BACK;Hardware input;ESP remote;Remote;Digital;N/A;pin 26;N/A;No;No;N/A
+BTN_SELECT;Hardware input;ESP remote;Remote;Digital;N/A;pin 27;N/A;No;No;N/A
+OLED 1.3 inch (SH1106);Display;All cars + remote;Car->Display;I2C;N/A;SDA 21; SCL 22 (cars); I2C default (remote);N/A;No;No;N/A
+MPU6050 IMU;Sensor;Balance Bot only;Car internal;I2C;N/A;SDA 21; SCL 22;N/A;No;No;car_telemetry.data
+HC-SR04 ultrasonic;Sensor;Obstacle Avoidance (planned);Car internal;Digital TRIG/ECHO;N/A;NEEDS_MANUAL_INPUT;N/A;No;No;N/A
+IR line sensors;Sensor;Path Following (planned);Car internal;Digital;N/A;NEEDS_MANUAL_INPUT;N/A;No;No;N/A
+Motor L298N;Actuator;All cars;Car internal;PWM + direction;N/A;ENA 25; IN1 16; IN2 17; IN3 18; IN4 19; ENB 26;N/A;No;No;N/A
+9g servo (steering);Actuator;2WD1M only;Car internal;PWM 500-2500us;center 90;SERVO_PIN 27;N/A;No;No;N/A
+BT SPP (Classic);Transport;All cars + remote;Bidirectional;Bluetooth Classic SPP;PIN 1234;N/A;Yes (enable/disable);Yes;car_connection_sessions; device_crash_reports
+Wi-Fi AP (own hotspot);Transport;All cars;Bidirectional;Wi-Fi 802.11;AP IP 192.168.245.1;N/A;Yes;Yes;car_profiles.settings
+Wi-Fi STA (router join);Transport;All cars;Bidirectional;Wi-Fi 802.11;timeout 8000ms;N/A;Yes;Yes;car_profiles.wifi_history
+OTA (remote only);Transport;ESP remote;Unidirectional (flash);ArduinoOTA port 3232;N/A;OTA AP ESP32_Remote_OTA;N/A;Admin only;N/A
+crash report;Telemetry;All cars;Car->App/DB;JSON crash dump;N/A;N/A;No;Staff read;device_crash_reports table
+app log;Telemetry;Apps;App->DB;Log rows;N/A;N/A;No;Staff read;app_logs table

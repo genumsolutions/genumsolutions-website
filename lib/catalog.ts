@@ -17,6 +17,8 @@ export type Product = {
   productType: "Retail kit" | "Project package" | "Material" | "Service package";
   inventoryType?: "Inhouse" | "Catalog" | "Supplier";
   active?: boolean;
+  /** products.status — active (default), upcoming, retired. Phase 3 showcase badge. */
+  status?: "active" | "upcoming" | "retired";
   projectOverview?: string;
   objectives?: string[];
   materialsRequired?: string[];

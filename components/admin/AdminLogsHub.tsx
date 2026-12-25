@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import AdminLogs from "./AdminLogs";
+import AdminDeviceLogs from "./AdminDeviceLogs";
 import AdminProfileEntries from "./AdminProfileEntries";
 import AdminUserLogs from "./AdminUserLogs";
 
@@ -32,6 +33,11 @@ const SECTIONS = [
     id: "diagnostics",
     label: "Fleet diagnostics",
     hint: "Device crash reports and app log lines from the field.",
+  },
+  {
+    id: "device",
+    label: "Device logs",
+    hint: "Boot, usage and health events from connected devices.",
   },
 ] as const;
 
@@ -67,6 +73,7 @@ export default function AdminLogsHub() {
         {section === "activity" && <AdminUserLogs />}
         {section === "profiles" && <AdminProfileEntries />}
         {section === "diagnostics" && <AdminLogs />}
+        {section === "device" && <AdminDeviceLogs />}
       </div>
     </div>
   );
