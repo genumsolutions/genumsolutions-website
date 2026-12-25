@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · Fix: fast Wi-Fi connect, OLED COMING SOON and signal bars, car-truth fallback (b05ffc58976b79d3004d5e4dc963a9eea7b7e370)",
-  updatedAt: "2026-12-24T14:23:43.951Z",
+    "OTA · Fix: Wi-Fi in use locks the tab and dims the other Wi-Fi modes (5b5441ba5baa25719a2b8f519daaf2be51e323b7)",
+  updatedAt: "2026-12-25T15:56:15.222Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · Fix: fast Wi-Fi connect, OLED COMING SOON and signal bars, car-truth fallback (33d08841ed97aac8d6e2125027024b872ed6289a)",
-  updatedAt: "2026-12-24T14:23:24.379Z",
+    "OTA · Fix: Wi-Fi in use locks the tab and dims the other Wi-Fi modes (a346bbc82a026b752c4b673cb51235275ae92b8c)",
+  updatedAt: "2026-12-25T15:56:39.060Z",
 };
 
 /**
