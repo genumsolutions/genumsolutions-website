@@ -42,4 +42,6 @@ Wi-Fi AP (own hotspot);Transport;All cars;Bidirectional;Wi-Fi 802.11;AP IP 192.1
 Wi-Fi STA (router join);Transport;All cars;Bidirectional;Wi-Fi 802.11;timeout 8000ms;N/A;Yes;Yes;car_profiles.wifi_history
 OTA (remote only);Transport;ESP remote;Unidirectional (flash);ArduinoOTA port 3232;N/A;OTA AP ESP32_Remote_OTA;N/A;Admin only;N/A
 crash report;Telemetry;All cars;Car->App/DB;JSON crash dump;N/A;N/A;No;Staff read;device_crash_reports table
-app log;Telemetry;Apps;App->DB;Log rows;N/A;N/A;No;Staff read;app_logs table
+app log;Telemetry;Apps;App->DB;Log rows;N/A;N/A;No;Staff read;app_logs tableCAPS (mode availability map);Telemetry;All cars + ESP remote;Car->App/Remote;String "CAPS;TOKEN:STATE;..." (LIVE/WIP/CS per mode);N/A;N/A;No (read-only mirror);No;Parsed by carProtocol.ts; drives supported_modes / active_mode in UI
+active_mode;Telemetry;All cars + ESP remote;Car->App/Remote;Enum token (current MODE);N/A;N/A;No (read-only mirror);No;car_profiles.settings.mode
+supported_modes;Telemetry;All cars + ESP remote;Car->App/Remote;List of mode tokens the car supports;N/A;N/A;No;No;drives ModeChooser rendering and steering/TRIM/PID gating
