@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · Phase 6C/6D: add per-car detail screen, logs in user prefs, a11y hints, balanced tabs (f34298157b91936bec622e32355fefdbbde0c735)",
-  updatedAt: "2026-12-25T22:50:11.386Z",
+    "OTA · fix: show disconnected status after car restart; center OLED mirrors in status pane (724890e7fa55620192910eb28d999aca02ab15d6)",
+  updatedAt: "2026-12-26T10:45:24.756Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · Phase 6B: layered per-robot profile page (UserRobotProfileScreen) (e999eaa63d78cd73b3f2910a38bbbd6ae982592b)",
-  updatedAt: "2026-12-25T21:27:32.661Z",
+    "OTA · fix: show disconnected status after car restart; center OLED mirrors in status pane (590ed71012198004b110d34d204fe2d5c55b48f6)",
+  updatedAt: "2026-12-26T10:45:48.109Z",
 };
 
 /**
