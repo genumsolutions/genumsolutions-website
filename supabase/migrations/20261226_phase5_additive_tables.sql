@@ -72,5 +72,3 @@ alter table public.user_preferences enable row level security;
 drop policy if exists "user_preferences_own" on public.user_preferences;
 create policy "user_preferences_own" on public.user_preferences
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
-EOF
-echo done
