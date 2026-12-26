@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · Phase 6A/6B: layered admin user detail + per-robot profile pages, clear-all-logs action (53a764e82ddc2e2b936b4ded712d3d13325c75cd)",
-  updatedAt: "2026-12-25T21:27:24.346Z",
+    "OTA · Phase 6C/6D: add per-car detail screen, logs in user prefs, a11y hints, balanced tabs (f34298157b91936bec622e32355fefdbbde0c735)",
+  updatedAt: "2026-12-25T22:50:11.386Z",
 };
 
 /**
