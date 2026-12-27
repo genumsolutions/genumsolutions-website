@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (ce6aae89ec7f)",
-  updatedAt: "2026-12-27T15:14:03.461Z",
+    "OTA · projects: add canonical registry and coming-soon stubs in Control Panel and Projects (f8a0bc9f1f7b8dcc358f79e69ee55c3016290c12)",
+  updatedAt: "2026-12-27T17:55:38.939Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (9afa8395cebc)",
-  updatedAt: "2026-12-27T15:08:20.289Z",
+    "OTA · projects: add canonical registry and coming-soon stubs in Projects screen (b659587280b465a341db04d9cf26102e205cbd50)",
+  updatedAt: "2026-12-27T17:54:10.660Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (659d71d769be)",
-  updatedAt: "2026-12-27T15:08:14.188Z",
+    "OTA · projects: add canonical registry and coming-soon stubs in Control Panel (82050570ed3d0d6a21d7e2e890ad6ab4e3a67be5)",
+  updatedAt: "2026-12-27T17:56:05.615Z",
 };
 
 /**
