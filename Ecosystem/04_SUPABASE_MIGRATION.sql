@@ -895,6 +895,7 @@ create table if not exists public.project_categories (
   name text not null,                   -- 'Robo Car', 'Home Automation', etc.
   icon text not null default 'cpu',     -- Feather icon name
   car_type text,                        -- default carType for this category (e.g. '4wd4m')
+  deck_type text not null default 'drive', -- which deck screen this project opens (drive/relay/flight/monitor/remote)
   hardware jsonb not null default '[]', -- [{ name, role }]
   capabilities jsonb not null default '[]', -- ['directional', 'servo', etc.]
   capability_labels jsonb not null default '{}', -- { "directional": "Directional drive" }

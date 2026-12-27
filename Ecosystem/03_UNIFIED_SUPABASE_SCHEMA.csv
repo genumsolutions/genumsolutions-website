@@ -139,6 +139,7 @@ project_categories;id;text;;website;pro;remote;shop;Catalog;No;Staff;N/A;Project
 project_categories;name;text;;website;pro;remote;shop;Catalog;No;Staff;'';Name
 project_categories;icon;text;;website;pro;remote;shop;Catalog;No;Staff;cpu;Icon
 project_categories;car_type;text;;website;pro;remote;shop;Catalog;No;Staff;null;Default car type
+project_categories;deck_type;text;;website;pro;remote;shop;Catalog;No;Staff;drive;Which deck screen this project opens
 project_categories;hardware;jsonb;;website;pro;remote;shop;Catalog;No;Staff;[];Hardware BOM
 project_categories;capabilities;jsonb;;website;pro;remote;shop;Catalog;No;Staff;[];Capabilities
 project_categories;capability_labels;jsonb;;website;pro;remote;shop;Catalog;No;Staff;{};Labels
