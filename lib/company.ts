@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "6.0.27",
-  versionCode: 157,
+  version: "1.0.0.0",
+  versionCode: 158,
   sizeLabel: "40.4 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.27.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.0.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · Fix remote deck: status box back in middle as overlay so D-pads keep full size (a13238cc41ecb8fd807002e5ab3b383f9d2c8581)",
-  updatedAt: "2026-12-27T04:58:37.534Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (ce6aae89ec7f)",
+  updatedAt: "2026-12-27T15:14:03.461Z",
 };
 
 /**
@@ -217,12 +217,12 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
  * Synced from release-shop.json by scripts/sync-app-fallback.mjs.
  */
 export const shopApp: AppInfo = {
-  version: "5.3.6",
-  versionCode: 119,
+  version: "1.0.0.0",
+  versionCode: 120,
   sizeLabel: "37.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-5.3.6.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-1.0.0.0.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-latest.apk",
   releaseUrl:
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · CI: make OTA publish non-fatal (Expo token permission issue) (380484426165dbfa2fbd8c232d0a83f65bedf16a)",
-  updatedAt: "2026-12-25T20:12:14.556Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (9afa8395cebc)",
+  updatedAt: "2026-12-27T15:08:20.289Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "6.0.27",
-  versionCode: 157,
+  version: "1.0.0.0",
+  versionCode: 158,
   sizeLabel: "38.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.27.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.0.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · Fix remote deck: status box back in middle as overlay so D-pads keep full size (3fe2b2ef0ac563218c2a3cb913e3cea0eb637cb4)",
-  updatedAt: "2026-12-27T04:58:43.033Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (659d71d769be)",
+  updatedAt: "2026-12-27T15:08:14.188Z",
 };
 
 /**
