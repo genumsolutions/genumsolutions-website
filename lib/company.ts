@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: move status box with OLED mirrors into drive deck middle; hide left status pane on D-pad/Joystick tabs (865b7b0e8a45b4f3ed2c9470cc50c44d609db7ce)",
-  updatedAt: "2026-12-26T18:44:30.313Z",
+    "OTA · feat: add deckType to project catalog for expandable remote decks (9311d3672ad4845de1cd72e65aeafc0aee51d533)",
+  updatedAt: "2026-12-27T04:35:19.348Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: move status box with OLED mirrors into drive deck middle; hide left status pane on D-pad/Joystick tabs (6af74af2c98a23f7de8ad8aec1009e64081c5162)",
-  updatedAt: "2026-12-26T18:43:40.782Z",
+    "OTA · feat: add deckType to project catalog for expandable remote decks (a473b5516c4085b4da5b0f73b8b6f5011588855d)",
+  updatedAt: "2026-12-27T04:35:22.250Z",
 };
 
 /**
