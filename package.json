@@ -1,6 +1,6 @@
 {
   "name": "genum-solutions-storefront",
-  "version": "1.6.15",
+  "version": "1.0.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
