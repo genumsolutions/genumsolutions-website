@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · feat: add deckType to project catalog for expandable remote decks (9311d3672ad4845de1cd72e65aeafc0aee51d533)",
-  updatedAt: "2026-12-27T04:35:19.348Z",
+    "OTA · Fix remote deck: status box back in middle as overlay so D-pads keep full size (a13238cc41ecb8fd807002e5ab3b383f9d2c8581)",
+  updatedAt: "2026-12-27T04:58:37.534Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · feat: add deckType to project catalog for expandable remote decks (a473b5516c4085b4da5b0f73b8b6f5011588855d)",
-  updatedAt: "2026-12-27T04:35:22.250Z",
+    "OTA · Fix remote deck: status box back in middle as overlay so D-pads keep full size (3fe2b2ef0ac563218c2a3cb913e3cea0eb637cb4)",
+  updatedAt: "2026-12-27T04:58:43.033Z",
 };
 
 /**
