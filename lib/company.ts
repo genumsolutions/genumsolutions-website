@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "6.0.26",
-  versionCode: 156,
+  version: "6.0.27",
+  versionCode: 157,
   sizeLabel: "40.4 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.26.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-6.0.27.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: show disconnected status after car restart; center OLED mirrors in status pane (724890e7fa55620192910eb28d999aca02ab15d6)",
-  updatedAt: "2026-12-26T10:45:24.756Z",
+    "OTA · fix: move status box with OLED mirrors into drive deck middle; hide left status pane on D-pad/Joystick tabs (865b7b0e8a45b4f3ed2c9470cc50c44d609db7ce)",
+  updatedAt: "2026-12-26T18:44:30.313Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "6.0.26",
-  versionCode: 156,
-  sizeLabel: "38.7 MB",
+  version: "6.0.27",
+  versionCode: 157,
+  sizeLabel: "38.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.26.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-6.0.27.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: show disconnected status after car restart; center OLED mirrors in status pane (590ed71012198004b110d34d204fe2d5c55b48f6)",
-  updatedAt: "2026-12-26T10:45:48.109Z",
+    "OTA · fix: move status box with OLED mirrors into drive deck middle; hide left status pane on D-pad/Joystick tabs (6af74af2c98a23f7de8ad8aec1009e64081c5162)",
+  updatedAt: "2026-12-26T18:43:40.782Z",
 };
 
 /**
