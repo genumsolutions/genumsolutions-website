@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · projects: add canonical registry and coming-soon stubs in Control Panel and Projects (f8a0bc9f1f7b8dcc358f79e69ee55c3016290c12)",
-  updatedAt: "2026-12-27T17:55:38.939Z",
+    "OTA · decks: slider tiles + section label layout; setup wizard follows connection methods (ea938e8a28dc7308921851e9f87a30208784aff3)",
+  updatedAt: "2026-12-27T19:57:06.221Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · projects: add canonical registry and coming-soon stubs in Projects screen (b659587280b465a341db04d9cf26102e205cbd50)",
-  updatedAt: "2026-12-27T17:54:10.660Z",
+    "OTA · projects: add OLED Light Controller and Ninja / Cart Bots stubs + client log dedupe (239ad9871723648098d0a2cd8f7f5380fffb1f57)",
+  updatedAt: "2026-12-27T19:20:35.906Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · projects: add canonical registry and coming-soon stubs in Control Panel (82050570ed3d0d6a21d7e2e890ad6ab4e3a67be5)",
-  updatedAt: "2026-12-27T17:56:05.615Z",
+    "OTA · decks: slider tiles + section label layout; setup wizard follows connection methods (db043d1b512da8ef8390cb0931afb6a75e28f0da)",
+  updatedAt: "2026-12-27T19:56:18.127Z",
 };
 
 /**
