@@ -4,16 +4,20 @@ import { resolve } from "node:path";
 
 const source = readFileSync(resolve(__dirname, "../components/admin/AdminUsers.tsx"), "utf8");
 
-describe("AdminUsers expanded per-user project hierarchy", () => {
-  it("expands each user to render UserProjectProfiles", () => {
-    expect(source).toContain("expanded[user.id]");
-    expect(source).toContain("<UserProjectProfiles");
-    expect(source).toContain("userId={user.id}");
-    expect(source).toContain("email={user.email}");
+describe("AdminUsers layered per-user hierarchy (Phase 6D)", () => {
+  it("Layer 2: opens one user at a time in a dedicated details view", () => {
+    expect(source).toContain("setOpenUser(user)");
+    expect(source).toContain("Open user →");
+    expect(source).toContain('aria-label="User details"');
+    expect(source).toContain("← Back to users");
+    expect(source).toContain("openUser.id");
+    expect(source).toContain("openUser.email");
   });
 
-  it("toggles between Show projects and Hide projects", () => {
-    expect(source).toContain('expanded[user.id] ? "Hide projects" : "Show projects"');
+  it("renders UserProjectProfiles inside the open user layer", () => {
+    expect(source).toContain("<UserProjectProfiles");
+    expect(source).toContain("userId={openUser.id}");
+    expect(source).toContain("email={openUser.email}");
   });
 
   it("shows loading and empty states for a user with no projects", () => {
@@ -32,12 +36,19 @@ describe("AdminUsers expanded per-user project hierarchy", () => {
     expect(source).toContain("Object.keys(robot.settings || {}).length");
   });
 
-  it("keeps connection/device/robot IDs inside collapsed technical details", () => {
-    expect(source).toContain("<details");
-    expect(source).toContain("Technical details");
-    expect(source).toContain("Connection ID: {profile.profile_key}");
-    expect(source).toContain("Device ID: ${profile.unique_id}");
-    expect(source).toContain("Robot ID: {robot.robot_id}");
+  it("Layer 3: opens one project into a structured settings sub-page", () => {
+    expect(source).toContain('setSelected({ kind: "car", row: profile })');
+    expect(source).toContain('setSelected({ kind: "robot", row: robot })');
+    expect(source).toContain("← Back to projects");
+    expect(source).toContain('Delete this {isCar ? "project" : "robot profile"}');
+    expect(source).toContain("entries.map(([key, value])");
+  });
+
+  it("uses no nested dropdowns or raw JSON editors", () => {
+    expect(source).not.toContain("<details");
+    expect(source).not.toContain("Technical details");
+    expect(source).not.toContain("<textarea");
+    expect(source).not.toContain("Connection ID: {profile.profile_key}");
   });
 
   it("deduplicates car and robot profiles before rendering", () => {

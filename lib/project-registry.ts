@@ -310,6 +310,40 @@ export const PROJECT_REGISTRY: RegistryProject[] = [
       "LiPo battery",
     ],
   },
+  {
+    id: "oled-light-controller",
+    name: "OLED Light Controller",
+    category: "home-automation",
+    status: "coming-soon",
+    sourceFolder: "",
+    modes: [],
+    summary:
+      "ESP32 lighting controller: channels, brightness steps and light patterns from the Control Panel.",
+    materials: [
+      "ESP32 Dev Module",
+      "OLED display module (I2C)",
+      "LED strip / NeoPixel array",
+      "Relay module",
+      "Jumper cables",
+    ],
+  },
+  {
+    id: "ninja-cart-bots",
+    name: "Ninja / Cart Bots",
+    category: "robocar",
+    status: "coming-soon",
+    sourceFolder: "",
+    modes: [],
+    summary:
+      "Small wheeled ninja/cart robots with a simple drive deck and mode presets planned for later.",
+    materials: [
+      "ESP32 Dev Module",
+      "L298N motor driver",
+      "2WD / 4WD chassis",
+      "2-4 × BO/brushed motors",
+      "Li-ion battery pack",
+    ],
+  },
 ];
 
 /** Built projects only. */

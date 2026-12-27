@@ -103,6 +103,9 @@ function UserProjectProfiles({
   const [carProfiles, setCarProfiles] = useState<CarProfileRow[] | null>(null);
   const [robotProfiles, setRobotProfiles] = useState<RobotRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [selected, setSelected] = useState<
+    { kind: "car"; row: CarProfileRow } | { kind: "robot"; row: RobotRow } | null
+  >(null);
   useEffect(() => {
     let active = true;
     setError(null);
@@ -134,6 +137,7 @@ function UserProjectProfiles({
       return;
     }
     setCarProfiles((prev) => (prev ? prev.filter((p) => p.profile_key !== profileKey) : prev));
+    setSelected(null);
     setMessage("Project profile deleted.");
   }
 
@@ -150,6 +154,7 @@ function UserProjectProfiles({
       return;
     }
     setRobotProfiles((prev) => (prev ? prev.filter((r) => r.robot_id !== robotId) : prev));
+    setSelected(null);
     setMessage("Robot profile deleted.");
   }
 
@@ -163,6 +168,67 @@ function UserProjectProfiles({
       </p>
     );
   }
+
+  // Layer 3: one device / project sub-page with structured settings.
+  if (selected) {
+    const isCar = selected.kind === "car";
+    const title = isCar
+      ? selected.row.car_name || "Untitled project"
+      : selected.row.robot_name || "Untitled robot profile";
+    const id = isCar ? selected.row.profile_key : selected.row.robot_id;
+    const settings = selected.row.settings || {};
+    const entries = Object.entries(settings);
+    return (
+      <div className="mt-3 space-y-3">
+        <button
+          type="button"
+          onClick={() => setSelected(null)}
+          className="rounded-full border border-line px-3 py-1 text-xs font-bold text-navy transition hover:border-navy"
+        >
+          ← Back to projects
+        </button>
+        <div className="rounded-lg border border-line bg-white p-3">
+          <p className="text-sm font-bold">{title}</p>
+          <p className="mt-0.5 break-all font-mono text-[11px] text-slate-500">{id}</p>
+          <p className="mt-1 text-[11px] text-slate-400">
+            Updated {new Date(selected.row.updated_at).toLocaleDateString()} · {entries.length}{" "}
+            saved setting{entries.length === 1 ? "" : "s"}
+          </p>
+          <div className="mt-3 border-t border-line pt-2">
+            <p className="text-xs font-black uppercase tracking-widest text-navy">Settings</p>
+            {entries.length === 0 ? (
+              <p className="mt-1 text-xs text-slate-500">No saved settings yet.</p>
+            ) : (
+              <dl className="mt-2 divide-y divide-line">
+                {entries.map(([key, value]) => (
+                  <div key={key} className="flex items-start justify-between gap-3 py-1.5">
+                    <dt className="text-[11px] font-bold text-slate-500">{key}</dt>
+                    <dd className="min-w-0 flex-1 text-right break-words text-[11px] font-mono text-ink">
+                      {value === null || value === undefined
+                        ? "—"
+                        : typeof value === "object"
+                          ? JSON.stringify(value)
+                          : String(value)}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+          {canDelete && (
+            <button
+              type="button"
+              onClick={() => void (isCar ? deleteCar(id) : deleteRobot(id))}
+              className="mt-3 rounded-full border border-red-200 px-3 py-1 text-xs font-bold text-red-600 transition hover:bg-red-50"
+            >
+              Delete this {isCar ? "project" : "robot profile"}
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   const showCars = kind !== "robots";
   const showRobots = kind !== "projects";
   const visibleCount =
@@ -190,28 +256,19 @@ function UserProjectProfiles({
                 key={profile.id || profile.profile_key}
                 className="rounded-lg border border-line bg-white p-3"
               >
-                <p className="truncate text-xs font-bold">
-                  {profile.car_name || "Untitled project"}
-                </p>
-                <p className="truncate text-[11px] text-slate-500">
-                  {Object.keys(profile.settings || {}).length} saved settings · updated{" "}
-                  {new Date(profile.updated_at).toLocaleDateString()}
-                </p>
-                <details className="mt-1 text-[11px] text-slate-400">
-                  <summary className="cursor-pointer font-bold">Technical details</summary>
-                  <p className="mt-1 font-mono break-all">
-                    Connection ID: {profile.profile_key}
-                    {profile.unique_id ? ` · Device ID: ${profile.unique_id}` : ""}
+                <button
+                  type="button"
+                  onClick={() => setSelected({ kind: "car", row: profile })}
+                  className="w-full text-left"
+                >
+                  <p className="truncate text-xs font-bold">
+                    {profile.car_name || "Untitled project"}
                   </p>
-                </details>
-                {canDelete && (
-                  <button
-                    onClick={() => void deleteCar(profile.profile_key)}
-                    className="mt-2 rounded-full border border-red-200 px-3 py-1 text-xs font-bold text-red-600 transition hover:bg-red-50"
-                  >
-                    Delete
-                  </button>
-                )}
+                  <p className="truncate text-[11px] text-slate-500">
+                    {Object.keys(profile.settings || {}).length} saved settings · updated{" "}
+                    {new Date(profile.updated_at).toLocaleDateString()} · open →
+                  </p>
+                </button>
               </li>
             ))}
           </ul>
@@ -225,25 +282,19 @@ function UserProjectProfiles({
           <ul className="mt-2 space-y-2">
             {robotProfiles.map((robot) => (
               <li key={robot.robot_id} className="rounded-lg border border-line bg-white p-3">
-                <p className="truncate text-xs font-bold">
-                  {robot.robot_name || "Untitled robot profile"}
-                </p>
-                <p className="truncate text-[11px] text-slate-500">
-                  {Object.keys(robot.settings || {}).length} saved settings · updated{" "}
-                  {new Date(robot.updated_at).toLocaleDateString()}
-                </p>
-                <details className="mt-1 text-[11px] text-slate-400">
-                  <summary className="cursor-pointer font-bold">Technical details</summary>
-                  <p className="mt-1 font-mono break-all">Robot ID: {robot.robot_id}</p>
-                </details>
-                {canDelete && (
-                  <button
-                    onClick={() => void deleteRobot(robot.robot_id)}
-                    className="mt-2 rounded-full border border-red-200 px-3 py-1 text-xs font-bold text-red-600 transition hover:bg-red-50"
-                  >
-                    Delete
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => setSelected({ kind: "robot", row: robot })}
+                  className="w-full text-left"
+                >
+                  <p className="truncate text-xs font-bold">
+                    {robot.robot_name || "Untitled robot profile"}
+                  </p>
+                  <p className="truncate text-[11px] text-slate-500">
+                    {Object.keys(robot.settings || {}).length} saved settings · updated{" "}
+                    {new Date(robot.updated_at).toLocaleDateString()} · open →
+                  </p>
+                </button>
               </li>
             ))}
           </ul>
@@ -264,9 +315,9 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
   const [loaded, setLoaded] = useState(false);
   const [subTab, setSubTab] = useState<UsersSubTab>("Users");
   const userQuery = "";
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [search, setSearch] = useState("");
   const [busyUserId, setBusyUserId] = useState("");
+  const [openUser, setOpenUser] = useState<UserDirRow | null>(null);
 
   // Same role matrix as the app's admin Users tab:
   //   staff  -> view + tier
@@ -277,7 +328,6 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
 
   useEffect(() => {
     void loadUsers(1);
-     
   }, []);
 
   async function patchUser(
@@ -366,6 +416,50 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
     return `${user.name} ${user.email}`.toLowerCase().includes(needle);
   });
 
+  // Phase 6D: Layer 2 — one user at a time, dedicated page (no cramped lists).
+  if (openUser) {
+    return (
+      <section aria-label="User details" className="mt-4 space-y-4">
+        <button
+          type="button"
+          onClick={() => setOpenUser(null)}
+          className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-navy transition hover:border-navy"
+        >
+          ← Back to users
+        </button>
+        <div className="rounded-xl border border-line bg-white p-4">
+          <p className="text-sm font-bold">
+            {openUser.name || "—"}{" "}
+            <span className="font-normal text-slate-500">· {openUser.email}</span>
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
+            {openUser.phone || "No phone"} · Joined{" "}
+            {new Date(openUser.createdAt ?? Date.now()).toLocaleDateString()}
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <span className="rounded bg-sky px-2 py-0.5 text-[10px] font-black uppercase text-navy">
+              {openUser.role || "customer"}
+            </span>
+            <span className="rounded bg-mist px-2 py-0.5 text-[10px] font-black uppercase text-muted">
+              {openUser.tier || "free"}
+            </span>
+          </div>
+        </div>
+        <div className="rounded-xl border border-line bg-white p-4">
+          <p className="text-xs font-black uppercase tracking-widest text-navy">
+            Projects & devices
+          </p>
+          <UserProjectProfiles
+            userId={openUser.id}
+            email={openUser.email}
+            setMessage={setMessage}
+            canDelete={canDelete}
+          />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section aria-label="User management" className="mt-4 space-y-4">
       <AdminSubTabs
@@ -427,10 +521,10 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
                   </div>
                   <button
                     type="button"
-                    onClick={() => setExpanded((prev) => ({ ...prev, [user.id]: !prev[user.id] }))}
+                    onClick={() => setOpenUser(user)}
                     className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-navy transition hover:border-navy"
                   >
-                    {expanded[user.id] ? "Hide projects" : "Show projects"}
+                    Open user →
                   </button>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -490,14 +584,6 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
                     </button>
                   )}
                 </div>
-                {expanded[user.id] && (
-                  <UserProjectProfiles
-                    userId={user.id}
-                    email={user.email}
-                    setMessage={setMessage}
-                    canDelete={canDelete}
-                  />
-                )}
               </li>
             ))}
           </ul>
