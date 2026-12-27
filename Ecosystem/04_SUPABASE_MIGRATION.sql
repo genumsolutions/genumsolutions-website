@@ -906,6 +906,8 @@ create table if not exists public.project_categories (
   updated_at timestamptz not null default now()
 );
 
+alter table public.project_categories add column if not exists deck_type text not null default 'drive';
+
 alter table public.project_categories enable row level security;
 
 drop policy if exists "public read project_categories" on public.project_categories;
