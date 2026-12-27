@@ -2,15 +2,17 @@
 // robo-car-catalog.ts - the GENUM robot-car control catalogue.
 //
 // Single source of truth for the robot-car modes the app and website
-// control. The 9 modes come from the ESP32 remote firmware
-// (Remote_..._2WD1M_3_0_0/state.cpp -> MODE_CMDS[]). The command protocol
-// mirrors that firmware (comms.cpp + README):
+// control. The 7 active modes come from the ESP32 remote firmware
+// (Remote_..._2WD1M_3_0_0/state.cpp -> MODE_CMDS[]). ESP_CLI (website-client)
+// and ESP_SER (website-server) are RETIRED (owner ruling 2026-12-25) and
+// stay only as history in the DB + transport/matrix tables. The command
+// protocol mirrors the firmware (comms.cpp + README):
 //
 //   Outgoing (app/site -> car), newline terminated:
 //     Direction  F | B | L | R | S            (non-2WD1M modes)
 //     Speed      SPD<n>   ±255 (2WD1M signed)
 //     Servo      SERVO<n> 0..180, center 90
-//     Mode select 4WD4M | 2WD1M | AUTO | PATH | OBS_US | OBS_IR | MAN | ESP_CLI | ESP_SER
+//     Mode select 4WD4M | 2WD1M | AUTO | PATH | OBS_US | OBS_IR | MAN
 //     Calibrate  CFG;Kp:..;Ki:..;Kd:..;OUT:..;OFF:..
 //     Request    REQ_STATE
 //   Incoming (car -> app/site):
@@ -29,8 +31,6 @@ export type CarType =
   | "self-balancing" // 1-mode autonomous (PID self-balance)
   | "obstacle-us" // obstacle avoidance via ultrasonic
   | "obstacle-ir" // obstacle avoidance via IR
-  | "website-client" // ESP32 as website client (controls browser)
-  | "website-server" // ESP32 as website server (hosts page)
   | "path-follow" // IR line/path following
   | "rf-manual"; // manual RF (not BT/WiFi)
 
@@ -39,8 +39,7 @@ export type ControlKind =
   | "drive-2wd1m" // 2WD1M: motor speed + servo steer
   | "pid-auto" // self-balancing: PID sliders + live angle
   | "start-stop" // autonomous: run/stop + read-only telemetry
-  | "tuning" // config-driven (path/obstacle thresholds)
-  | "weblink"; // website client/server: point at ESP IP
+  | "tuning"; // config-driven (path/obstacle thresholds)
 
 export interface RoboCarMode {
   id: CarType;
@@ -49,8 +48,8 @@ export interface RoboCarMode {
   token: string;
   /**
    * Position in the device's MODE_CMDS[] array (0..8) as cycled by the
-   * physical mode button:
-   *   4WD4M, ESP_SER, PATH, OBS_US, OBS_IR, MAN, AUTO, ESP_CLI, 2WD1M
+   * physical mode button on the 7-mode firmware:
+   *   4WD4M, PATH, OBS_US, OBS_IR, MAN, AUTO, 2WD1M
    */
   deviceIndex: number;
   car: string;
@@ -70,8 +69,8 @@ export interface RoboCarMode {
   /**
    * No firmware implements this mode yet (owner decision 2026-10-01).
    *
-   * Six of the nine modes are PLANNED: obstacle-us, obstacle-ir,
-   * website-client, website-server, path-follow and rf-manual. `rf-manual`
+   * Four of the seven modes are PLANNED: obstacle-us, obstacle-ir,
+   * path-follow and rf-manual. `rf-manual`
    * is planned from the CAR's point of view because the physical ESP32
    * remote performs it, not the car.
    *
@@ -175,38 +174,6 @@ export const ROBOCAR_MODES: RoboCarMode[] = [
     isPlanned: true,
   },
   {
-    id: "website-client",
-    name: "Website Controlled — Client",
-    token: "ESP_CLI",
-    deviceIndex: 7,
-    car: "Website Car",
-    wheel: "2/4 × BO motors",
-    steering: "Skid-steer",
-    sensors: [],
-    transport: ["wifi"],
-    remoteWith: "Browser / app",
-    controls: ["weblink"],
-    requiresConnection: false,
-    blurb: "The ESP32 is a WiFi client; the browser/app acts as the control server.",
-    isPlanned: true,
-  },
-  {
-    id: "website-server",
-    name: "Website Controlled — Server",
-    token: "ESP_SER",
-    deviceIndex: 1,
-    car: "Website Car",
-    wheel: "2/4 × BO motors",
-    steering: "Skid-steer",
-    sensors: [],
-    transport: ["wifi"],
-    remoteWith: "Browser / app",
-    controls: ["weblink"],
-    requiresConnection: false,
-    blurb: "The ESP32 hosts its own web page; open its IP to drive it.",
-    isPlanned: true,
-  },
-  {
     id: "path-follow",
     name: "Path Following — IR",
     token: "PATH",
@@ -257,9 +224,9 @@ export function resolveCarType(idOrToken: string): RoboCarMode | undefined {
 }
 
 /**
- * Canonical device mode order - mirrors the firmware's MODE_CMDS[] array, the
- * order the physical mode button cycles through on the device:
- *   4WD4M, ESP_SER, PATH, OBS_US, OBS_IR, MAN, AUTO, ESP_CLI, 2WD1M
+ * Canonical device mode order - mirrors the 7-mode firmware MODE_CMDS[] array,
+ * the order the physical mode button cycles through on the device:
+ *   4WD4M, PATH, OBS_US, OBS_IR, MAN, AUTO, 2WD1M
  * The app's "Next mode" control steps through exactly this order, behaving
  * like the device's own mode button.
  */

@@ -610,22 +610,6 @@ export default function RoboCarControl() {
                 </p>
               </div>
             )}
-
-            {/* Website client/server */}
-            {mode.controls.includes("weblink") && (
-              <div className="mt-6 rounded-xl border border-line bg-surface p-4">
-                <p className="text-sm font-semibold text-ink">
-                  {mode.id === "website-server"
-                    ? "Open the car’s web page"
-                    : "Car acts as a client"}
-                </p>
-                <p className="mt-1 text-xs leading-5 text-muted">
-                  {mode.id === "website-server"
-                    ? "This car hosts its own control page. Open its IP in this browser to drive it."
-                    : "This car connects to a browser/server. Put the car you want to reach here or in the app."}
-                </p>
-              </div>
-            )}
           </div>
         </div>
 

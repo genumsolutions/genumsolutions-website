@@ -1,9 +1,10 @@
 // =====================================================================
 // RoboticsFleet - the /tools fleet catalogue (unification W-5).
 //
-// Visually mirrors the app's Remote screen fleet experience: the 9 modes
-// of the ESP32 remote firmware, their car specs, transport chips, control
-// kinds, and the same ordering the physical mode button cycles. Purely
+// Visually mirrors the app's Remote screen fleet experience: the 7 active
+// modes of the ESP32 remote firmware (ESP_CLI/ESP_SER retired 2026-12-25),
+// their car specs, transport chips, control kinds, and the same ordering the
+// physical mode button cycles. Purely
 // descriptive - live control stays parked (D-1, lib/remote-control.ts);
 // driving happens in the GENUM app (native) or each car's hosted page.
 // Server component - no client JS shipped.
@@ -18,7 +19,6 @@ const CONTROL_LABELS: Record<ControlKind, string> = {
   "pid-auto": "PID tuning + live balance telemetry",
   "start-stop": "Run/stop + read-only telemetry",
   tuning: "Threshold tuning",
-  weblink: "Points at the car-hosted page",
 };
 
 const TRANSPORT_LABELS: Record<string, string> = {
@@ -46,7 +46,7 @@ export default function RoboticsFleet() {
         its mode button. Pick a mode in the app and this is what it unlocks.
       </p>
       <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {modes.map((mode) => (
+        {modes.map((mode, index) => (
           <li
             key={mode.id}
             className="flex flex-col rounded-2xl border border-line bg-white p-5 sm:p-6"
@@ -59,7 +59,7 @@ export default function RoboticsFleet() {
                 className="shrink-0 rounded-full bg-sky px-3 py-1 text-[10px] font-bold text-navy"
                 title="Position in the car's mode-button cycle"
               >
-                MODE&nbsp;{mode.deviceIndex + 1}/{modes.length} · {mode.token}
+                MODE&nbsp;{index + 1}/{modes.length} · {mode.token}
               </span>
             </div>
             <p className="mt-3 flex-1 text-xs leading-5 text-slate-600">{mode.blurb}</p>
@@ -111,6 +111,11 @@ export default function RoboticsFleet() {
               {mode.requiresConnection && (
                 <span className="rounded-full border border-line px-2.5 py-0.5 text-[10px] font-bold text-slate-400">
                   connect to drive
+                </span>
+              )}
+              {mode.isPlanned && (
+                <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
+                  Coming soon
                 </span>
               )}
             </div>

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { inputClass, cardRow, cardRowText } from "../../lib/styles";
 import { PROJECT_CATEGORIES } from "../../lib/project-catalog";
+import { comingSoonProjects } from "../../lib/project-registry";
 import {
   type ProjectPricing,
   type ProjectPricingExtra,
@@ -754,6 +755,43 @@ export default function AdminProjectPackages({
               )}
             </div>
             <Pager page={projectPage} totalPages={totalPages} onPage={setProjectPage} />
+          </div>
+
+          {/* Coming-soon project stubs (canonical registry, read-only).
+              Stubs are NOT products rows — the shop product DB is untouched. */}
+          <div className={panelCard}>
+            <h2 className="font-display text-lg font-bold">
+              Coming soon projects ({comingSoonProjects().length})
+            </h2>
+            <p className="mt-1 text-xs text-muted">
+              Stubs from the project registry. They show on the Control Panel and Projects pages and
+              are not stored in the products table.
+            </p>
+            <ul className="mt-3 divide-y divide-line">
+              {comingSoonProjects()
+                .filter((stub) => {
+                  const needle = projectQuery.trim().toLowerCase();
+                  if (!needle) return true;
+                  return `${stub.name} ${stub.id} ${stub.summary}`.toLowerCase().includes(needle);
+                })
+                .map((stub) => (
+                  <li key={stub.id} className="py-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <strong className="text-sm">{stub.name}</strong>
+                      <span className="inline-flex rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-amber-800">
+                        Coming soon
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {stub.category} · {stub.materials.length} materials
+                      {stub.modes.length > 0 ? ` · modes: ${stub.modes.join(", ")}` : ""}
+                    </p>
+                  </li>
+                ))}
+              {comingSoonProjects().length === 0 && (
+                <li className="py-3 text-sm text-slate-500">No coming-soon projects.</li>
+              )}
+            </ul>
           </div>
         </section>
         <section

@@ -17,8 +17,9 @@
 import { useState } from "react";
 import CategoryControlPanel from "./CategoryControlPanel";
 import CategoryOverviewCard from "./CategoryOverviewCard";
-import { PROJECT_CATEGORIES } from "../lib/project-catalog";
+import { PROJECT_CATEGORIES, type ProjectCategory } from "../lib/project-catalog";
 import { REMOTE_CONTROL_ENABLED, WEBSITE_TRANSPORTS } from "../lib/remote-control";
+import { getProjectsByCategory } from "../lib/project-registry";
 
 /**
  * Why each transport can or cannot work from here, straight from the gate.
@@ -71,10 +72,16 @@ function TransportFacts() {
   );
 }
 
-export default function IotRemote() {
-  const [slug, setSlug] = useState<string>(PROJECT_CATEGORIES[0]!.slug);
+export default function IotRemote({
+  categories = PROJECT_CATEGORIES,
+}: {
+  /** DB-first category list from the server page; static list is the fallback. */
+  categories?: ProjectCategory[];
+}) {
+  const [slug, setSlug] = useState<string>(categories[0]!.slug);
 
-  const category = PROJECT_CATEGORIES.find((c) => c.slug === slug) ?? PROJECT_CATEGORIES[0]!;
+  const category = categories.find((c) => c.slug === slug) ?? categories[0]!;
+  const categoryProjects = getProjectsByCategory(category.slug);
 
   return (
     <section className="mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8">
@@ -92,7 +99,7 @@ export default function IotRemote() {
 
       {/* Category selector */}
       <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Project category">
-        {PROJECT_CATEGORIES.map((c) => {
+        {categories.map((c) => {
           const active = c.slug === slug;
           return (
             <button
@@ -134,6 +141,36 @@ export default function IotRemote() {
           </div>
         </section>
       )}
+
+      {/* Projects in this category — built and coming-soon stubs (no duplicates) */}
+      <section className="mt-6" aria-labelledby="category-projects-heading">
+        <h2 id="category-projects-heading" className="font-display text-lg font-bold text-ink">
+          {category.name} projects
+        </h2>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          {categoryProjects.map((p) => (
+            <li key={p.id} className="rounded-xl border border-line bg-white p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-sm font-bold text-ink">{p.name}</p>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide ${
+                    p.status === "built"
+                      ? "bg-emerald-50 text-emerald-700"
+                      : "bg-amber-50 text-amber-800"
+                  }`}
+                >
+                  {p.status === "built" ? "Built" : "Coming soon"}
+                </span>
+              </div>
+              <p className="mt-1.5 text-xs leading-5 text-muted">{p.summary}</p>
+              <p className="mt-2 text-[11px] leading-5 text-slate-500">
+                <span className="font-bold text-slate-600">Materials:</span>{" "}
+                {p.materials.join(" · ")}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Category overview below the whole remote window — stays on page */}
       <CategoryOverviewCard key={`overview-${category.slug}`} category={category} />

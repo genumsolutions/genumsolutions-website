@@ -2,18 +2,9 @@
 // robo-car-catalog tests — the protocol contract, and the guard against
 // the website and the app disagreeing about a mode's NAME.
 //
-// The drift this file exists to prevent (found 2026-10-01): the website's
-// bundled catalogue spelled mode names with a middle dot
-// ("Bluetooth · 2WD + Servo (1M)") while the database and the app used an
-// em dash ("Bluetooth — 2WD + Servo (1M)"). Both paths render from the same
-// nine modes, so one user saw one name online and a different one offline,
-// and an owner reading a bug report could not tell which they had.
-//
-// Separately, six of the nine modes have no firmware. Before `isPlanned`
-// existed, a deck offered them as drivable: the user picked one, nothing
-// happened, and the car looked broken. These tests pin the flag to the same
-// six ids the database records, so the offline fallback cannot quietly claim
-// a mode is ready when the firmware table says otherwise.
+// 2026-12-27 (R1.1): the website catalogue now matches the 7 active modes
+// (owner ruling 2026-12-25: ESP_CLI / ESP_SER retired; kept as DB history
+// only). Four of the seven modes are planned (no firmware yet).
 // =====================================================================
 import { describe, expect, it } from "vitest";
 import {
@@ -24,15 +15,8 @@ import {
   nextDeviceMode,
 } from "../lib/robo-car-catalog";
 
-/** Mirrors public.robo_car_modes_flags (migration 20261001130000). */
-const DB_PLANNED = new Set([
-  "obstacle-us",
-  "obstacle-ir",
-  "website-client",
-  "website-server",
-  "path-follow",
-  "rf-manual",
-]);
+/** Mirrors public.robo_car_modes_flags for the 7 active modes. */
+const DB_PLANNED = new Set(["obstacle-us", "obstacle-ir", "path-follow", "rf-manual"]);
 /** The three modes with real firmware behind them. */
 const DB_LIVE = new Set(["4wd4m", "2wd1m", "self-balancing"]);
 
@@ -45,15 +29,13 @@ describe("mode names are app-compatible", () => {
   });
 
   it("matches the database names exactly", () => {
-    // Verbatim from the live robo_car_modes table.
+    // Verbatim from the live robo_car_modes table (7 active modes).
     const dbNames: Record<string, string> = {
       "4wd4m": "4WD4M",
       "2wd1m": "Bluetooth \u2014 2WD + Servo (1M)",
       "self-balancing": "Self-Balancing",
       "obstacle-us": "Obstacle Avoidance \u2014 Ultrasonic",
       "obstacle-ir": "Obstacle Avoidance \u2014 IR",
-      "website-client": "Website Controlled \u2014 Client",
-      "website-server": "Website Controlled \u2014 Server",
       "path-follow": "Path Following \u2014 IR",
       "rf-manual": "Manual \u2014 RF",
     };
@@ -63,26 +45,12 @@ describe("mode names are app-compatible", () => {
   });
 
   it("matches the database car labels exactly", () => {
-    // Two rounds of drift, both found by comparing this file to the live
-    // table rather than trusting a comment:
-    //
-    //   1. migration 20261001130000 title-cased seven modes but skipped
-    //      'self-balancing', leaving the DB at "Self-balancing" while the
-    //      owner decision and the app test said "Self-Balancing". The row was
-    //      the outlier and migration 20261001150000 corrected it - the app
-    //      copy was NOT changed to match the stale row, because the app reads
-    //      this table DB-first and would have reintroduced the old label.
-    //   2. The website's bundled copy had kept the pre-migration labels
-    //      entirely ("4-wheel-drive", "Obstacle avoider"), so eight of nine
-    //      rows disagreed between the online and offline paths.
     const dbCars: Record<string, string> = {
       "4wd4m": "4-Wheel Drive",
       "2wd1m": "2-Wheel Drive",
       "self-balancing": "Self-Balancing",
       "obstacle-us": "Obstacle Avoider",
       "obstacle-ir": "Obstacle Avoider",
-      "website-client": "Website Car",
-      "website-server": "Website Car",
       "path-follow": "Line Follower",
       "rf-manual": "RF Car",
     };
@@ -93,7 +61,7 @@ describe("mode names are app-compatible", () => {
 });
 
 describe("planned modes match the database flag table", () => {
-  it("marks exactly the six modes the database marks planned", () => {
+  it("marks exactly the four active modes the database marks planned", () => {
     const bundled = new Set(ROBOCAR_MODES.filter((m) => m.isPlanned).map((m) => m.id));
     expect([...bundled].sort()).toEqual([...DB_PLANNED].sort());
   });
@@ -104,9 +72,16 @@ describe("planned modes match the database flag table", () => {
     }
   });
 
-  it("covers all nine modes between planned and live", () => {
-    expect(ROBOCAR_MODES).toHaveLength(9);
-    expect(DB_PLANNED.size + DB_LIVE.size).toBe(9);
+  it("covers all seven modes between planned and live", () => {
+    expect(ROBOCAR_MODES).toHaveLength(7);
+    expect(DB_PLANNED.size + DB_LIVE.size).toBe(7);
+  });
+
+  it("does not list the retired website modes", () => {
+    for (const m of ROBOCAR_MODES) {
+      expect(m.token, `${m.id} is retired`).not.toBe("ESP_CLI");
+      expect(m.token, `${m.id} is retired`).not.toBe("ESP_SER");
+    }
   });
 
   it("still gives a planned mode a real blurb and controls", () => {
@@ -122,17 +97,15 @@ describe("planned modes match the database flag table", () => {
 describe("protocol tokens are unchanged", () => {
   it("keeps the wire token for every mode", () => {
     // These are what the firmware matches on. Renaming a display name must
-    // never touch these. The nine tokens are exactly MODE_CMDS[]:
-    //   4WD4M, ESP_SER, PATH, OBS_US, OBS_IR, MAN, AUTO, ESP_CLI, 2WD1M
+    // never touch these. The seven tokens are MODE_CMDS[] minus the retired
+    // ESP_SER / ESP_CLI: 4WD4M, PATH, OBS_US, OBS_IR, MAN, AUTO, 2WD1M.
     const tokens: Record<string, string> = {
       "4wd4m": "4WD4M",
-      "website-server": "ESP_SER",
       "path-follow": "PATH",
       "obstacle-us": "OBS_US",
       "obstacle-ir": "OBS_IR",
       "rf-manual": "MAN",
       "self-balancing": "AUTO",
-      "website-client": "ESP_CLI",
       "2wd1m": "2WD1M",
     };
     for (const m of ROBOCAR_MODES) {
@@ -142,26 +115,24 @@ describe("protocol tokens are unchanged", () => {
 
   it("has a unique token per mode", () => {
     const t = ROBOCAR_MODES.map((m) => m.token);
-    expect(new Set(t).size).toBe(9);
+    expect(new Set(t).size).toBe(7);
   });
 
-  it("has unique device indices across the nine modes", () => {
+  it("has unique device indices across the seven modes", () => {
     const idx = ROBOCAR_MODES.map((m) => m.deviceIndex);
-    expect(new Set(idx).size).toBe(9);
+    expect(new Set(idx).size).toBe(7);
   });
 
-  it("steps the cycle in the firmware's MODE_CMDS[] order", () => {
+  it("steps the cycle in the 7-mode firmware MODE_CMDS[] order", () => {
     // The physical mode button cycles this order, so "Next mode" must match
     // it or the app and the car disagree about which mode comes next.
     expect(DEVICE_MODE_ORDER.map((m) => m.token)).toEqual([
       "4WD4M",
-      "ESP_SER",
       "PATH",
       "OBS_US",
       "OBS_IR",
       "MAN",
       "AUTO",
-      "ESP_CLI",
       "2WD1M",
     ]);
   });

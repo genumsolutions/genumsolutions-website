@@ -18,8 +18,10 @@ export type ControlCapability =
   | "start-stop" // autonomous run/stop
   | "relay" // on/off relay/switch outputs
   | "sensor" // live sensor readout
-  | "weblink" // client/server ESP link
-  | "slider"; // arbitrary 0..n control (e.g. speed/threshold)
+  | "weblink" // legacy ESP link label
+  | "slider" // arbitrary 0..n control (e.g. speed/threshold)
+  | "gimbal" // camera gimbal pan/tilt
+  | "altitude"; // throttle / altitude hold
 
 export type ProjectCategory = {
   slug: string;
@@ -31,6 +33,8 @@ export type ProjectCategory = {
   capabilities: ControlCapability[];
   /** For directional/servo/pid categories, the robo-car mode id to drive. */
   carType?: string;
+  /** Which deck screen this category opens. Default "drive". */
+  deckType?: "drive" | "relay" | "flight" | "monitor" | "remote";
 };
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
@@ -43,6 +47,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
     hardware: ["ESP32", "BO / brushed motors", "Servo", "MPU6050", "HC-SR04 / IR"],
     capabilities: ["directional", "servo", "pid", "start-stop", "weblink", "slider"],
     carType: "4wd4m",
+    deckType: "drive",
   },
   {
     slug: "home-automation",
@@ -53,6 +58,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
       "Control lights, fans, relays, and sensors using ESP32/ESP8266 - toggle outputs and read temperature, humidity, and motion locally or over the network.",
     hardware: ["ESP32 / ESP8266", "Relay modules", "DHT / BME sensors", "IR & motion detect"],
     capabilities: ["relay", "sensor", "slider"],
+    deckType: "relay",
   },
   {
     slug: "smart-farm",
@@ -62,6 +68,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
       "Automate irrigation and soil monitoring - toggle pumps and solenoids, and read soil moisture and ambient sensors from one dashboard.",
     hardware: ["ESP32", "Soil moisture sensors", "Water pumps / solenoids", "Relays & PSUs"],
     capabilities: ["relay", "sensor", "slider"],
+    deckType: "relay",
   },
   {
     slug: "smart-city",
@@ -80,7 +87,9 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
     description:
       "Flight-controller setup, motor/ESC integration, and telemetry links to the ground station.",
     hardware: ["ESP32 / STM32", "Flight cameras", "ESC + brushless motors", "GPS & IMU"],
-    capabilities: ["sensor", "slider"],
+    capabilities: ["sensor", "slider", "gimbal", "altitude"],
+    carType: "drone",
+    deckType: "flight",
   },
   // U-47 (owner, 2026-09-27): the two single-project categories join the
   // Control Panel so every category has a remote window (mirrors the app).
@@ -92,6 +101,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
       "Ultrasonic lid control, fill-level telemetry, and compactor switching - toggle outputs and read the bin's sensors.",
     hardware: ["ESP32", "Ultrasonic sensor", "Servo lid", "Relay compactor"],
     capabilities: ["relay", "sensor", "slider"],
+    deckType: "relay",
   },
   {
     slug: "remote-controller",
@@ -101,6 +111,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
       "Battery and signal readouts, output channels, and throttle/steer curves for the hand-held unit.",
     hardware: ["ESP32", "NRF24L01", "Joystick module"],
     capabilities: ["relay", "sensor", "slider"],
+    deckType: "remote",
   },
 ];
 
@@ -118,6 +129,8 @@ export const CAPABILITY_NOTES: Record<ControlCapability, string> = {
   sensor: "Read live sensor values from the device",
   weblink: "Link a client/server ESP connection over WiFi",
   slider: "Adjust an arbitrary 0..n value (speed, threshold, brightness)",
+  gimbal: "Pan and tilt the camera gimbal",
+  altitude: "Hold or set altitude / throttle",
 };
 
 /** Bullet list describing what you can build for a category (tagline first). */

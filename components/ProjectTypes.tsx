@@ -31,6 +31,11 @@ export default function ProjectTypes() {
             <li key={type.id} className="min-w-0 border-t border-line pt-2">
               <span className="block break-words text-sm font-bold leading-snug text-ink">
                 {type.name}
+                {type.status === "coming-soon" ? (
+                  <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-amber-800">
+                    Coming soon
+                  </span>
+                ) : null}
               </span>
               <span className="mt-0.5 block break-words text-[11px] font-medium leading-5 text-muted">
                 {type.modes.length > 0 ? type.modes.join(" · ") : type.sourceFolder}

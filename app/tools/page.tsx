@@ -7,6 +7,7 @@ import RoboticsFleet from "../../components/RoboticsFleet";
 import OpenTools from "../../components/OpenTools";
 import { getManagedProducts } from "../../lib/content-store";
 import { applyScope } from "../../lib/catalog";
+import { getProjectCatalog } from "../../lib/project-categories-store";
 
 export const metadata: Metadata = {
   title: "Control Panel",
@@ -30,11 +31,14 @@ export default async function ToolsPage() {
     )
     .catch(() => []);
 
+  // DB-first category list (deck_type, names, capabilities); static fallback.
+  const categories = await getProjectCatalog();
+
   return (
     <PageShell>
       {/* U-47 (owner): the page IS the Control Panel — one heading, no
           doubled "Tools" intro above the panel's own title. */}
-      <IotRemote />
+      <IotRemote categories={categories} />
 
       {/* Garage - the signed-in user's own devices, named by them. Needs no
           live link, so it stays useful while remote control is paused (unlike

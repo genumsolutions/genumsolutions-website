@@ -6,6 +6,7 @@ import type { Product } from "../lib/catalog";
 import { paginate, PAGE_SIZE } from "../lib/catalog";
 import { useCart } from "./cart-provider";
 import ProductCard from "./ProductCard";
+import { comingSoonProjects, normalizeProjectCategory } from "../lib/project-registry";
 
 export type ProjectCategoryEntry = {
   id: string;
@@ -57,11 +58,7 @@ export default function ProjectsCatalog({
     return allProjects.filter((p) => {
       if (inStockOnly && (p.stock ?? 0) <= 0) return false;
       if (category !== "All") {
-        const selected = category.trim().toLowerCase();
-        const pc = String(p.project_category ?? "")
-          .trim()
-          .toLowerCase();
-        if (pc !== selected) return false;
+        if (normalizeProjectCategory(p.project_category) !== category) return false;
       }
       if (!needle) return true;
       return `${p.name ?? ""} ${p.note ?? ""} ${p.description ?? ""}`
@@ -72,13 +69,24 @@ export default function ProjectsCatalog({
 
   const { items, totalPages, hasMore } = useMemo(() => paginate(filtered, page), [filtered, page]);
 
+  // Coming-soon stub projects (canonical registry) for the selected filter.
+  const stubProjects = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return comingSoonProjects().filter((p) => {
+      if (category !== "All" && p.category !== category) return false;
+      if (!needle) return true;
+      return `${p.name} ${p.summary}`.toLowerCase().includes(needle);
+    });
+  }, [category, query]);
+
   const categoryOptions = useMemo(() => {
-    // project_category stores the category NAME ("Robo Car", "Smart
-    // Dustbin", …) — match on name, the store's rows carry the same names.
-    const present = new Set(allProjects.map((p) => p.project_category).filter(Boolean));
+    // project_category may store a slug or a display name — normalize both.
+    const present = new Set(
+      allProjects.map((p) => normalizeProjectCategory(p.project_category)).filter(Boolean)
+    );
     return categories.map((c) => ({
       ...c,
-      comingSoon: !present.has(c.name) && c.productCount === 0,
+      comingSoon: !present.has(c.id) && c.productCount === 0,
     }));
   }, [categories, allProjects]);
 
@@ -97,6 +105,7 @@ export default function ProjectsCatalog({
         </div>
         <p className="text-sm font-bold text-muted" aria-live="polite">
           {filtered.length} listing{filtered.length === 1 ? "" : "s"}
+          {stubProjects.length > 0 ? ` · ${stubProjects.length} coming soon` : ""}
         </p>
       </div>
 
@@ -135,12 +144,13 @@ export default function ProjectsCatalog({
             >
               <option value="All">All categories</option>
               {categoryOptions.map((item) => (
-                <option key={item.id} value={item.name}>
+                <option key={item.id} value={item.id}>
                   {item.name} (
                   {
                     allProjects.filter(
                       (p) =>
-                        p.project_category === item.name && (!inStockOnly || (p.stock ?? 0) > 0)
+                        normalizeProjectCategory(p.project_category) === item.id &&
+                        (!inStockOnly || (p.stock ?? 0) > 0)
                     ).length
                   }
                   ){item.comingSoon ? " — coming soon" : ""}
@@ -169,9 +179,31 @@ export default function ProjectsCatalog({
         {items.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
-        {filtered.length === 0 && (
+        {stubProjects.map((stub) => (
+          <article
+            key={stub.id}
+            className="flex flex-col rounded-2xl border border-dashed border-line bg-mist p-4"
+            aria-label={`${stub.name} — coming soon`}
+          >
+            <span className="self-start rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-amber-800">
+              Coming soon
+            </span>
+            <h3 className="mt-2 text-sm font-bold leading-snug text-ink">{stub.name}</h3>
+            <p className="mt-1.5 flex-1 text-xs leading-5 text-muted">{stub.summary}</p>
+            <p className="mt-2 text-[11px] leading-5 text-slate-500">
+              <span className="font-bold text-slate-600">Materials:</span>{" "}
+              {stub.materials.join(" · ")}
+            </p>
+          </article>
+        ))}
+        {filtered.length === 0 && stubProjects.length === 0 && (
           <p className="col-span-full py-8 text-center text-sm text-slate-500">
             No projects found matching your filters.
+          </p>
+        )}
+        {filtered.length === 0 && stubProjects.length > 0 && (
+          <p className="col-span-full text-center text-xs text-muted">
+            No ready packages here yet — the projects above are planned.
           </p>
         )}
       </div>
