@@ -163,6 +163,7 @@ create table if not exists public.products (
   import_meta jsonb not null default '{}'::jsonb,
   sort_order integer not null default 1000,
   created_at timestamptz not null default now(),
+  status text not null default 'active',
   updated_at timestamptz not null default now()
 );
 alter table public.products add column if not exists gallery text[] not null default '{}';
@@ -185,38 +186,6 @@ alter table public.products add column if not exists maintenance_notes text not 
 alter table public.products add column if not exists project_category text;
 create index if not exists products_category_idx on public.products(category);
 create index if not exists products_project_category_idx on public.products(project_category);
-
--- ===== PROJECT CATEGORY ROWS (owner decision 2026-09-25, U-36) =====
--- Remote Controller and Smart Dustbin are the two single-item project
--- categories alongside Robo Car. Inserted here so the website's
--- project_categories store can read all 7 categories from the DB.
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('remote-controller', 'Remote Controller', 'radio', null,
-  '[{"name":"ESP32","role":"controller"},{"name":"NRF24L01","role":"radio"},{"name":"Joystick module","role":"input"}]',
-  '["relay","sensor","slider"]',
-  '{"relay":"Channel switch","sensor":"Battery & signal readout","slider":"Throttle / steer curve"}',
-  '{"relay":"Toggle output channels","sensor":"Read battery voltage and RSSI","slider":"Adjust throttle curve or steering trim"}',
-  '[]',
-  6)
-on conflict (id) do update set
-  name = excluded.name, icon = excluded.icon, car_type = excluded.car_type,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  car_mode_ids = excluded.car_mode_ids, sort_order = excluded.sort_order, updated_at = now();
-
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('smart-dustbin', 'Smart Dustbin', 'broom', null,
-  '[{"name":"ESP32","role":"controller"},{"name":"Ultrasonic sensor","role":"debris detection"},{"name":"Servo","role":"lid actuator"},{"name":"Relay","role":"compactor switch"}]',
-  '["relay","sensor","slider"]',
-  '{"relay":"Compactor motor","sensor":"Debris level","slider":"Emptying schedule"}',
-  '{"relay":"Drive the compactor motor on/off","sensor":"Report bin fill level","slider":"Set the auto-empty interval"}',
-  '[]',
-  7)
-on conflict (id) do update set
-  name = excluded.name, icon = excluded.icon, car_type = excluded.car_type,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  car_mode_ids = excluded.car_mode_ids, sort_order = excluded.sort_order, updated_at = now();
 
 -- ===== SITE CONTENT (single row) =====
 create table if not exists public.site_content (
@@ -701,11 +670,16 @@ create table if not exists public.journal_posts (
   tag text not null default '',
   title text not null,
   text text not null,
+  body text,
   active boolean not null default true,
   sort_order integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Journal article body (migration 20261210000000_journal_body.sql).
+alter table public.journal_posts
+  add column if not exists body text;
 
 alter table public.journal_posts enable row level security;
 
@@ -916,76 +890,74 @@ drop policy if exists "admin delete project_categories" on public.project_catego
 create policy "admin delete project_categories" on public.project_categories
   for delete using (public.is_admin());
 
--- Seed the 5 controller categories (idempotent)
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('robocar', 'Robo Car', 'cpu', '4wd4m',
+-- ===== PROJECT CATEGORIES: the 7 canonical rows (single seed, 2026-12-27) =====
+-- One seed block only. It mirrors the website + app catalogs:
+-- robocar, home-automation, smart-farm, smart-city, drones, smart-dustbin,
+-- remote-controller. deck_type selects the control deck screen.
+-- Legacy duplicate / extra slug rows are removed first (idempotent).
+delete from public.project_categories
+  where id in ('aerial-drones', 'smart-home', 'drone', 'iot', 'robotic-arm');
+
+insert into public.project_categories
+  (id, name, icon, car_type, deck_type, hardware, capabilities,
+   capability_labels, capability_notes, car_mode_ids, sort_order) values
+('robocar', 'Robo Car', 'cpu', '4wd4m', 'drive',
   '[{"name":"ESP32","role":"controller"},{"name":"L298N","role":"motor driver"},{"name":"BO motors","role":"drive"},{"name":"MPU6050","role":"IMU (self-balance)"}]',
   '["directional","servo","pid","start-stop","weblink","slider"]',
   '{"directional":"Directional drive","servo":"Servo steering","pid":"PID self-balance","start-stop":"Start/stop control","weblink":"Web link control","slider":"Speed slider"}',
   '{"directional":"Move forward/backward/left/right with speed control","servo":"Control steering servo angle (0-180)","pid":"Self-balancing with Kp/Ki/Kd tuning","start-stop":"Start and stop motors remotely","weblink":"Control via web browser over WiFi","slider":"Adjust speed with slider control"}',
-  '["4wd4m","2wd1m","self-balancing","obstacle-us","obstacle-ir","path-follow","rf-manual","website-client","website-server"]',
-  1)
-on conflict (id) do update set
-  name = excluded.name, icon = excluded.icon, car_type = excluded.car_type,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  car_mode_ids = excluded.car_mode_ids, sort_order = excluded.sort_order, updated_at = now();
-
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('home-automation', 'Home Automation', 'home', null,
-  '[{"name":"ESP32","role":"controller"},{"name":"Relay module","role":"switch"},{"name":"Sensors","role":"monitoring"}]',
+  '["4wd4m","2wd1m","self-balancing","obstacle-us","obstacle-ir","path-follow","rf-manual"]',
+  1),
+('home-automation', 'Smart Home', 'home', null, 'relay',
+  '[{"name":"ESP32 / ESP8266","role":"controller"},{"name":"Relay modules","role":"outputs"},{"name":"DHT / BME sensors","role":"environment"},{"name":"IR & motion","role":"detection"}]',
   '["relay","sensor","slider"]',
-  '{"relay":"Relay control","sensor":"Sensor monitoring","slider":"Dimmer slider"}',
-  '{"relay":"Switch devices on/off remotely","sensor":"Read temperature, humidity, light levels","slider":"Adjust brightness or fan speed"}',
+  '{"relay":"Channel switch","sensor":"Live readout","slider":"Level / threshold"}',
+  '{"relay":"Toggle lights, fans, and appliance channels","sensor":"Read temperature, humidity, motion","slider":"Set dimmer or threshold levels"}',
   '[]',
-  2)
-on conflict (id) do update set
-  name = excluded.name, icon = excluded.icon, car_type = excluded.car_type,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  car_mode_ids = excluded.car_mode_ids, sort_order = excluded.sort_order, updated_at = now();
-
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('smart-farm', 'Smart Farm', 'leaf', null,
-  '[{"name":"ESP32","role":"controller"},{"name":"Soil moisture sensor","role":"monitoring"},{"name":"Water pump","role":"actuator"},{"name":"Relay","role":"switch"}]',
+  2),
+('smart-farm', 'Smart Farm', 'activity', null, 'relay',
+  '[{"name":"ESP32","role":"controller"},{"name":"Soil moisture","role":"sensor"},{"name":"Water pump / solenoid","role":"actuator"},{"name":"Relay","role":"power"}]',
   '["relay","sensor","slider"]',
-  '{"relay":"Pump control","sensor":"Soil monitoring","slider":"Threshold adjust"}',
-  '{"relay":"Turn water pump on/off","sensor":"Read soil moisture and temperature","slider":"Adjust irrigation thresholds"}',
+  '{"relay":"Pump / valve switch","sensor":"Soil & weather readout","slider":"Watering threshold"}',
+  '{"relay":"Drive pumps and solenoid valves","sensor":"Read soil moisture and weather","slider":"Set the auto-watering threshold"}',
   '[]',
-  3)
-on conflict (id) do update set
-  name = excluded.name, icon = excluded.icon, car_type = excluded.car_type,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  car_mode_ids = excluded.car_mode_ids, sort_order = excluded.sort_order, updated_at = now();
-
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('smart-city', 'Smart City', 'building', null,
-  '[{"name":"ESP32","role":"controller"},{"name":"Traffic lights","role":"display"},{"name":"Sensors","role":"monitoring"},{"name":"Relay","role":"switch"}]',
+  3),
+('smart-city', 'Smart City', 'map-pin', null, 'drive',
+  '[{"name":"ESP32","role":"controller"},{"name":"Sensors","role":"street telemetry"},{"name":"Relay","role":"streetlights"}]',
   '["relay","sensor","slider"]',
-  '{"relay":"Light control","sensor":"Traffic monitoring","slider":"Timer adjust"}',
-  '{"relay":"Control street lights and signals","sensor":"Monitor traffic and air quality","slider":"Adjust timing and thresholds"}',
+  '{"relay":"Streetlight / signal switch","sensor":"City telemetry","slider":"Light / timing level"}',
+  '{"relay":"Toggle streetlights and signals","sensor":"Read city sensor telemetry","slider":"Set lighting or timing levels"}',
   '[]',
-  4)
-on conflict (id) do update set
-  name = excluded.name, icon = excluded.icon, car_type = excluded.car_type,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  car_mode_ids = excluded.car_mode_ids, sort_order = excluded.sort_order, updated_at = now();
-
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('drones', 'Drones & Aerial', 'wind', 'drone',
-  '[{"name":"ESP32","role":"controller"},{"name":"Brushless motors","role":"propulsion"},{"name":"ESC","role":"speed control"},{"name":"MPU6050","role":"IMU"},{"name":"GPS","role":"navigation"}]',
+  4),
+('drones', 'Aerial Drones', 'navigation', 'drone', 'flight',
+  '[{"name":"ESP32 / STM32","role":"controller"},{"name":"Flight cameras","role":"payload"},{"name":"ESC + brushless motors","role":"propulsion"},{"name":"GPS & IMU","role":"navigation"}]',
   '["sensor","slider","gimbal","altitude"]',
-  '{"sensor":"Telemetry","slider":"Throttle","gimbal":"Camera gimbal","altitude":"Altitude hold"}',
-  '{"sensor":"Read flight telemetry (altitude, battery, GPS)","slider":"Adjust throttle and yaw","gimbal":"Pan and tilt camera","altitude":"Maintain altitude automatically"}',
+  '{"sensor":"Altitude & battery","slider":"Throttle / gimbal","gimbal":"Camera gimbal","altitude":"Altitude hold"}',
+  '{"sensor":"Read altitude and battery","slider":"Throttle curve or gimbal pan/tilt","gimbal":"Pan and tilt the camera","altitude":"Hold altitude automatically"}',
   '[]',
-  5)
+  5),
+('smart-dustbin', 'Smart Dustbin', 'broom', null, 'relay',
+  '[{"name":"ESP32","role":"controller"},{"name":"Ultrasonic sensor","role":"debris detection"},{"name":"Servo","role":"lid actuator"},{"name":"Relay","role":"compactor switch"}]',
+  '["relay","sensor","slider"]',
+  '{"relay":"Compactor motor","sensor":"Debris level","slider":"Emptying schedule"}',
+  '{"relay":"Drive the compactor motor on/off","sensor":"Report bin fill level","slider":"Set the auto-empty interval"}',
+  '[]',
+  6),
+('remote-controller', 'Remote Controller', 'radio', null, 'remote',
+  '[{"name":"ESP32","role":"controller"},{"name":"NRF24L01","role":"radio"},{"name":"Joystick module","role":"input"}]',
+  '["relay","sensor","slider"]',
+  '{"relay":"Channel switch","sensor":"Battery & signal readout","slider":"Throttle / steer curve"}',
+  '{"relay":"Toggle output channels","sensor":"Read battery voltage and RSSI","slider":"Adjust throttle curve or steering trim"}',
+  '[]',
+  7)
 on conflict (id) do update set
   name = excluded.name, icon = excluded.icon, car_type = excluded.car_type,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  car_mode_ids = excluded.car_mode_ids, sort_order = excluded.sort_order, updated_at = now();
+  deck_type = excluded.deck_type, hardware = excluded.hardware,
+  capabilities = excluded.capabilities,
+  capability_labels = excluded.capability_labels,
+  capability_notes = excluded.capability_notes,
+  car_mode_ids = excluded.car_mode_ids,
+  sort_order = excluded.sort_order, updated_at = now();
 
 -- ===== CAR MODE ID ON PRODUCTS =====
 -- Replaces fragile badge-based product-to-mode resolution with a DB foreign key.
@@ -1006,9 +978,9 @@ update public.products set car_mode_id = 'rf-manual' where id = 'rf-manual-basic
 -- project_category is the project-specific classification (separate
 -- from category which keeps all 5 packages in "Robot Cars" so the
 -- /products components scope still excludes them).
-update public.products set project_category = 'Robo Car' where id in ('2wd1m-basic', '4wd4m-basic', 'self-balancing-basic');
-update public.products set project_category = 'Remote Controller' where id = 'esp32-remote';
-update public.products set project_category = 'Smart Dustbin' where id = 'smart-dustbin';
+update public.products set project_category = 'robocar' where id in ('2wd1m-basic', '4wd4m-basic', 'self-balancing-basic');
+update public.products set project_category = 'remote-controller' where id = 'esp32-remote';
+update public.products set project_category = 'smart-dustbin' where id = 'smart-dustbin';
 
 -- ===== PROJECT ROWS RESTORE (owner decision 2026-09-24, P4) =====
 -- The U-13 inventory rewrite dropped all 'Project package' rows. Re-add ONLY
@@ -1740,68 +1712,13 @@ update public.products set category = 'Motors & Motion'
     and category = 'Controllers & Boards';
 
 -- Smart Dustbin was the only project row without its project_category.
-update public.products set project_category = 'Smart Dustbin'
+update public.products set project_category = 'smart-dustbin'
   where id = 'smart-dustbin'
     and product_type = 'Project package'
     and (project_category is null or project_category = '');
 
--- The SIX canonical project categories (owner names, verbatim intent).
--- 'Smart Home' is the renamed Home Automation (slug stays 'home-automation'
--- so remote/control-panel routing and stored references keep working).
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('home-automation', 'Smart Home', 'home', null,
-  '[{"name":"ESP32 / ESP8266","role":"controller"},{"name":"Relay modules","role":"outputs"},{"name":"DHT / BME sensors","role":"environment"},{"name":"IR & motion","role":"detection"}]',
-  '["relay","sensor","slider"]',
-  '{"relay":"Channel switch","sensor":"Live readout","slider":"Level / threshold"}',
-  '{"relay":"Toggle lights, fans, and appliance channels","sensor":"Read temperature, humidity, motion","slider":"Set dimmer or threshold levels"}',
-  '[]',
-  2)
-on conflict (id) do update set
-  name = excluded.name, icon = excluded.icon,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  sort_order = excluded.sort_order, updated_at = now();
+-- Category rows are seeded once in the PROJECT CATEGORIES block above.
 
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('smart-farm', 'Smart Farm', 'activity', null,
-  '[{"name":"ESP32","role":"controller"},{"name":"Soil moisture","role":"sensor"},{"name":"Water pump / solenoid","role":"actuator"},{"name":"Relay","role":"power"}]',
-  '["relay","sensor","slider"]',
-  '{"relay":"Pump / valve switch","sensor":"Soil & weather readout","slider":"Watering threshold"}',
-  '{"relay":"Drive pumps and solenoid valves","sensor":"Read soil moisture and weather","slider":"Set the auto-watering threshold"}',
-  '[]',
-  3)
-on conflict (id) do update set
-  name = excluded.name, icon = excluded.icon,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  sort_order = excluded.sort_order, updated_at = now();
-
-insert into public.project_categories (id, name, icon, car_type, hardware, capabilities, capability_labels, capability_notes, car_mode_ids, sort_order) values
-('smart-city', 'Smart City', 'map-pin', null,
-  '[{"name":"ESP32","role":"controller"},{"name":"Sensors","role":"street telemetry"},{"name":"Relay","role":"streetlights"}]',
-  '["relay","sensor","slider"]',
-  '{"relay":"Streetlight / signal switch","sensor":"City telemetry","slider":"Light / timing level"}',
-  '{"relay":"Toggle streetlights and signals","sensor":"Read city sensor telemetry","slider":"Set lighting or timing levels"}',
-  '[]',
-  4)
-on conflict (id) do update set
-  name = excluded.name, icon = excluded.icon,
-  hardware = excluded.hardware, capabilities = excluded.capabilities,
-  capability_labels = excluded.capability_labels, capability_notes = excluded.capability_notes,
-  sort_order = excluded.sort_order, updated_at = now();
-
--- Drones: the 'drones' category row already exists (established slug used
--- by remote/control-panel routing); rename it to the owner's wording.
--- (An 'aerial-drones' duplicate briefly existed from the first apply of
--- this round — delete it idempotently; 'drones' is the canonical slug.)
-delete from public.project_categories where id = 'aerial-drones';
-update public.project_categories set name = 'Aerial Drones', icon = 'navigation',
-  hardware = '[{"name":"Flight controller","role":"stabilization"},{"name":"Brushless motors","role":"lift"},{"name":"ESC","role":"motor drive"},{"name":"Camera / gimbal","role":"payload"}]'::jsonb,
-  capabilities = '["relay","sensor","slider"]'::jsonb,
-  capability_labels = '{"relay":"Aux channel (lights / drop)","sensor":"Altitude & battery","slider":"Throttle / gimbal"}'::jsonb,
-  capability_notes = '{"relay":"Toggle aux channels (LED, payload drop)","sensor":"Read altitude and battery","slider":"Throttle curve or gimbal pan/tilt"}'::jsonb,
-  sort_order = 6, updated_at = now()
-  where id = 'drones';
 
 -- ===== U-47: USER COLLECTION (owner: per-user saved cards across products,
 -- projects, and services; shown on the user profile) =====
@@ -3227,3 +3144,106 @@ alter table public.print_quote_requests
       'printing', 'ready', 'completed', 'rejected', 'cancelled'
     )
   );
+
+-- =====================================================================
+-- PHASE 2 ADDITIVE EXTENSIONS (2026-12-25)
+-- Added per owner rulings: preserve live table names, extend only.
+-- No tables dropped or renamed.
+-- =====================================================================
+
+-- 1. products: add `status` for upcoming/active/retired projects (blueprint)
+alter table public.products add column if not exists status text not null default 'active';
+do $$
+begin
+  if not exists (
+    select 1 from pg_constraint where conname = 'products_status_check'
+  ) then
+    alter table public.products
+      add constraint products_status_check
+      check (status in ('active','upcoming','retired'));
+  end if;
+end $$;
+
+-- 2. control_profiles: per-user control panel settings (blueprint)
+create table if not exists public.control_profiles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  profile_key text not null default '',
+  settings jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (user_id, profile_key)
+);
+create index if not exists control_profiles_user_idx on public.control_profiles (user_id);
+alter table public.control_profiles enable row level security;
+drop policy if exists "control_profiles_select_own" on public.control_profiles;
+create policy "control_profiles_select_own" on public.control_profiles
+  for select using (auth.uid() = user_id or public.is_staff());
+drop policy if exists "control_profiles_insert_own" on public.control_profiles;
+create policy "control_profiles_insert_own" on public.control_profiles
+  for insert with check (auth.uid() = user_id);
+drop policy if exists "control_profiles_update_own" on public.control_profiles;
+create policy "control_profiles_update_own" on public.control_profiles
+  for update using (auth.uid() = user_id or public.is_staff());
+drop policy if exists "control_profiles_delete_own" on public.control_profiles;
+create policy "control_profiles_delete_own" on public.control_profiles
+  for delete using (auth.uid() = user_id or public.is_admin());
+
+-- 3. device_logs: boot/telemetry/health logs (blueprint)
+create table if not exists public.device_logs (
+  id uuid primary key default gen_random_uuid(),
+  device_id uuid references public.devices(id) on delete set null,
+  user_id uuid references auth.users(id) on delete set null,
+  level text not null default 'info' check (level in ('info','warn','error')),
+  message text not null default '',
+  detail jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+create index if not exists device_logs_device_idx on public.device_logs (device_id, created_at desc);
+create index if not exists device_logs_user_idx on public.device_logs (user_id, created_at desc);
+alter table public.device_logs enable row level security;
+drop policy if exists "device_logs_insert" on public.device_logs;
+create policy "device_logs_insert" on public.device_logs
+  for insert with check (true);
+drop policy if exists "device_logs_read" on public.device_logs;
+create policy "device_logs_read" on public.device_logs
+  for select using (auth.uid() = user_id or public.is_staff());
+
+-- 4. admin_overrides: admin override records (blueprint)
+create table if not exists public.admin_overrides (
+  id uuid primary key default gen_random_uuid(),
+  admin_user_id uuid references auth.users(id) on delete set null,
+  target_table text not null default '',
+  target_id text not null default '',
+  override_json jsonb not null default '{}'::jsonb,
+  reason text not null default '',
+  created_at timestamptz not null default now()
+);
+create index if not exists admin_overrides_target_idx on public.admin_overrides (target_table, target_id);
+alter table public.admin_overrides enable row level security;
+drop policy if exists "admin_overrides_read" on public.admin_overrides;
+create policy "admin_overrides_read" on public.admin_overrides
+  for select using (public.is_staff());
+drop policy if exists "admin_overrides_write" on public.admin_overrides;
+create policy "admin_overrides_write" on public.admin_overrides
+  for all using (public.is_admin());
+
+-- 5. user_preferences: per-user preferences blob (blueprint) - additive, not renaming user_settings
+create table if not exists public.user_preferences (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  preferences jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.user_preferences enable row level security;
+drop policy if exists "user_preferences_own" on public.user_preferences;
+create policy "user_preferences_own" on public.user_preferences
+  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- 6. device registry: ensure user_devices exists (already present; idempotent no-op)
+-- (no change needed; table created above in base schema)
+
+-- 7. Seed upcoming projects status in products (idempotent)
+update public.products set status = 'upcoming'
+  where product_type = 'Project package'
+    and id in ('obstacle-us-basic','obstacle-ir-basic','path-follow-basic','rf-manual-basic');
