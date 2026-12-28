@@ -99,7 +99,7 @@ export type AppInfo = {
 export const androidApp: AppInfo = {
   version: "1.0.0.0",
   versionCode: 158,
-  sizeLabel: "40.4 MB",
+  sizeLabel: "40.5 MB",
   arch: "Android · 64-bit",
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.0.apk",
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · decks: slider tiles + section label layout; setup wizard follows connection methods (ea938e8a28dc7308921851e9f87a30208784aff3)",
-  updatedAt: "2026-12-27T19:57:06.221Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (4f6c5ce33ae8)",
+  updatedAt: "2026-12-28T07:54:16.804Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · decks: slider tiles + section label layout; setup wizard follows connection methods (db043d1b512da8ef8390cb0931afb6a75e28f0da)",
-  updatedAt: "2026-12-27T19:56:18.127Z",
+    "OTA · R-27: Wi-Fi switch prompt + pixel-exact OLED mirrors (55a9da0b563c66ec8bc7d6ef4e8e9f1c70915e58)",
+  updatedAt: "2026-12-28T07:43:42.997Z",
 };
 
 /**
