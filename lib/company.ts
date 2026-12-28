@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: friendlier device names + pretty-printed profile JSON (e3eb1cfa33b20284eb901b47caf89546360ad343)",
-  updatedAt: "2026-12-28T16:28:57.040Z",
+    "OTA · feat: persist last-known telemetry snapshot on disconnect (d2e8abe8eaa944bae310e13eaabde0fa7896c46a)",
+  updatedAt: "2026-12-28T16:40:59.961Z",
 };
 
 /**
