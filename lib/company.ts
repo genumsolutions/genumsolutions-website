@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "1.0.0.0",
-  versionCode: 158,
+  version: "1.0.0.1",
+  versionCode: 159,
   sizeLabel: "40.5 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.1.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · P-13: keep both D-pads and joysticks visible in every mode; Speed editable on Telemetry tab (b2e5bab8df480e030a3a95b78a8d80994961b685)",
-  updatedAt: "2026-12-28T13:10:14.296Z",
+    "OTA · fix: move OLED mirrors to middle column on Telemetry tab (6f25f92f5ca2830bd614cbc4483a656cdbb52954)",
+  updatedAt: "2026-12-28T14:21:26.337Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "1.0.0.0",
-  versionCode: 158,
+  version: "1.0.0.1",
+  versionCode: 159,
   sizeLabel: "38.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.1.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · P-13: keep both D-pads and joysticks visible in every mode; Speed editable on Telemetry tab (9b3df447202370e625488660019903a7205b159d)",
-  updatedAt: "2026-12-28T13:10:57.854Z",
+    "OTA · fix: move OLED mirrors to middle column on Telemetry tab (8e3fb2307314bf3e1910c9e42936854366072e26)",
+  updatedAt: "2026-12-28T14:22:10.445Z",
 };
 
 /**
