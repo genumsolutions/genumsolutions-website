@@ -61,7 +61,7 @@ insert into public.project_categories
   '{"relay":"Drive pumps and solenoid valves","sensor":"Read soil moisture and weather","slider":"Set the auto-watering threshold"}',
   '[]',
   3),
-('smart-city', 'Smart City', 'map-pin', null, 'drive',
+('smart-city', 'Smart City', 'map-pin', null, 'relay',
   '[{"name":"ESP32","role":"controller"},{"name":"Sensors","role":"street telemetry"},{"name":"Relay","role":"streetlights"}]',
   '["relay","sensor","slider"]',
   '{"relay":"Streetlight / signal switch","sensor":"City telemetry","slider":"Light / timing level"}',

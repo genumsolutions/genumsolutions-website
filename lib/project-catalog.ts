@@ -78,6 +78,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
       "Street lighting, parking sensing, and air-quality monitoring prototypes - control outputs and read environment sensors.",
     hardware: ["ESP32", "Ambient air sensors", "Ultrasonic / IR", "NeoPixel / LED arrays"],
     capabilities: ["relay", "sensor", "slider"],
+    deckType: "relay",
   },
   {
     slug: "drones",
