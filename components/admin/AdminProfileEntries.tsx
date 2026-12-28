@@ -58,11 +58,15 @@ function summarizeBody(body: Record<string, unknown>): string {
   return JSON.stringify(body);
 }
 
-function dedupeRows<T extends { id: string }>(rows: T[]): T[] {
+function dedupeRows(rows: EntryRow[]): EntryRow[] {
   const seen = new Set<string>();
   return rows.filter((row) => {
     if (seen.has(row.id)) return false;
     seen.add(row.id);
+    const bucket = Math.floor(new Date(row.created_at).getTime() / 5000);
+    const key = `${row.typeName ?? ""}|${row.title ?? ""}|${row.user_id ?? ""}|${JSON.stringify(row.body ?? {})}|${bucket}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
     return true;
   });
 }
@@ -80,7 +84,6 @@ export default function AdminProfileEntries() {
 
   useEffect(() => {
     void load(1);
-     
   }, []);
 
   async function load(p: number) {

@@ -78,7 +78,6 @@ function CrashSection() {
 
   useEffect(() => {
     void load(1);
-     
   }, []);
 
   async function load(p: number) {
@@ -86,7 +85,14 @@ function CrashSection() {
     setError(null);
     try {
       const data = await fetchPage<CrashRow>("crash", p);
-      const unique = Array.from(new Map(data.entries.map((e) => [e.id, e])).values());
+      const seen = new Set<string>();
+      const unique = data.entries.filter((e) => {
+        const bucket = Math.floor(new Date(e.reported_at).getTime() / 5000);
+        const key = `${e.board_id}|${e.fw_version}|${e.reset_reason}|${e.boot_count}|${e.crash_count}|${e.has_crash}|${bucket}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
       setEntries(unique);
       setTotal(data.total);
       setPage(data.page);
@@ -211,7 +217,6 @@ function AppLogSection() {
 
   useEffect(() => {
     void load(1);
-     
   }, []);
 
   async function load(p: number) {
@@ -219,7 +224,14 @@ function AppLogSection() {
     setError(null);
     try {
       const data = await fetchPage<AppLogRow>("app", p);
-      const unique = Array.from(new Map(data.entries.map((e) => [e.id, e])).values());
+      const seen = new Set<string>();
+      const unique = data.entries.filter((e) => {
+        const bucket = Math.floor(new Date(e.created_at).getTime() / 5000);
+        const key = `${e.scope}|${e.level}|${e.message}|${JSON.stringify(e.detail)}|${bucket}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
       setEntries(unique);
       setTotal(data.total);
       setPage(data.page);

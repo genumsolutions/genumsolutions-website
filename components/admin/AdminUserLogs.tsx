@@ -46,11 +46,17 @@ function confirmDelete(logId: string): boolean {
   return window.confirm("Delete this user activity log entry? This cannot be undone.");
 }
 
-function dedupeRows<T extends { id: string }>(rows: T[]): T[] {
+function dedupeRows(rows: LogRow[]): LogRow[] {
   const seen = new Set<string>();
   return rows.filter((row) => {
-    if (seen.has(row.id)) return false;
-    seen.add(row.id);
+    const idKey = `id:${row.id}`;
+    if (seen.has(idKey)) return false;
+    seen.add(idKey);
+    // Near-duplicate burst guard: same action + entity within 5 s.
+    const bucket = Math.floor(new Date(row.created_at).getTime() / 5000);
+    const key = `${row.user_id ?? ""}|${row.action}|${row.entity_type ?? ""}|${row.entity_id ?? ""}|${JSON.stringify(row.details ?? {})}|${bucket}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
     return true;
   });
 }
@@ -67,7 +73,6 @@ export default function AdminUserLogs() {
 
   useEffect(() => {
     void load(1);
-     
   }, []);
 
   async function load(p: number) {
