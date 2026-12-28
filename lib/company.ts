@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (4f6c5ce33ae8)",
-  updatedAt: "2026-12-28T07:54:16.804Z",
+    "OTA · P-13: keep both D-pads and joysticks visible in every mode; Speed editable on Telemetry tab (b2e5bab8df480e030a3a95b78a8d80994961b685)",
+  updatedAt: "2026-12-28T13:10:14.296Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · R-27: Wi-Fi switch prompt + pixel-exact OLED mirrors (55a9da0b563c66ec8bc7d6ef4e8e9f1c70915e58)",
-  updatedAt: "2026-12-28T07:43:42.997Z",
+    "OTA · P-13: keep both D-pads and joysticks visible in every mode; Speed editable on Telemetry tab (9b3df447202370e625488660019903a7205b159d)",
+  updatedAt: "2026-12-28T13:10:57.854Z",
 };
 
 /**
