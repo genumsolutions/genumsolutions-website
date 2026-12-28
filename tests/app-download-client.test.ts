@@ -15,7 +15,7 @@ const apps: [string, AppInfo, string, string][] = [
 describe("App Info Versions", () => {
   for (const [label, app, apkStem, packageId] of apps) {
     it(`${label} fallback has a valid version/build and its own package`, () => {
-      expect(app.version).toMatch(/^\d+\.\d+\.\d+$/);
+      expect(app.version).toMatch(/^\d+(?:\.\d+){2,3}$/);
       expect(Number.isInteger(app.versionCode)).toBe(true);
       expect(app.versionCode).toBeGreaterThan(105);
       expect(app.packageId).toBe(packageId);

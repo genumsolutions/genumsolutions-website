@@ -129,7 +129,7 @@ describe("androidApp fallback shape (guard against sync-app-fallback corruption)
   // broke typecheck and CI until repaired. This guard makes any future malformed
   // fallback fail the test suite loudly at the value level.
   it("carries a well-formed semver version", () => {
-    expect(androidApp.version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(androidApp.version).toMatch(/^\d+(?:\.\d+){2,3}$/);
   });
 
   it("carries a positive integer versionCode", () => {

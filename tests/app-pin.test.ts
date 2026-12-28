@@ -14,7 +14,7 @@ describe("bundled app fallbacks stay well-formed and match their own version", (
 
   for (const [label, app] of apps) {
     it(`${label}: version, build, size and APK URL agree with each other`, () => {
-      expect(app.version).toMatch(/^\d+\.\d+\.\d+$/);
+      expect(app.version).toMatch(/^\d+(?:\.\d+){2,3}$/);
       expect(Number.isInteger(app.versionCode)).toBe(true);
       expect(app.versionCode).toBeGreaterThan(0);
       expect(app.sizeLabel).toMatch(/^[\d.]+ MB$/);

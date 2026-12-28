@@ -226,7 +226,8 @@ html[data-theme="dim"] .border-gold {
 html[data-theme="dim"] .border-emerald-200 {
   border-color: #065f46 !important;
 }
-html[data-theme="dim"] .border-amber-200 {
+html[data-theme="dim"] .border-amber-200,
+html[data-theme="dim"] .border-amber-300 {
   border-color: #92400e !important;
 }
 html[data-theme="dim"] .border-slate-500,
