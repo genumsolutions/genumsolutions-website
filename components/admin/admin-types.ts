@@ -51,7 +51,7 @@ export const TAB_HINTS: Record<Tab, string> = {
   Projects: "Bundles sold on /projects, including pre-packaged kits.",
   Content: "Services, journal posts and the home page copy.",
   Learning: "Training programs, curriculum highlights and the project catalog.",
-  Users: "Accounts, roles, messages, project profiles, activity and diagnostics.",
+  Users: "Accounts, roles, devices, profiles, activity and diagnostics.",
   Settings: "Company details, socials and contact channels.",
 };
 
