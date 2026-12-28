@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: move OLED mirrors to middle column on Telemetry tab (6f25f92f5ca2830bd614cbc4483a656cdbb52954)",
-  updatedAt: "2026-12-28T14:21:26.337Z",
+    "OTA · fix: layered User Preferences tabs; remove duplicate OLED on telemetry left (bbfb930f43db9a9598c6ef28610e44a4b8acfe90)",
+  updatedAt: "2026-12-28T14:45:37.139Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: move OLED mirrors to middle column on Telemetry tab (8e3fb2307314bf3e1910c9e42936854366072e26)",
-  updatedAt: "2026-12-28T14:22:10.445Z",
+    "OTA · fix: layered User Preferences tabs; remove duplicate OLED on telemetry left (3a798fc57d9df28a2bb26183b7e61f79c5586ba8)",
+  updatedAt: "2026-12-28T14:45:44.472Z",
 };
 
 /**
