@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: layered User Preferences tabs; remove duplicate OLED on telemetry left (bbfb930f43db9a9598c6ef28610e44a4b8acfe90)",
-  updatedAt: "2026-12-28T14:45:37.139Z",
+    "OTA · fix: friendlier device names + pretty-printed profile JSON (e3eb1cfa33b20284eb901b47caf89546360ad343)",
+  updatedAt: "2026-12-28T16:28:57.040Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: layered User Preferences tabs; remove duplicate OLED on telemetry left (3a798fc57d9df28a2bb26183b7e61f79c5586ba8)",
-  updatedAt: "2026-12-28T14:45:44.472Z",
+    "OTA · fix: OLED/telemetry layout + Control Panel cleanup (2bf00b00085a2b5a1e34eca0159b29137b5477e7)",
+  updatedAt: "2026-12-28T15:56:50.749Z",
 };
 
 /**
