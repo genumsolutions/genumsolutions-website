@@ -661,6 +661,8 @@ drop policy if exists "own user settings update" on public.user_settings;
 create policy "own user settings update" on public.user_settings for update using (user_id = auth.uid());
 drop policy if exists "own user settings delete" on public.user_settings;
 create policy "own user settings delete" on public.user_settings for delete using (user_id = auth.uid());
+drop policy if exists "admin delete user settings" on public.user_settings;
+create policy "admin delete user settings" on public.user_settings for delete to authenticated using (public.is_admin());
 
 -- ===== JOURNAL POSTS =====
 -- Public blog/journal content shown identically on the website and the
@@ -1817,6 +1819,10 @@ drop policy if exists "car_telemetry_delete_own" on public.car_telemetry;
 create policy "car_telemetry_delete_own"
   on public.car_telemetry for delete using (auth.uid() = user_id);
 
+drop policy if exists "admin delete car telemetry" on public.car_telemetry;
+create policy "admin delete car telemetry"
+  on public.car_telemetry for delete to authenticated using (public.is_admin());
+
 -- ===== CAR CONNECTION SESSIONS (2026-09-28) =====
 -- One row per car-connection session: what the car needs from the app or
 -- remote when connected, for better accessibility and performance.
@@ -1859,6 +1865,10 @@ create policy "car_connection_update_own"
 drop policy if exists "car_connection_delete_own" on public.car_connection_sessions;
 create policy "car_connection_delete_own"
   on public.car_connection_sessions for delete using (auth.uid() = user_id);
+
+drop policy if exists "admin delete car connection sessions" on public.car_connection_sessions;
+create policy "admin delete car connection sessions"
+  on public.car_connection_sessions for delete to authenticated using (public.is_admin());
 
 -- ===== U-47v2 (2026-09-27): PER-USER HABITS / BEHAVIOR STORE =====
 -- Owner: "make a proper database of each user for better control of data
@@ -3210,6 +3220,9 @@ create policy "device_logs_insert" on public.device_logs
 drop policy if exists "device_logs_read" on public.device_logs;
 create policy "device_logs_read" on public.device_logs
   for select using (auth.uid() = user_id or public.is_staff());
+drop policy if exists "admin delete device logs" on public.device_logs;
+create policy "admin delete device logs" on public.device_logs
+  for delete to authenticated using (public.is_admin());
 
 -- 4. admin_overrides: admin override records (blueprint)
 create table if not exists public.admin_overrides (
@@ -3241,6 +3254,9 @@ alter table public.user_preferences enable row level security;
 drop policy if exists "user_preferences_own" on public.user_preferences;
 create policy "user_preferences_own" on public.user_preferences
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists "admin delete user preferences" on public.user_preferences;
+create policy "admin delete user preferences" on public.user_preferences
+  for delete to authenticated using (public.is_admin());
 
 -- 6. device registry: ensure user_devices exists (already present; idempotent no-op)
 -- (no change needed; table created above in base schema)
