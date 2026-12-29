@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · feat: persist last-known telemetry snapshot on disconnect (d2e8abe8eaa944bae310e13eaabde0fa7896c46a)",
-  updatedAt: "2026-12-28T16:40:59.961Z",
+    "OTA · feat: reorder User Preferences tabs to Devices, Robot Profiles, Activity, Logs; add Activity tab (10f88bab1e33a58964a2f1c3c099bdedd83c9f18)",
+  updatedAt: "2026-12-28T20:13:18.749Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · projects: add OLED Light Controller and Ninja / Cart Bots stubs + client log dedupe (239ad9871723648098d0a2cd8f7f5380fffb1f57)",
-  updatedAt: "2026-12-27T19:20:35.906Z",
+    "OTA · sync: merge logs sub-sub-tabs; align admin label (c1e725f5ac725a51722359f3d2ac7749f84516ed)",
+  updatedAt: "2026-12-28T17:23:28.333Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: OLED/telemetry layout + Control Panel cleanup (2bf00b00085a2b5a1e34eca0159b29137b5477e7)",
-  updatedAt: "2026-12-28T15:56:50.749Z",
+    "OTA · feat: car naming — auto-prompt on first connect, friendly name fallback, persist friendly_name_set_by_user flag (c0ccdd40da9ae90025f54b21f2b192c888e350b7)",
+  updatedAt: "2026-12-28T20:07:20.747Z",
 };
 
 /**
