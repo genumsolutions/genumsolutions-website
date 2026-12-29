@@ -458,7 +458,7 @@ export default function AdminProducts({
                 + Add product
               </button>
             </div>
-            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <div className="mt-3 space-y-2">
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -466,30 +466,32 @@ export default function AdminProducts({
                 aria-label="Search products"
                 className={`w-full ${inputClass}`}
               />
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                aria-label="Category filter"
-                className={`w-full sm:w-48 ${inputClass}`}
-              >
-                <option value="All">All categories</option>
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={stockFilter}
-                onChange={(e) => setStockFilter(e.target.value as "all" | "in" | "low" | "out")}
-                aria-label="Stock filter"
-                className={`w-full sm:w-44 ${inputClass}`}
-              >
-                <option value="all">All stock</option>
-                <option value="in">In stock (&gt;3)</option>
-                <option value="low">Low stock (1–3)</option>
-                <option value="out">Out of stock (0)</option>
-              </select>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                  aria-label="Category filter"
+                  className={`w-full sm:min-w-0 sm:flex-1 ${inputClass}`}
+                >
+                  <option value="All">All categories</option>
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  value={stockFilter}
+                  onChange={(e) => setStockFilter(e.target.value as "all" | "in" | "low" | "out")}
+                  aria-label="Stock filter"
+                  className={`w-full sm:min-w-0 sm:flex-1 ${inputClass}`}
+                >
+                  <option value="all">All stock</option>
+                  <option value="in">In stock (&gt;3)</option>
+                  <option value="low">Low stock (1–3)</option>
+                  <option value="out">Out of stock (0)</option>
+                </select>
+              </div>
             </div>
             <div className="mt-3 divide-y divide-line">
               {shownProducts.map((item) => {

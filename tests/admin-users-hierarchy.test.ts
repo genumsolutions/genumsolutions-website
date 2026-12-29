@@ -22,7 +22,7 @@ describe("AdminUsers layered per-user hierarchy (Phase 6D)", () => {
 
   it("shows loading and empty states for a user with no projects", () => {
     expect(source).toContain("Loading projects…");
-    expect(source).toContain("No projects for this user yet.");
+    expect(source).toContain("No projects or robot profiles for this user yet.");
   });
 
   it("renders project names and robot profile names instead of raw IDs", () => {

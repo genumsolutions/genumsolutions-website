@@ -43,13 +43,13 @@ import AdminProjectPackages from "./admin/AdminProjectPackages";
 import AdminContent from "./admin/AdminContent";
 import AdminLearning from "./admin/AdminLearning";
 
-import AdminUsers from "./admin/AdminUsers";
+import AdminUsersHub from "./admin/AdminUsersHub";
 
-import AdminMessages from "./admin/AdminMessages";
+
 
 import AdminSettings from "./admin/AdminSettings";
 
-import AdminLogsHub from "./admin/AdminLogsHub";
+
 
 type Props = {
   initialProducts: Product[];
@@ -203,19 +203,11 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
 
       case "Users":
         return (
-          <>
-            <AdminUsers setMessage={setMessage} canDelete={canDelete} currentRole={currentRole} />
-
-            {/* 2026-11-13 (batch 4): customer messages + newsletter subscribers
-
-                are about people, not company settings — they moved here from
-
-                the Settings tab (mirrored in the app's AdminScreen). */}
-
-            <AdminMessages setMessage={setMessage} canDelete={canDelete} />
-
-            <AdminLogsHub />
-          </>
+          <AdminUsersHub
+            setMessage={setMessage}
+            canDelete={canDelete}
+            currentRole={currentRole}
+          />
         );
 
       case "Settings":
@@ -251,7 +243,7 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
 
           aria-label="Admin sections"
 
-          className="flex items-center gap-5 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex scroll-px-5 items-center gap-2 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
 
           onKeyDown={(event) => {
             if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
@@ -360,7 +352,7 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
 
             hidden={tabIndex !== i}
 
-            {...({ inert: tabIndex === i ? undefined : "" } as Record<string, string | undefined>)}
+            inert={tabIndex !== i}
 
             className="min-w-0"
           >

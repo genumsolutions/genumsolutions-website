@@ -6,12 +6,6 @@ import { isAdminRole, isOwnerRole } from "../../lib/roles";
 import type { UserPage, ManagedUser } from "./admin-types";
 import { PAGE_SIZE } from "./admin-types";
 import { Pager } from "./admin-helpers";
-import AdminSubTabs from "./AdminSubTabs";
-
-// U-UI2 (2026-11-14): sub-tabs for Users tab — mirroring the 3D Products pattern.
-// Only one sub-tab is visible at a time; the strip scrolls with the panel.
-const USERS_SUBTABS = ["Users", "Projects", "Robot Profiles"] as const;
-type UsersSubTab = (typeof USERS_SUBTABS)[number];
 
 type RobotRow = {
   robot_id: string;
@@ -238,7 +232,9 @@ function UserProjectProfiles({
       <p className="mt-2 text-xs text-slate-500">
         {kind === "robots"
           ? "No robot profiles for this user yet."
-          : "No projects for this user yet."}
+          : kind === "projects"
+            ? "No projects for this user yet."
+            : "No projects or robot profiles for this user yet."}
       </p>
     );
   }
@@ -313,7 +309,6 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
     hasMore: false,
   });
   const [loaded, setLoaded] = useState(false);
-  const [subTab, setSubTab] = useState<UsersSubTab>("Users");
   const userQuery = "";
   const [search, setSearch] = useState("");
   const [busyUserId, setBusyUserId] = useState("");
@@ -350,21 +345,24 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
     return true;
   }
 
-  async function changeRole(userId: string, role: "customer" | "staff" | "admin") {
-    if (busyUserId) return;
+  async function changeRole(
+    userId: string,
+    role: "customer" | "staff" | "admin"
+  ): Promise<boolean> {
+    if (busyUserId) return false;
     setBusyUserId(userId);
     try {
-      await patchUser({ userId, role }, "PATCH", "Role updated.");
+      return await patchUser({ userId, role }, "PATCH", "Role updated.");
     } finally {
       setBusyUserId("");
     }
   }
 
-  async function changeTier(userId: string, tier: "free" | "pro") {
-    if (busyUserId) return;
+  async function changeTier(userId: string, tier: "free" | "pro"): Promise<boolean> {
+    if (busyUserId) return false;
     setBusyUserId(userId);
     try {
-      await patchUser({ userId, tier }, "PUT", "Tier updated.");
+      return await patchUser({ userId, tier }, "PUT", "Tier updated.");
     } finally {
       setBusyUserId("");
     }
@@ -444,6 +442,51 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
               {openUser.tier || "free"}
             </span>
           </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {canEditRoles && openUser.role !== "owner" && (
+              <label className="text-[11px] font-bold text-slate-500">
+                Role{" "}
+                <select
+                  value={openUser.role || "customer"}
+                  disabled={busyUserId === openUser.id}
+                  onChange={(e) => {
+                    const role = e.target.value as "customer" | "staff" | "admin";
+                    void changeRole(openUser.id, role).then((ok) => {
+                      if (ok) setOpenUser({ ...openUser, role });
+                    });
+                  }}
+                  className="ml-1 rounded-lg border border-line bg-white px-2 py-1 text-[11px] font-bold text-ink"
+                >
+                  <option value="customer">Customer</option>
+                  <option value="staff">Staff</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+            )}
+            <button
+              type="button"
+              disabled={busyUserId === openUser.id}
+              onClick={() => {
+                const next = openUser.tier === "pro" ? "free" : "pro";
+                void changeTier(openUser.id, next).then((ok) => {
+                  if (ok) setOpenUser({ ...openUser, tier: next });
+                });
+              }}
+              className="rounded-full border border-line px-3 py-1 text-[11px] font-bold text-navy transition hover:border-navy disabled:opacity-60"
+            >
+              {openUser.tier === "pro" ? "Make free" : "Make pro"}
+            </button>
+            {canDeleteUser && openUser.role !== "owner" && (
+              <button
+                type="button"
+                disabled={busyUserId === openUser.id}
+                onClick={() => void deleteAccount(openUser.id, openUser.email)}
+                className="rounded-full border border-red-200 px-3 py-1 text-[11px] font-bold text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+              >
+                Delete account
+              </button>
+            )}
+          </div>
         </div>
         <div className="rounded-xl border border-line bg-white p-4">
           <p className="text-xs font-black uppercase tracking-widest text-navy">
@@ -461,19 +504,11 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
   }
 
   return (
-    <section aria-label="User management" className="mt-4 space-y-4">
-      <AdminSubTabs
-        items={USERS_SUBTABS}
-        value={subTab}
-        onChange={setSubTab}
-        label="Users sections"
-      />
-
-      <div className={subTab === "Users" ? "" : "hidden"}>
+    <div aria-label="User directory">
         <div className="mb-3">
           <p className="text-xs font-black uppercase tracking-widest text-navy">User Directory</p>
           <p className="mt-1 text-xs text-slate-500">
-            Each account expands to show its projects and robot profiles.
+            Open a user to see projects, robot profiles, activity and reports.
           </p>
           <div className="mt-3 flex flex-col sm:flex-row gap-2">
             <input
@@ -594,50 +629,99 @@ export default function AdminUsers({ setMessage, canDelete, currentRole }: Props
           totalPages={userData.page + (userData.hasMore ? 1 : 0)}
           onPage={(page) => void loadUsers(page)}
         />
-      </div>
+    </div>
+  );
+}
 
-      {subTab !== "Users" && (
-        <div className="mt-4 space-y-4">
-          <div>
-            <p className="text-xs font-black uppercase tracking-widest text-navy">
-              {subTab === "Projects" ? "Project profiles" : "Robot profiles"}
+/** All users' robot profiles in one place (Users -> Robot Profiles sub-tab). */
+export function AdminRobotProfiles({
+  setMessage,
+  canDelete,
+}: {
+  setMessage: (msg: string) => void;
+  canDelete: boolean;
+}) {
+  const [users, setUsers] = useState<UserDirRow[] | null>(null);
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const params = new URLSearchParams({ page: "1", limit: String(PAGE_SIZE) });
+        const response = await fetch(`/api/admin/users?${params}`);
+        const body = response.ok ? await response.json() : { users: [] };
+        if (!active) return;
+        setUsers(
+          ((body.users ?? []) as ManagedUser[]).map((user) => ({
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role as UserDirRow["role"],
+            tier: user.tier as UserDirRow["tier"],
+          }))
+        );
+      } catch {
+        if (active) setUsers([]);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (users === null) {
+    return (
+      <p className="text-sm text-slate-500" role="status">
+        Loading…
+      </p>
+    );
+  }
+
+  const needle = search.trim().toLowerCase();
+  const filtered = needle
+    ? users.filter((user) =>
+        `${user.name ?? ""} ${user.email ?? ""}`.toLowerCase().includes(needle)
+      )
+    : users;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search users…"
+          aria-label="Search users"
+          className={`w-full sm:w-64 ${inputClass}`}
+        />
+        <button
+          type="button"
+          onClick={() => setSearch("")}
+          className="rounded-lg border border-line bg-white px-4 py-2.5 text-xs font-black text-navy transition hover:border-navy"
+        >
+          Clear
+        </button>
+      </div>
+      {filtered.length === 0 ? (
+        <p className="text-sm text-slate-500">No users found.</p>
+      ) : (
+        filtered.map((user) => (
+          <section key={user.id} className="border border-line bg-white p-4">
+            <p className="truncate text-sm font-bold">
+              {user.name || "—"}{" "}
+              <span className="font-normal text-slate-500">· {user.email}</span>
             </p>
-            <p className="mt-1 text-xs text-slate-500">
-              {subTab === "Projects"
-                ? "Per-user car/project profiles mirrored in car_profiles."
-                : "Per-user robot settings stored in robot_user_settings."}
-            </p>
-          </div>
-          {!loaded ? (
-            <p className="text-sm text-slate-500" role="status">
-              Loading…
-            </p>
-          ) : filteredUsers.length === 0 ? (
-            <p className="text-sm text-slate-500">No users found.</p>
-          ) : (
-            filteredUsers.map((user) => (
-              <section key={user.id} className="border border-line bg-white p-4">
-                <p className="truncate text-sm font-bold">
-                  {user.name || "—"}{" "}
-                  <span className="font-normal text-slate-500">· {user.email}</span>
-                </p>
-                <UserProjectProfiles
-                  userId={user.id}
-                  email={user.email}
-                  setMessage={setMessage}
-                  canDelete={canDelete}
-                  kind={subTab === "Projects" ? "projects" : "robots"}
-                />
-              </section>
-            ))
-          )}
-          <Pager
-            page={userData.page}
-            totalPages={userData.page + (userData.hasMore ? 1 : 0)}
-            onPage={(page) => void loadUsers(page)}
-          />
-        </div>
+            <UserProjectProfiles
+              userId={user.id}
+              email={user.email}
+              setMessage={setMessage}
+              canDelete={canDelete}
+              kind="robots"
+            />
+          </section>
+        ))
       )}
-    </section>
+    </div>
   );
 }
