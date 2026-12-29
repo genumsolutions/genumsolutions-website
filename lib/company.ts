@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · feat: align Admin Users tabs with pro (7 sections, AdminUserDetail, Messages) (a09571d68a54d5f5c3723b093cc11b1be1f612c8)",
-  updatedAt: "2026-12-29T15:08:24.667Z",
+    "OTA · chore: add deckType to shop project catalog to match control apps (324730f221ce11bfbb20a5a2b8ea061901096fd9)",
+  updatedAt: "2026-12-29T17:19:28.387Z",
 };
 
 /**
