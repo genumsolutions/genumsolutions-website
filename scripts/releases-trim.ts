@@ -97,7 +97,7 @@ async function main() {
     .map((name) => ({ name, ver: parseVersion(name)! }))
     .sort((a, b) => cmpVersion(b.ver, a.ver));
 
-  const keep = new Set<string>(["release.json", "genum-solutions-latest.apk", currentApk]);
+  const keep = new Set<string>(["release.json", currentApk]);
   // one previous build: first versioned APK that is not the current one
   const previous = byVer.find((v) => v.name !== currentApk);
   if (previous) keep.add(previous.name);
