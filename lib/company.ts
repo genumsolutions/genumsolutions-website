@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · feat: per-user log filter chips in Admin; batch select + forget in User Preferences Devices (db5553328f03dfa4cbe7aaba83ada0e2d6275430)",
-  updatedAt: "2026-12-29T05:19:20.071Z",
+    "OTA · fix: centre OLED telemetry slot via full-area flex (OLED centre fix) (09da8997c241aa0d2eabc32de6d241d11144eba5)",
+  updatedAt: "2026-12-29T07:27:49.452Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · feat: car naming — auto-prompt on first connect, friendly name fallback, persist friendly_name_set_by_user flag (c0ccdd40da9ae90025f54b21f2b192c888e350b7)",
-  updatedAt: "2026-12-28T20:07:20.747Z",
+    "OTA · fix: centre OLED telemetry slot via full-area flex (OLED centre fix) (2b0ff7677f88be8c190e2948d2348eb7bb5aef2c)",
+  updatedAt: "2026-12-29T07:27:47.066Z",
 };
 
 /**
