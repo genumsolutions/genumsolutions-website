@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · feat: reorder User Preferences tabs to Devices, Robot Profiles, Activity, Logs; add Activity tab (10f88bab1e33a58964a2f1c3c099bdedd83c9f18)",
-  updatedAt: "2026-12-28T20:13:18.749Z",
+    "OTA · feat: per-user log filter chips in Admin; batch select + forget in User Preferences Devices (db5553328f03dfa4cbe7aaba83ada0e2d6275430)",
+  updatedAt: "2026-12-29T05:19:20.071Z",
 };
 
 /**
