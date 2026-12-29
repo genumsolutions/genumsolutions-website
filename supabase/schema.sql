@@ -1205,6 +1205,8 @@ create table if not exists public.car_profiles (
   car_name text not null default '',
   unique_id text not null default '',
   settings jsonb not null default '{}'::jsonb,
+  last_telemetry_at timestamptz,
+  friendly_name_set_by_user boolean not null default false,
   wifi_history jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
