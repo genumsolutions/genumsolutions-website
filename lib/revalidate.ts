@@ -13,8 +13,8 @@
 //   journal_posts       -> /journal
 //   company_info        -> root layout (every page, incl. metadata)
 //
-// project_categories has no web write path (only the app writes that table), so
-// it rides the 300 s window rather than an explicit revalidate call.
+// project_categories now has an admin write path (/api/admin/project-categories)
+// -> revalidateProjectCategories().
 //
 // robo_car_modes is intentionally absent: /tools renders the static
 // ROBOCAR_MODES catalog, and only the app reads that table.
@@ -47,6 +47,11 @@ export function revalidatePrint(): void {
 export function revalidateProjectPricing(projectId?: string): void {
   safe("/projects", "/products");
   if (projectId) safe(`/products/${projectId}`);
+}
+
+/** Project categories render on /projects, /about and /tools. */
+export function revalidateProjectCategories(): void {
+  safe("/", "/projects", "/about", "/tools");
 }
 
 export function revalidateServices(): void {

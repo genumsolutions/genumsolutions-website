@@ -248,59 +248,129 @@ export type { RoboCarMode };
 
 export const roboModes: RoboCarMode[] = localRoBoModes;
 
-export async function getManagedRoBoModes(): Promise<RoboCarMode[]> {
-  if (!supabaseConfigured()) return localRoBoModes;
+// Admin/DB shape: the same fields as RoboCarMode, but `id` is a free string
+// (the retired website-client / website-server rows are still in the table as
+// history) and `isPlanned` comes from robo_car_modes_flags.
+export type ManagedRoboCarMode = {
+  id: string;
+  name: string;
+  token: string;
+  deviceIndex: number;
+  car: string;
+  wheel: string;
+  steering: string;
+  sensors: string[];
+  transport: string[];
+  remoteWith: string;
+  controls: string[];
+  requiresConnection: boolean;
+  blurb: string;
+  sortOrder: number;
+  isPlanned: boolean;
+};
+
+/** sensors / transport / controls are TEXT columns holding JSON arrays. */
+function parseModeList(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value.filter((item): item is string => typeof item === "string");
+  }
+  if (typeof value === "string" && value.trim()) {
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed)
+        ? parsed.filter((item): item is string => typeof item === "string")
+        : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+}
+
+function mapManagedMode(row: Record<string, unknown>): ManagedRoboCarMode {
+  const id = String(row.id ?? "");
+  const rawFlag = row.robo_car_modes_flags;
+  const flag = (Array.isArray(rawFlag) ? rawFlag[0] : rawFlag) as
+    Record<string, unknown> | null | undefined;
+  const fallbackPlanned = localRoBoModes.find((m) => m.id === id)?.isPlanned === true;
+  return {
+    id,
+    name: String(row.name ?? ""),
+    token: String(row.token ?? ""),
+    deviceIndex: Number(row.device_index ?? 0),
+    car: String(row.car ?? ""),
+    wheel: String(row.wheel ?? ""),
+    steering: String(row.steering ?? ""),
+    sensors: parseModeList(row.sensors),
+    transport: parseModeList(row.transport),
+    remoteWith: String(row.remote_with ?? ""),
+    controls: parseModeList(row.controls),
+    requiresConnection: row.requires_connection !== false,
+    blurb: String(row.blurb ?? ""),
+    sortOrder: Number(row.sort_order ?? 1000),
+    // No flag row: fall back to the bundled catalogue's planned state so the
+    // admin list agrees with the app (which does the same overlay).
+    isPlanned: flag ? flag.is_planned === true : fallbackPlanned,
+  };
+}
+
+export async function getManagedRoBoModes(): Promise<ManagedRoboCarMode[]> {
+  const fallback = localRoBoModes.map((m) => ({
+    ...m,
+    id: m.id as string,
+    transport: m.transport as string[],
+    controls: m.controls as string[],
+    sortOrder: m.sortOrder ?? 1000,
+    isPlanned: m.isPlanned === true,
+  }));
+  if (!supabaseConfigured()) return fallback;
   try {
     const db = createServiceClient();
     // LEFT JOIN the planned flags so a mode that exists in the catalogue but
-    // has no firmware still travels WITH its isPlanned flag. Reading
-    // robo_car_modes alone (as this did) silently implied every mode was
-    // drivable, which is wrong for six of the nine.
+    // has no firmware still travels WITH its isPlanned flag.
     const { data, error } = await db
       .from("robo_car_modes")
       .select("*, robo_car_modes_flags(is_planned, firmware_repo, note)")
       .order("sort_order", { ascending: true })
       .order("name", { ascending: true });
     if (error) throw error;
-    if (!data || data.length === 0) return localRoBoModes;
-    return (data as Record<string, unknown>[]).map((row) => {
-      const flag = (row.robo_car_modes_flags ?? null) as Record<string, unknown> | null;
-      // A missing flag row means "not planned" - the live modes deliberately
-      // have no row, so absence is the normal case and must not read as
-      // "unknown, hide it".
-      return {
-        ...(row as unknown as RoboCarMode),
-        isPlanned: flag?.is_planned === true,
-      };
-    });
+    if (!data || data.length === 0) return fallback;
+    return (data as Record<string, unknown>[]).map(mapManagedMode);
   } catch (error) {
     console.error("Supabase robo mode read failed; using local catalog.", error);
-    return localRoBoModes;
+    return fallback;
   }
 }
 
-export async function saveRoBoMode(mode: RoboCarMode) {
-  await createServiceClient()
-    .from("robo_car_modes")
-    .upsert({
-      id: mode.id,
-      name: mode.name,
-      token: mode.token,
-      device_index: mode.deviceIndex,
-      car: mode.car,
-      wheel: mode.wheel,
-      steering: mode.steering,
-      sensors: mode.sensors,
-      transport: mode.transport,
-      remote_with: mode.remoteWith,
-      controls: mode.controls,
-      requires_connection: mode.requiresConnection,
-      blurb: mode.blurb,
-      sort_order: mode.sortOrder ?? 1000,
-      updated_at: new Date().toISOString(),
-    });
+export async function saveRoBoMode(mode: ManagedRoboCarMode) {
+  const db = createServiceClient();
+  const { error } = await db.from("robo_car_modes").upsert({
+    id: mode.id,
+    name: mode.name,
+    token: mode.token,
+    device_index: mode.deviceIndex,
+    car: mode.car,
+    wheel: mode.wheel,
+    steering: mode.steering,
+    sensors: JSON.stringify(mode.sensors ?? []),
+    transport: JSON.stringify(mode.transport ?? []),
+    remote_with: mode.remoteWith,
+    controls: JSON.stringify(mode.controls ?? []),
+    requires_connection: mode.requiresConnection,
+    blurb: mode.blurb,
+    sort_order: mode.sortOrder ?? 1000,
+    updated_at: new Date().toISOString(),
+  });
+  if (error) throw error;
+  const { error: flagError } = await db.from("robo_car_modes_flags").upsert({
+    mode_id: mode.id,
+    is_planned: mode.isPlanned === true,
+    updated_at: new Date().toISOString(),
+  });
+  if (flagError) throw flagError;
 }
 
 export async function deleteRoBoMode(id: string) {
-  await createServiceClient().from("robo_car_modes").delete().eq("id", id);
+  const { error } = await createServiceClient().from("robo_car_modes").delete().eq("id", id);
+  if (error) throw error;
 }

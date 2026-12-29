@@ -108,7 +108,12 @@ export async function getProjectCategories(): Promise<ProjectCategoryRow[]> {
             ? row.car_mode_ids
             : (base?.car_mode_ids ?? []),
           deck_type: deck || base?.deck_type || "drive",
-          sort_order: base?.sort_order ?? row.sort_order ?? 0,
+          // DB sort_order wins so an admin edit changes the displayed order;
+          // the bundled index is only a fallback.
+          sort_order:
+            typeof row.sort_order === "number" && Number.isFinite(row.sort_order)
+              ? row.sort_order
+              : (base?.sort_order ?? 0),
         });
       }
       if (rows.length > 0) {
@@ -170,4 +175,45 @@ function toRows(cats: ProjectCategory[]): ProjectCategoryRow[] {
     deck_type: c.deckType ?? "drive",
     sort_order: index,
   }));
+}
+
+/**
+ * Admin save: update one canonical project category row in place. New rows
+ * are never created from the website — the 7 slugs are fixed by the app's
+ * project catalog, so only name/icon/car_type/deck_type/sort_order are edited.
+ */
+export async function saveProjectCategory(input: {
+  id: string;
+  name: string;
+  icon: string;
+  car_type: string | null;
+  deck_type: string;
+  sort_order: number;
+}): Promise<ProjectCategoryRow> {
+  const id = canonicalCategoryId(input.id);
+  if (!id) throw new Error("Unknown project category.");
+  if (!supabaseConfigured()) throw new Error("Database is not configured.");
+  const db = createServiceClient();
+  const base = toRows(PROJECT_CATEGORIES).find((r) => r.id === id);
+  const patch = {
+    name: input.name.trim() || base?.name || id,
+    icon: input.icon.trim(),
+    car_type: input.car_type?.trim() ? input.car_type.trim() : null,
+    deck_type: input.deck_type.trim() || "drive",
+    sort_order: Math.max(0, Math.round(Number(input.sort_order) || 0)),
+    updated_at: new Date().toISOString(),
+  };
+  const { data: updated, error } = await db
+    .from("project_categories")
+    .update(patch)
+    .eq("id", id)
+    .select("id");
+  if (error) throw error;
+  if (!updated || updated.length === 0) {
+    throw new Error("Project category row is missing. Run the category seed first.");
+  }
+  const all = await getProjectCategories();
+  const row = all.find((r) => r.id === id);
+  if (!row) throw new Error("Project category could not be reloaded.");
+  return row;
 }

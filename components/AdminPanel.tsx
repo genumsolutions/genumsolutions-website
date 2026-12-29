@@ -38,18 +38,14 @@ import AdminProducts from "./admin/AdminProducts";
 
 import AdminPrint from "./admin/AdminPrint";
 
-import AdminProjectPackages from "./admin/AdminProjectPackages";
+import AdminProjectsHub from "./admin/AdminProjectsHub";
 
 import AdminContent from "./admin/AdminContent";
 import AdminLearning from "./admin/AdminLearning";
 
 import AdminUsersHub from "./admin/AdminUsersHub";
 
-
-
 import AdminSettings from "./admin/AdminSettings";
-
-
 
 type Props = {
   initialProducts: Product[];
@@ -181,7 +177,7 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
 
       case "Projects":
         return (
-          <AdminProjectPackages
+          <AdminProjectsHub
             products={products}
 
             onProductsChange={setProducts}
@@ -203,11 +199,7 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
 
       case "Users":
         return (
-          <AdminUsersHub
-            setMessage={setMessage}
-            canDelete={canDelete}
-            currentRole={currentRole}
-          />
+          <AdminUsersHub setMessage={setMessage} canDelete={canDelete} currentRole={currentRole} />
         );
 
       case "Settings":
