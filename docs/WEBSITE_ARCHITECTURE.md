@@ -221,7 +221,7 @@ The website already mirrors the app for these flows. No code changes needed.
 | Element      | Website (`app/projects/page.tsx` + `ProjectsCatalog.tsx`)                 | App (`ProjectsScreen.tsx`)                                                  | Shared                          |
 | ------------ | ------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------- |
 | Data source  | Supabase `products` via `getManagedProducts()` + `applyScope("projects")` | Supabase `products` via `getProducts()` filtered to project packages + kits | Same `products` table           |
-| Filter       | 6 project categories from `project_categories`                            | 6 project categories from `project_categories`                              | Same `project_categories` table |
+| Filter       | 7 project categories from `project_categories`                            | 7 project categories from `project_categories`                              | Same `project_categories` table |
 | Search       | Text input, filters by name/note/description                              | Text input, filters by name/note/description                                | Same search intent              |
 | Display      | 2-col grid on mobile, up to 5 at xl, ProductCard                          | 2-column grid, minimal ProductCard                                          | Same ProductCard component      |
 | Empty state  | "No projects found matching your filters"                                 | "No projects found matching your filters"                                   | Same empty handling             |

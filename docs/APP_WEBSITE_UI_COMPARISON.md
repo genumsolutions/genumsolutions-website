@@ -1,3 +1,5 @@
+> **Stale (2026-12-29).** This document references removed tabs (including `AdminLogsHub` / a Logs tab) and old sub-tab counts. Use `docs/ADMIN.md` for the current admin surface.
+
 # App vs Website — UI/UX Comparison & Alignment Report
 
 ## Purpose
