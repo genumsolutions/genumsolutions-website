@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "1.0.0.1",
-  versionCode: 159,
+  version: "1.0.0.3",
+  versionCode: 161,
   sizeLabel: "40.5 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.1.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.3.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: centre OLED telemetry slot via full-area flex (OLED centre fix) (09da8997c241aa0d2eabc32de6d241d11144eba5)",
-  updatedAt: "2026-12-29T07:27:49.452Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (737ae9ee2561)",
+  updatedAt: "2026-12-29T14:00:29.548Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · sync: merge logs sub-sub-tabs; align admin label (c1e725f5ac725a51722359f3d2ac7749f84516ed)",
-  updatedAt: "2026-12-28T17:23:28.333Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (28547bbc8a75)",
+  updatedAt: "2026-12-29T13:01:39.399Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "1.0.0.1",
-  versionCode: 159,
+  version: "1.0.0.3",
+  versionCode: 161,
   sizeLabel: "38.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.1.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.3.apk",
   latestApkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: centre OLED telemetry slot via full-area flex (OLED centre fix) (2b0ff7677f88be8c190e2948d2348eb7bb5aef2c)",
-  updatedAt: "2026-12-29T07:27:47.066Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (499e6fa15954)",
+  updatedAt: "2026-12-29T13:03:11.772Z",
 };
 
 /**
