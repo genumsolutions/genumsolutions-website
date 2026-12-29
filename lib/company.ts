@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (737ae9ee2561)",
-  updatedAt: "2026-12-29T14:00:29.548Z",
+    "OTA · feat: Messages sub-tab in Admin Users; remove inline Show projects expand (e52633abf2a5785138a0d20840215de0fce34444)",
+  updatedAt: "2026-12-29T15:09:38.999Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (28547bbc8a75)",
-  updatedAt: "2026-12-29T13:01:39.399Z",
+    "OTA · feat: align Admin Users tabs with pro (7 sections, AdminUserDetail, Messages) (a09571d68a54d5f5c3723b093cc11b1be1f612c8)",
+  updatedAt: "2026-12-29T15:08:24.667Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (499e6fa15954)",
-  updatedAt: "2026-12-29T13:03:11.772Z",
+    "OTA · feat: add Messages sub-tab to Admin Users; sync pro admin files (86f095daf59bcfb562a1611ffa8a3a1c4eb4587b)",
+  updatedAt: "2026-12-29T15:10:14.993Z",
 };
 
 /**
