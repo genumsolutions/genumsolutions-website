@@ -102,9 +102,9 @@ export const androidApp: AppInfo = {
   sizeLabel: "40.5 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.3.apk",
+    "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-1.0.0.3.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.3.apk",
+    "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-1.0.0.3.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json",
   appsPagePath: "/app",
@@ -222,9 +222,9 @@ export const shopApp: AppInfo = {
   sizeLabel: "37.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-1.0.0.0.apk",
+    "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-shop-1.0.0.0.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-1.0.0.0.apk",
+    "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-shop-1.0.0.0.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release-shop.json",
   appsPagePath: "/app",
@@ -250,9 +250,9 @@ export const remoteApp: AppInfo = {
   sizeLabel: "38.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.3.apk",
+    "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-remote-1.0.0.3.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.3.apk",
+    "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-remote-1.0.0.3.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release-remote.json",
   appsPagePath: "/app",
