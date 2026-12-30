@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · chore: disable page-view tracking to cut analytics reads (bcdfabfd12a0055d74db16bdda11c79dd380c328)",
-  updatedAt: "2026-12-30T03:25:11.455Z",
+    "OTA · fix: dark-theme Danger Zone card + visible scrollbars in admin panels (acc5fdf7f1cde80ef71e927b87eb387baeceeaf5)",
+  updatedAt: "2026-12-30T03:58:08.331Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · chore: add deckType to shop project catalog to match control apps (324730f221ce11bfbb20a5a2b8ea061901096fd9)",
-  updatedAt: "2026-12-29T17:19:28.387Z",
+    "OTA · fix: dark-theme Danger Zone card + visible scrollbars in admin panels (b2ef8db37316e19beef3a31a5746e75078397cdc)",
+  updatedAt: "2026-12-30T03:56:39.114Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · feat: add Messages sub-tab to Admin Users; sync pro admin files (86f095daf59bcfb562a1611ffa8a3a1c4eb4587b)",
-  updatedAt: "2026-12-29T15:10:14.993Z",
+    "OTA · fix: dark-theme Danger Zone card + visible scrollbars in admin panels (0a58f13012bcec02415abdcdfca64ebe7301bc84)",
+  updatedAt: "2026-12-30T03:58:24.340Z",
 };
 
 /**
