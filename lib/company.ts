@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · feat: Messages sub-tab in Admin Users; remove inline Show projects expand (e52633abf2a5785138a0d20840215de0fce34444)",
-  updatedAt: "2026-12-29T15:09:38.999Z",
+    "OTA · feat: Pro admin parity - Projects sub-tabs (Car modes, Project categories) and newsletter list (4503002b0e55eb2eb1f5e9e94e3502b4f13fda36)",
+  updatedAt: "2026-12-30T01:29:40.569Z",
 };
 
 /**
