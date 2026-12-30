@@ -16,9 +16,7 @@ const GROUPS = {
   preferences: [
     ["robot_user_settings", "user_id"],
     ["car_profiles", "id"],
-    ["control_profiles", "id"],
     ["user_preferences", "user_id"],
-    ["user_settings", "user_id"],
   ],
   logs: [
     ["device_crash_reports", "id"],
@@ -48,10 +46,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    return NextResponse.json(
-      { error: "Service role key is not configured." },
-      { status: 503 }
-    );
+    return NextResponse.json({ error: "Service role key is not configured." }, { status: 503 });
   }
 
   const body = await request.json().catch(() => null);
@@ -71,10 +66,7 @@ export async function POST(request: Request) {
           .delete({ count: "exact" })
           .not(keyColumn, "is", null);
         if (error) {
-          return NextResponse.json(
-            { error: `${table}: ${error.message}` },
-            { status: 500 }
-          );
+          return NextResponse.json({ error: `${table}: ${error.message}` }, { status: 500 });
         }
         counts[table] = count ?? 0;
       }
@@ -87,9 +79,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, action, counts });
   } catch (error) {
     console.error("Danger zone action failed", error);
-    return NextResponse.json(
-      { error: "Could not run the reset action." },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Could not run the reset action." }, { status: 500 });
   }
 }

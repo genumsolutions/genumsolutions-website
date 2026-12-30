@@ -68,7 +68,6 @@ const USER_TABLES = {
   link_import_attempts: "id",
   user_collection: "user_id",
   user_habits: "user_id",
-  user_settings: "user_id",
   robot_user_settings: "id",
   user_devices: "user_id",
   push_tokens: "id",

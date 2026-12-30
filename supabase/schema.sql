@@ -641,28 +641,8 @@ create policy "own web push delete" on public.web_push_subscriptions for delete 
 
 -- ===== USER SETTINGS (per-user preferences shared by app + web) =====
 -- One JSONB blob per user for arbitrary customization: command keywords,
--- UI options, notification choices, etc. The theme preference stays on
--- profiles.theme_preference (single flat column both clients read);
--- everything else lands here so future features never need a migration
--- per preference. Clients read/write ONLY their own row via RLS.
-create table if not exists public.user_settings (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  settings jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-alter table public.user_settings enable row level security;
-
-drop policy if exists "own user settings select" on public.user_settings;
-create policy "own user settings select" on public.user_settings for select using (user_id = auth.uid());
-drop policy if exists "own user settings insert" on public.user_settings;
-create policy "own user settings insert" on public.user_settings for insert with check (user_id = auth.uid());
-drop policy if exists "own user settings update" on public.user_settings;
-create policy "own user settings update" on public.user_settings for update using (user_id = auth.uid());
-drop policy if exists "own user settings delete" on public.user_settings;
-create policy "own user settings delete" on public.user_settings for delete using (user_id = auth.uid());
-drop policy if exists "admin delete user settings" on public.user_settings;
-create policy "admin delete user settings" on public.user_settings for delete to authenticated using (public.is_admin());
+-- Consolidated: user_settings merged into user_preferences (2026-12-30).
+-- user_preferences.preferences holds the same JSONB bag.
 
 -- ===== JOURNAL POSTS =====
 -- Public blog/journal content shown identically on the website and the
@@ -3176,30 +3156,8 @@ begin
   end if;
 end $$;
 
--- 2. control_profiles: per-user control panel settings (blueprint)
-create table if not exists public.control_profiles (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  profile_key text not null default '',
-  settings jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  unique (user_id, profile_key)
-);
-create index if not exists control_profiles_user_idx on public.control_profiles (user_id);
-alter table public.control_profiles enable row level security;
-drop policy if exists "control_profiles_select_own" on public.control_profiles;
-create policy "control_profiles_select_own" on public.control_profiles
-  for select using (auth.uid() = user_id or public.is_staff());
-drop policy if exists "control_profiles_insert_own" on public.control_profiles;
-create policy "control_profiles_insert_own" on public.control_profiles
-  for insert with check (auth.uid() = user_id);
-drop policy if exists "control_profiles_update_own" on public.control_profiles;
-create policy "control_profiles_update_own" on public.control_profiles
-  for update using (auth.uid() = user_id or public.is_staff());
-drop policy if exists "control_profiles_delete_own" on public.control_profiles;
-create policy "control_profiles_delete_own" on public.control_profiles
-  for delete using (auth.uid() = user_id or public.is_admin());
+-- Consolidated: control_profiles merged into robot_user_settings (2026-12-30).
+-- robot_user_settings.robot_id holds the same profile key.
 
 -- 3. device_logs: boot/telemetry/health logs (blueprint)
 create table if not exists public.device_logs (

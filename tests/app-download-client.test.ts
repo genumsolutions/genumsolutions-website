@@ -20,7 +20,7 @@ describe("App Info Versions", () => {
       expect(app.versionCode).toBeGreaterThan(105);
       expect(app.packageId).toBe(packageId);
       expect(app.apkUrl).toContain(`${apkStem}-${app.version}.apk`);
-      expect(app.latestApkUrl).toContain(`${apkStem}-latest.apk`);
+      expect(app.latestApkUrl).toContain(`${apkStem}-${app.version}.apk`);
     });
   }
 });

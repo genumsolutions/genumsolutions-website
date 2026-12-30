@@ -20,7 +20,7 @@ describe("bundled app fallbacks stay well-formed and match their own version", (
       expect(app.sizeLabel).toMatch(/^[\d.]+ MB$/);
       expect(app.minAndroid).toBe("7.0+");
       expect(app.apkUrl).toContain(`-${app.version}.apk`);
-      expect(app.latestApkUrl).toContain("-latest.apk");
+      expect(app.latestApkUrl).toContain(`-${app.version}.apk`);
       expect(app.updatedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     });
   }

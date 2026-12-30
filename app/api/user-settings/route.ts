@@ -11,12 +11,12 @@ import { getSessionUser } from "../../../lib/supabase/server";
 //     owner decision 2026-09-22; legacy 'system' resolves to 'dim'). 'dim'
 //     is canonical for dark; the app's 'dark' maps to it at its boundary
 //     (settingsService).
-//   • user_settings.settings    — a JSONB bag for arbitrary per-user
+//   • user_preferences.preferences — a JSONB bag for arbitrary per-user
 //     preferences (e.g. robot command keywords, notification quirks).
 //     Both clients read/write the SAME rows, so a preference set in the
 //     app shows up on the website and vice versa.
 //
-// RLS on user_settings restricts every row to its owner
+// RLS on user_preferences restricts every row to its owner
 // (user_id = auth.uid()), so the anon-key client below can never touch
 // another user's settings.
 // =====================================================================
@@ -57,14 +57,18 @@ export async function GET() {
   const db = createClient();
   const [profileResult, settingsResult] = await Promise.all([
     db.from("profiles").select("theme_preference").eq("id", user.id).maybeSingle(),
-    db.from("user_settings").select("settings, updated_at").eq("user_id", user.id).maybeSingle(),
+    db
+      .from("user_preferences")
+      .select("preferences, updated_at")
+      .eq("user_id", user.id)
+      .maybeSingle(),
   ]);
 
   const rawTheme = profileResult.data?.theme_preference;
   const theme: ThemeValue = rawTheme === "system" ? "dim" : (parseTheme(rawTheme) ?? "light");
   return NextResponse.json({
     theme,
-    settings: settingsResult.data?.settings ?? {},
+    settings: settingsResult.data?.preferences ?? {},
     updatedAt: settingsResult.data?.updated_at ?? null,
   });
 }
@@ -101,9 +105,9 @@ export async function PUT(request: Request) {
         { status: 400 }
       );
     const { error } = await db
-      .from("user_settings")
+      .from("user_preferences")
       .upsert(
-        { user_id: user.id, settings, updated_at: new Date().toISOString() },
+        { user_id: user.id, preferences: settings, updated_at: new Date().toISOString() },
         { onConflict: "user_id" }
       );
     if (error)
