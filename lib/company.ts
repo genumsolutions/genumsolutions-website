@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · fix: tab/sub-tab selection, minimal scroll and sticky strips; deck settings panel (feba1c540e1812de2e1d89ff649562a3335a9466)",
-  updatedAt: "2026-12-30T13:31:35.295Z",
+    "OTA · feat: add Arduino Uno obstacle-avoidance car catalog and modes (d05668e304011f0cb194174d3358f1b65731a860)",
+  updatedAt: "2026-12-30T16:24:21.291Z",
 };
 
 /**
