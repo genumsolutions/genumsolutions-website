@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · feat: expand Content tab to 7 sub-tabs; consolidate preference tables (6be14f45d42eeca7eded1f7ed425a47a662fa777)",
-  updatedAt: "2026-12-30T02:42:22.878Z",
+    "OTA · chore: disable page-view tracking to cut analytics reads (bcdfabfd12a0055d74db16bdda11c79dd380c328)",
+  updatedAt: "2026-12-30T03:25:11.455Z",
 };
 
 /**
