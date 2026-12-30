@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: admin sub-tab elongation/highlight/scroll + Danger Zone preference reconciliation on connect (f04ad2e4158930e5bc7c33d8c86fe4cc5bfa5983)",
-  updatedAt: "2026-12-30T05:54:58.134Z",
+    "OTA · fix: tab/sub-tab selection, minimal scroll and sticky strips; deck settings panel (f934f758b58d9aa45fd3eebbb7c09a6d52e1075f)",
+  updatedAt: "2026-12-30T13:33:04.813Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · fix: admin sub-tab elongation/highlight/scroll + Danger Zone preference reconciliation on connect + consolidated schema catch-up (dfedc6a366c04a536aae42791b4b7b1df9f7ec02)",
-  updatedAt: "2026-12-30T05:53:31.753Z",
+    "OTA · fix: tab/sub-tab selection, minimal scroll and sticky strips; deck settings panel (feba1c540e1812de2e1d89ff649562a3335a9466)",
+  updatedAt: "2026-12-30T13:31:35.295Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: admin sub-tab elongation/highlight/scroll + Danger Zone preference reconciliation on connect + consolidated schema catch-up (1d99a683f649bc224f24d67d394f5fe02decd032)",
-  updatedAt: "2026-12-30T05:55:07.229Z",
+    "OTA · fix: tab/sub-tab selection, minimal scroll and sticky strips; deck settings panel (258320188d1dc9ace48ee6724de4b37ad1692be0)",
+  updatedAt: "2026-12-30T13:33:10.987Z",
 };
 
 /**
