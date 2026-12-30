@@ -235,7 +235,7 @@ export default function AdminPanel({ initialProducts, currentRole }: Props) {
 
           aria-label="Admin sections"
 
-          className="flex scroll-px-5 items-center gap-2 overflow-x-auto pb-0.5 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex scroll-px-5 items-center gap-2 overflow-x-auto pb-0.5 pt-1"
 
           onKeyDown={(event) => {
             if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;

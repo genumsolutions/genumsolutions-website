@@ -22,7 +22,7 @@ export default function AdminSubTabs<T extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className="mb-3 flex items-center gap-2 overflow-x-auto border-b border-line pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="mb-3 flex items-center gap-2 overflow-x-auto border-b border-line pb-2"
     >
       {items.map((item) => (
         <button
