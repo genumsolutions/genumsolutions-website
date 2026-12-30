@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · feat: Pro admin parity - Projects sub-tabs (Car modes, Project categories) and newsletter list (4503002b0e55eb2eb1f5e9e94e3502b4f13fda36)",
-  updatedAt: "2026-12-30T01:29:40.569Z",
+    "OTA · feat: expand Content tab to 7 sub-tabs; consolidate preference tables (6be14f45d42eeca7eded1f7ed425a47a662fa777)",
+  updatedAt: "2026-12-30T02:42:22.878Z",
 };
 
 /**
