@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: tab/sub-tab selection, minimal scroll and sticky strips; deck settings panel (f934f758b58d9aa45fd3eebbb7c09a6d52e1075f)",
-  updatedAt: "2026-12-30T13:33:04.813Z",
+    "OTA · fix: update catalog checks for obstacle-avoidance package (166fa2e8b90a8d03261b12318198b97e71ec88ef)",
+  updatedAt: "2026-12-30T16:43:39.300Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · feat: add Arduino Uno obstacle-avoidance car catalog and modes (d05668e304011f0cb194174d3358f1b65731a860)",
-  updatedAt: "2026-12-30T16:24:21.291Z",
+    "OTA · fix: update catalog checks for obstacle-avoidance package (4497bad135a4a60b011e833c0d92eb30d9ad74bd)",
+  updatedAt: "2026-12-30T16:41:51.670Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: tab/sub-tab selection, minimal scroll and sticky strips; deck settings panel (258320188d1dc9ace48ee6724de4b37ad1692be0)",
-  updatedAt: "2026-12-30T13:33:10.987Z",
+    "OTA · fix: update catalog checks for obstacle-avoidance package (b1e06df3619a3f1a65fb0ac4bb62a12ff9ec5c32)",
+  updatedAt: "2026-12-30T16:43:24.289Z",
 };
 
 /**
