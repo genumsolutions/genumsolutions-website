@@ -874,6 +874,81 @@ export const catalogPackages: Product[] = [
       "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/product-images/smart-dustbin-kit.jpg",
     ],
   },
+  {
+    id: "obstacle-avoidance-us",
+    name: "Obstacle-Avoidance Car — Ultrasonic",
+    category: "Robot Cars",
+    price: 0,
+    priceLabel: "Request quote",
+    sku: "GEN-OBSUSCAR",
+    productType: "Project package",
+    note: "Arduino Uno car with 3 ultrasonic sensors and Classic Bluetooth only (OBS_US_CAR). OBS_US firmware available; OLED optional and not yet tested.",
+    description:
+      "Arduino Uno obstacle-avoidance car built from the GENUM UNO reference project. Three HC-SR04 ultrasonic sensors (left, center, right) with an L298N 4-motor drive, HC-06 Classic Bluetooth only, passive buzzer and mode switch button. Drive manually in 4WD4M mode or run autonomous OBS_US obstacle avoidance. No Wi-Fi. GSTR_CNTRL is the next planned mode. OLED is not part of the tested hardware yet.",
+    specs: [],
+    audience: "Students, schools, hobbyists, and makers",
+    difficulty: "Beginner",
+    warranty: "7-day component replacement for manufacturing defects",
+    stock: 0,
+    delivery: "Ships in 1–2 working days",
+    color: "from-[#dce8ff] to-[#7e9ff2]",
+    project_category: "Robo Car",
+    inventoryType: "Catalog",
+    active: true,
+    badge: "obstacle-us",
+    projectOverview:
+      "An Arduino Uno robot car with three HC-SR04 ultrasonic sensors, HC-06 Classic Bluetooth (device name OBS_US_CAR) and a 4-motor L298N drive. The reference obstacle-avoidance logic is ported to the GENUM fleet protocol (4WD4M manual, OBS_US autonomous, CAPS/STATE telemetry). Classic Bluetooth only, no Wi-Fi.",
+    objectives: [
+      "Classic Bluetooth manual drive (4WD4M, HC-06 on pins 2/3)",
+      "Autonomous 3-sensor obstacle avoidance (OBS_US)",
+      "Buzzer and mode-switch hardware feedback",
+      "Fleet CAPS/STATE protocol compatibility",
+      "Planned gesture-control mode GSTR_CNTRL",
+    ],
+    materialsRequired: [
+      "Arduino Uno",
+      "HC-06 Bluetooth module",
+      "L298N motor driver",
+      "4 × BO/brushed motors",
+      "3 × HC-SR04 ultrasonic sensors",
+      "Passive buzzer",
+      "Mode switch push button",
+      "Battery pack",
+    ],
+    learningOutcomes: [
+      "Ultrasonic ranging with three HC-SR04 sensors",
+      "Non-blocking motor ramping and pivot timing",
+      "HC-06 Classic Bluetooth serial control",
+      "Fleet command protocol (4WD4M / OBS_US / CAPS / STATE)",
+      "Failsafe auto-stop and EEPROM speed persistence",
+    ],
+    buildSteps: [
+      "Wire the Arduino Uno, L298N, HC-06 and 3 ultrasonic sensors per Readme.md pin map",
+      "Set the HC-06 module name to OBS_US_CAR (AT+NAMEOBS_US_CAR, PIN 1234)",
+      "Compile with arduino-cli for arduino:avr:uno and flash the Uno",
+      "Pair the app/remote to OBS_US_CAR over Classic Bluetooth",
+      "Drive in 4WD4M or switch to OBS_US for autonomous obstacle avoidance",
+    ],
+    controlMethods: [
+      "Classic Bluetooth app / ESP remote (4WD4M, OBS_US)",
+      "Mode switch push button (4WD4M <-> OBS_US)",
+    ],
+    prerequisites: [
+      "Arduino AVR core 1.8.x or later",
+      "HC-06 module configured as OBS_US_CAR",
+    ],
+    deliverables: [
+      "Genum_OBSTACLE_AVOIDANCE_CAR source tree (Arduino Uno)",
+      "Wiring reference and pin map",
+      "HC-06 setup and command reference",
+    ],
+    estimatedDuration: "1–2 hours",
+    sourceFolder: "Genum_OBSTACLE_AVOIDANCE_CAR",
+    documentationUrl: "",
+    videoUrl: "",
+    maintenanceNotes:
+      "OLED optional (0.9 inch or 1.3 inch I2C) not tested yet; Uno I2C A4/A5 conflicts with the left ultrasonic pins. Planned next mode: GSTR_CNTRL (gesture sensor TBD).",
+  },
 ];
 
 /**
@@ -881,14 +956,15 @@ export const catalogPackages: Product[] = [
  * `lib/catalog-extras-data.test.ts`. Do not edit by hand.
  */
 export const catalogExtrasMeta = {
-  generatedAt: "2026-12-15T14:35:22.771Z",
-  newestSourceUpdatedAt: "2026-12-10T10:42:56.628202+00:00",
+  generatedAt: "2026-12-30T12:00:00.000Z",
+  newestSourceUpdatedAt: "2026-12-30T00:00:00.000+00:00",
   counts: {
     models: 7,
-    packages: 5,
+    packages: 6,
   },
   sourceUpdatedAt: {
     "4wd4m-basic": "2026-12-10T10:42:56.628202+00:00",
+    "obstacle-avoidance-us": "2026-12-30T00:00:00.000+00:00",
     "2wd1m-basic": "2026-12-10T10:42:56.628202+00:00",
     "self-balancing-basic": "2026-12-10T10:42:56.628202+00:00",
     "esp32-remote": "2026-11-18T12:55:17.919+00:00",

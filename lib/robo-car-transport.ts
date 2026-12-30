@@ -104,6 +104,7 @@ export const MODE_TOKEN = {
   OBS_US: "OBS_US",
   OBS_IR: "OBS_IR",
   MAN: "MAN",
+  GSTR_CNTRL: "GSTR_CNTRL",
   ESP_CLI: "ESP_CLI",
   ESP_SER: "ESP_SER",
 } as const;

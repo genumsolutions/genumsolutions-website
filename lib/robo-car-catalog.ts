@@ -32,6 +32,7 @@ export type CarType =
   | "obstacle-us" // obstacle avoidance via ultrasonic
   | "obstacle-ir" // obstacle avoidance via IR
   | "path-follow" // IR line/path following
+  | "gstr-cntrl" // gesture control (planned, Arduino Uno car)
   | "rf-manual"; // manual RF (not BT/WiFi)
 
 export type ControlKind =
@@ -69,7 +70,7 @@ export interface RoboCarMode {
   /**
    * No firmware implements this mode yet (owner decision 2026-10-01).
    *
-   * Four of the seven modes are PLANNED: obstacle-us, obstacle-ir,
+   * Four of the eight modes are PLANNED: gstr-cntrl, obstacle-ir,
    * path-follow and rf-manual. `rf-manual`
    * is planned from the CAR's point of view because the physical ESP32
    * remote performs it, not the car.
@@ -149,13 +150,13 @@ export const ROBOCAR_MODES: RoboCarMode[] = [
     car: "Obstacle Avoider",
     wheel: "2/4 × BO motors",
     steering: "Skid-steer",
-    sensors: ["HC-SR04 / ultrasonic"],
-    transport: ["ble", "wifi", "classic-bt"],
+    sensors: ["3 × HC-SR04 ultrasonic (left, center, right)"],
+    transport: ["classic-bt"],
     remoteWith: "ESP REMOTE",
     controls: ["start-stop"],
     requiresConnection: true,
-    blurb: "Runs autonomous obstacle avoidance using an ultrasonic sensor.",
-    isPlanned: true,
+    blurb:
+      "Arduino Uno car with three HC-SR04 sensors, HC-06 Classic Bluetooth (OBS_US_CAR) and no Wi-Fi. Autonomous obstacle avoidance; OLED optional and not yet tested.",
   },
   {
     id: "obstacle-ir",
@@ -187,6 +188,23 @@ export const ROBOCAR_MODES: RoboCarMode[] = [
     controls: ["start-stop"],
     requiresConnection: true,
     blurb: "Follows an IR-detected line or path autonomously.",
+    isPlanned: true,
+  },
+  {
+    id: "gstr-cntrl",
+    name: "Gesture Control — GSTR_CNTRL",
+    token: "GSTR_CNTRL",
+    deviceIndex: 9,
+    car: "Gesture Car",
+    wheel: "2/4 × BO motors",
+    steering: "Skid-steer",
+    sensors: [],
+    transport: ["classic-bt"],
+    remoteWith: "ESP REMOTE",
+    controls: ["start-stop"],
+    requiresConnection: true,
+    blurb:
+      "Planned gesture-controlled mode for the Arduino Uno obstacle-avoidance car over Classic Bluetooth; gesture sensor and deck are TBD.",
     isPlanned: true,
   },
   {

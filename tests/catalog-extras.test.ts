@@ -78,7 +78,7 @@ describe("catalog-extras snapshot", () => {
     // About page renders offline must match live.
     expect(localProducts.length).toBe(RETAIL + extras.length);
     expect(catalogModels).toHaveLength(extras.filter((p) => p.category === "3D Models").length);
-    expect(catalogPackages).toHaveLength(5);
+    expect(catalogPackages).toHaveLength(6);
   });
 
   it("keeps the fields the clients render", () => {

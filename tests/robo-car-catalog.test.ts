@@ -16,9 +16,9 @@ import {
 } from "../lib/robo-car-catalog";
 
 /** Mirrors public.robo_car_modes_flags for the 7 active modes. */
-const DB_PLANNED = new Set(["obstacle-us", "obstacle-ir", "path-follow", "rf-manual"]);
-/** The three modes with real firmware behind them. */
-const DB_LIVE = new Set(["4wd4m", "2wd1m", "self-balancing"]);
+const DB_PLANNED = new Set(["gstr-cntrl", "obstacle-ir", "path-follow", "rf-manual"]);
+/** The four modes with real firmware behind them. */
+const DB_LIVE = new Set(["4wd4m", "2wd1m", "self-balancing", "obstacle-us"]);
 
 describe("mode names are app-compatible", () => {
   it("uses the em dash the database and the app use, never a middle dot", () => {
@@ -37,6 +37,7 @@ describe("mode names are app-compatible", () => {
       "obstacle-us": "Obstacle Avoidance \u2014 Ultrasonic",
       "obstacle-ir": "Obstacle Avoidance \u2014 IR",
       "path-follow": "Path Following \u2014 IR",
+      "gstr-cntrl": "Gesture Control \u2014 GSTR_CNTRL",
       "rf-manual": "Manual \u2014 RF",
     };
     for (const m of ROBOCAR_MODES) {
@@ -52,6 +53,7 @@ describe("mode names are app-compatible", () => {
       "obstacle-us": "Obstacle Avoider",
       "obstacle-ir": "Obstacle Avoider",
       "path-follow": "Line Follower",
+      "gstr-cntrl": "Gesture Car",
       "rf-manual": "RF Car",
     };
     for (const m of ROBOCAR_MODES) {
@@ -72,9 +74,9 @@ describe("planned modes match the database flag table", () => {
     }
   });
 
-  it("covers all seven modes between planned and live", () => {
-    expect(ROBOCAR_MODES).toHaveLength(7);
-    expect(DB_PLANNED.size + DB_LIVE.size).toBe(7);
+  it("covers all eight modes between planned and live", () => {
+    expect(ROBOCAR_MODES).toHaveLength(8);
+    expect(DB_PLANNED.size + DB_LIVE.size).toBe(8);
   });
 
   it("does not list the retired website modes", () => {
@@ -97,13 +99,15 @@ describe("planned modes match the database flag table", () => {
 describe("protocol tokens are unchanged", () => {
   it("keeps the wire token for every mode", () => {
     // These are what the firmware matches on. Renaming a display name must
-    // never touch these. The seven tokens are MODE_CMDS[] minus the retired
-    // ESP_SER / ESP_CLI: 4WD4M, PATH, OBS_US, OBS_IR, MAN, AUTO, 2WD1M.
+    // never touch these. The eight tokens are MODE_CMDS[] minus the retired
+    // ESP_SER / ESP_CLI plus GSTR_CNTRL: 4WD4M, PATH, OBS_US, OBS_IR, MAN, AUTO,
+    // 2WD1M, GSTR_CNTRL.
     const tokens: Record<string, string> = {
       "4wd4m": "4WD4M",
       "path-follow": "PATH",
       "obstacle-us": "OBS_US",
       "obstacle-ir": "OBS_IR",
+      "gstr-cntrl": "GSTR_CNTRL",
       "rf-manual": "MAN",
       "self-balancing": "AUTO",
       "2wd1m": "2WD1M",
@@ -115,15 +119,15 @@ describe("protocol tokens are unchanged", () => {
 
   it("has a unique token per mode", () => {
     const t = ROBOCAR_MODES.map((m) => m.token);
-    expect(new Set(t).size).toBe(7);
+    expect(new Set(t).size).toBe(8);
   });
 
-  it("has unique device indices across the seven modes", () => {
+  it("has unique device indices across the eight modes", () => {
     const idx = ROBOCAR_MODES.map((m) => m.deviceIndex);
-    expect(new Set(idx).size).toBe(7);
+    expect(new Set(idx).size).toBe(8);
   });
 
-  it("steps the cycle in the 7-mode firmware MODE_CMDS[] order", () => {
+  it("steps the cycle in the 8-mode catalogue order (GSTR_CNTRL appended)", () => {
     // The physical mode button cycles this order, so "Next mode" must match
     // it or the app and the car disagree about which mode comes next.
     expect(DEVICE_MODE_ORDER.map((m) => m.token)).toEqual([
@@ -134,6 +138,7 @@ describe("protocol tokens are unchanged", () => {
       "MAN",
       "AUTO",
       "2WD1M",
+      "GSTR_CNTRL",
     ]);
   });
 

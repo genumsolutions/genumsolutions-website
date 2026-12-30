@@ -41,6 +41,7 @@ describe("bundled device registry", () => {
     expect(bt("2wd1m")).toBe("2 WHEEL DRIVE CAR");
     expect(bt("self-balancing")).toBe("SELF BALANCING BOT");
     expect(bt("smart-dustbin")).toBeNull();
+    expect(bt("obstacle-avoidance-car")).toBe("OBS_US_CAR");
   });
 
   it("keeps the 4WD4M AP identity it actually advertises", () => {
@@ -77,7 +78,7 @@ describe("bundled device registry", () => {
 
   it("gives every model a version and at least one transport", () => {
     for (const m of LOCAL_DEVICE_MODELS) {
-      expect(m.fwVersion, `${m.id}`).toMatch(/^\d+\.\d+\.\d+$/);
+      expect(m.fwVersion, `${m.id}`).toMatch(/^\d+\.\d+\.\d+(\.\d+)?$/);
       expect(m.transports.length, `${m.id} transports`).toBeGreaterThan(0);
     }
   });

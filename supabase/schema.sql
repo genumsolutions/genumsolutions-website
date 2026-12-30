@@ -460,12 +460,13 @@ insert into public.robo_car_modes (id, name, token, device_index, car, wheel, st
   ('4wd4m', '4WD4M', '4WD4M', 0, '4-Wheel Drive', '4 × BO/brushed motors', 'Skid-steer (differential)', '[]', '["classic-bt","wifi"]', 'ESP REMOTE or app', '["drive-tank"]', true, 'A 4-motor drive car driven by direction (F/B/L/R) and speed.', 1),
   ('2wd1m', 'Bluetooth · 2WD + Servo (1M)', '2WD1M', 8, '2-wheel-drive', '1 × BO motor (rear)', '1 × servo (0..180, center 90)', '[]', '["ble","classic-bt"]', 'ESP REMOTE two-joystick', '["drive-2wd1m"]', true, 'One drive motor plus a steering servo. Speed is signed SPD (fwd +ve).', 2),
   ('self-balancing', 'Self-Balancing', 'AUTO', 6, 'Self-balancing', '2 × BO motors', 'Self-balance (PID)', '["MPU6050 IMU"]', '["ble","wifi","classic-bt"]', 'ESP REMOTE (PID tuning)', '["pid-auto"]', true, 'Balances itself in AUTO mode. The app/remote tune Kp/Ki/Kd OUT/OFF live.', 3),
-  ('obstacle-us', 'Obstacle Avoidance · Ultrasonic', 'OBS_US', 3, 'Obstacle avoider', '2/4 × BO motors', 'Skid-steer', '["HC-SR04 / ultrasonic"]', '["ble","wifi","classic-bt"]', 'ESP REMOTE', '["start-stop"]', true, 'Runs autonomous obstacle avoidance using an ultrasonic sensor.', 4),
+  ('obstacle-us', 'Obstacle Avoidance — Ultrasonic', 'OBS_US', 3, 'Obstacle Avoider', '2/4 × BO motors', 'Skid-steer', '["3 × HC-SR04 ultrasonic (left, center, right)"]', '["classic-bt"]', 'ESP REMOTE', '["start-stop"]', true, 'Arduino Uno car with three HC-SR04 sensors, HC-06 Classic Bluetooth (OBS_US_CAR) and no Wi-Fi. Autonomous obstacle avoidance; OLED optional and not yet tested.', 4),
   ('obstacle-ir', 'Obstacle Avoidance · IR', 'OBS_IR', 4, 'Obstacle avoider', '2/4 × BO motors', 'Skid-steer', '["IR / photodiode pair"]', '["ble","wifi","classic-bt"]', 'ESP REMOTE', '["start-stop"]', true, 'Autonomous obstacle avoidance driven by IR sensors.', 5),
   ('website-client', 'Website Controlled · Client', 'ESP_CLI', 7, 'Website car', '2/4 × BO motors', 'Skid-steer', '[]', '["wifi"]', 'Browser / app', '["weblink"]', false, 'The ESP32 is a WiFi client; the browser/app acts as the control server.', 6),
   ('website-server', 'Website Controlled · Server', 'ESP_SER', 1, 'Website car', '2/4 × BO motors', 'Skid-steer', '[]', '["wifi"]', 'Browser / app', '["weblink"]', false, 'The ESP32 hosts its own web page; open its IP to drive it.', 7),
   ('path-follow', 'Path Following · IR', 'PATH', 2, 'Line follower', '2/4 × BO motors', 'Skid-steer', '["IR line sensors"]', '["ble","wifi","classic-bt"]', 'ESP REMOTE', '["start-stop"]', true, 'Follows an IR-detected line or path autonomously.', 8),
-  ('rf-manual', 'Manual · RF', 'MAN', 5, 'RF car', '2/4 × BO motors', 'Skid-steer', '[]', '["rf"]', 'RF hand-held remote', '["drive-tank"]', false, 'Manual control over RF modules (not BT or WiFi) - drive with the RF handset.', 9)
+  ('rf-manual', 'Manual · RF', 'MAN', 5, 'RF car', '2/4 × BO motors', 'Skid-steer', '[]', '["rf"]', 'RF hand-held remote', '["drive-tank"]', false, 'Manual control over RF modules (not BT or WiFi) - drive with the RF handset.', 9),
+  ('gstr-cntrl', 'Gesture Control — GSTR_CNTRL', 'GSTR_CNTRL', 9, 'Gesture Car', '2/4 × BO motors', 'Skid-steer', '[]', '["classic-bt"]', 'ESP REMOTE', '["start-stop"]', true, 'Planned gesture-controlled mode for the Arduino Uno obstacle-avoidance car over Classic Bluetooth; gesture sensor and deck are TBD.', 10)
 on conflict (id) do nothing;
 
 -- ===== SERVICES (manageable from admin) =====
@@ -888,7 +889,7 @@ insert into public.project_categories
   '["directional","servo","pid","start-stop","weblink","slider"]',
   '{"directional":"Directional drive","servo":"Servo steering","pid":"PID self-balance","start-stop":"Start/stop control","weblink":"Web link control","slider":"Speed slider"}',
   '{"directional":"Move forward/backward/left/right with speed control","servo":"Control steering servo angle (0-180)","pid":"Self-balancing with Kp/Ki/Kd tuning","start-stop":"Start and stop motors remotely","weblink":"Control via web browser over WiFi","slider":"Adjust speed with slider control"}',
-  '["4wd4m","2wd1m","self-balancing","obstacle-us","obstacle-ir","path-follow","rf-manual"]',
+  '["4wd4m","2wd1m","self-balancing","obstacle-us","obstacle-ir","path-follow","rf-manual","gstr-cntrl"]',
   1),
 ('home-automation', 'Smart Home', 'home', null, 'relay',
   '[{"name":"ESP32 / ESP8266","role":"controller"},{"name":"Relay modules","role":"outputs"},{"name":"DHT / BME sensors","role":"environment"},{"name":"IR & motion","role":"detection"}]',
@@ -1072,6 +1073,51 @@ on conflict (id) do update set
   control_methods = excluded.control_methods, prerequisites = excluded.prerequisites,
   deliverables = excluded.deliverables, car_mode_id = excluded.car_mode_id,
   sort_order = excluded.sort_order, updated_at = now();
+
+-- Obstacle Avoidance Car (Arduino Uno) project package — added 2026-12-30
+insert into public.products (
+  id, name, category, project_category, product_type, inventory_type,
+  price, price_label, sku, stock, active, badge,
+  description, note, source_folder, estimated_duration,
+  project_overview, objectives, materials_required, learning_outcomes,
+  build_steps, control_methods, prerequisites, deliverables,
+  documentation_url, video_url, maintenance_notes, car_mode_id, sort_order
+) values (
+  'obstacle-avoidance-us',
+  'Obstacle-Avoidance Car — Ultrasonic',
+  'Robot Cars', 'robocar', 'Project package', 'Catalog',
+  0, 'Request quote', 'GEN-OBSUSCAR', 0, true, 'obstacle-us',
+  'Arduino Uno obstacle-avoidance car built from the GENUM UNO reference project. Three HC-SR04 ultrasonic sensors (left, center, right) with an L298N 4-motor drive, HC-06 Classic Bluetooth only, passive buzzer and mode switch button. Drive manually in 4WD4M mode or run autonomous OBS_US obstacle avoidance. No Wi-Fi. GSTR_CNTRL is the next planned mode. OLED is not part of the tested hardware yet.',
+  'Arduino Uno car with 3 ultrasonic sensors and Classic Bluetooth only (OBS_US_CAR). OBS_US firmware available; OLED optional and not yet tested.',
+  'Genum_OBSTACLE_AVOIDANCE_CAR', '1–2 hours',
+  'An Arduino Uno robot car with three HC-SR04 ultrasonic sensors, HC-06 Classic Bluetooth (device name OBS_US_CAR) and a 4-motor L298N drive. The reference obstacle-avoidance logic is ported to the GENUM fleet protocol (4WD4M manual, OBS_US autonomous, CAPS/STATE telemetry). Classic Bluetooth only, no Wi-Fi.',
+  '["Classic Bluetooth manual drive (4WD4M, HC-06 on pins 2/3)","Autonomous 3-sensor obstacle avoidance (OBS_US)","Buzzer and mode-switch hardware feedback","Fleet CAPS/STATE protocol compatibility","Planned gesture-control mode GSTR_CNTRL"]',
+  '["Arduino Uno","HC-06 Bluetooth module","L298N motor driver","4 × BO/brushed motors","3 × HC-SR04 ultrasonic sensors","Passive buzzer","Mode switch push button","Battery pack"]',
+  '["Ultrasonic ranging with three HC-SR04 sensors","Non-blocking motor ramping and pivot timing","HC-06 Classic Bluetooth serial control","Fleet command protocol (4WD4M / OBS_US / CAPS / STATE)","Failsafe auto-stop and EEPROM speed persistence"]',
+  '["Wire the Arduino Uno, L298N, HC-06 and 3 ultrasonic sensors per Readme.md pin map","Set the HC-06 module name to OBS_US_CAR (AT+NAMEOBS_US_CAR, PIN 1234)","Compile with arduino-cli for arduino:avr:uno and flash the Uno","Pair the app/remote to OBS_US_CAR over Classic Bluetooth","Drive in 4WD4M or switch to OBS_US for autonomous obstacle avoidance"]',
+  '["Classic Bluetooth app / ESP remote (4WD4M, OBS_US)","Mode switch push button (4WD4M <-> OBS_US)"]',
+  '["Arduino AVR core 1.8.x or later","HC-06 module configured as OBS_US_CAR"]',
+  '["Genum_OBSTACLE_AVOIDANCE_CAR source tree (Arduino Uno)","Wiring reference and pin map","HC-06 setup and command reference"]',
+  '', '',
+  'OLED optional (0.9 inch or 1.3 inch I2C) not tested yet; Uno I2C A4/A5 conflicts with the left ultrasonic pins. Planned next mode: GSTR_CNTRL (gesture sensor TBD).',
+  'obstacle-us', 6
+)
+on conflict (id) do update set
+  name = excluded.name, category = excluded.category,
+  project_category = excluded.project_category,
+  product_type = excluded.product_type, inventory_type = excluded.inventory_type,
+  price = excluded.price, price_label = excluded.price_label, sku = excluded.sku,
+  stock = excluded.stock, active = excluded.active, badge = excluded.badge,
+  description = excluded.description, note = excluded.note,
+  source_folder = excluded.source_folder,
+  estimated_duration = excluded.estimated_duration,
+  project_overview = excluded.project_overview,
+  objectives = excluded.objectives, materials_required = excluded.materials_required,
+  learning_outcomes = excluded.learning_outcomes, build_steps = excluded.build_steps,
+  control_methods = excluded.control_methods, prerequisites = excluded.prerequisites,
+  deliverables = excluded.deliverables, documentation_url = excluded.documentation_url,
+  video_url = excluded.video_url, maintenance_notes = excluded.maintenance_notes,
+  car_mode_id = excluded.car_mode_id, sort_order = excluded.sort_order, updated_at = now();
 
 -- Fix drone products: move from 'Pre-packaged Kits' to 'Drones & Aerial'
 -- so they map to the 'drones' controller category instead of 'robocar'.
