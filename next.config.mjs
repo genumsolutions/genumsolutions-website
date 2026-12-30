@@ -25,6 +25,7 @@ const nextConfig = {
       { protocol: "https", hostname: "jxgmbodzkmxanuwfaqxo.supabase.co" },
     ],
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 3600,
   },
   async redirects() {
     const canonicalHost = new URL(CANONICAL_SITE_URL).host;
@@ -115,6 +116,28 @@ const nextConfig = {
       {
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      // Cache public catalog reads at the Vercel edge so repeat visitors do
+      // not re-hit Supabase on every page load (reduces egress).
+      {
+        source: "/api/products",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=60, stale-while-revalidate=300" }],
+      },
+      {
+        source: "/api/services",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=60, stale-while-revalidate=300" }],
+      },
+      {
+        source: "/api/print",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=60, stale-while-revalidate=300" }],
+      },
+      {
+        source: "/api/project-components",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=60, stale-while-revalidate=300" }],
+      },
+      {
+        source: "/api/project-pricing/:path*",
+        headers: [{ key: "Cache-Control", value: "public, s-maxage=60, stale-while-revalidate=300" }],
       },
     ];
   },
