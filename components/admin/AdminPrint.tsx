@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { inputClass, cardRow, cardRowText } from "../../lib/styles";
 import {
   defaultPrintSettings,
@@ -385,6 +385,32 @@ function billedGramCost(costing: PrintCosting): number {
 
 export default function AdminPrint({ products, onProductsChange, setMessage, canDelete }: Props) {
   const [section, setSection] = useState<Section>("Catalog");
+  // 2026-12-30: keep the active section chip visible with the minimum scroll.
+  // No movement when the chip is already on screen; no animation on first paint.
+  const sectionStripRef = useRef<HTMLDivElement>(null);
+  const sectionChipRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const sectionChipMounted = useRef(false);
+  useEffect(() => {
+    const strip = sectionStripRef.current;
+    const chip = sectionChipRefs.current[section];
+    if (!strip || !chip) return;
+    const first = !sectionChipMounted.current;
+    sectionChipMounted.current = true;
+    const edge = 16;
+    const chipRect = chip.getBoundingClientRect();
+    const stripRect = strip.getBoundingClientRect();
+    const chipWidth = chipRect.width;
+    const left = chipRect.left - stripRect.left + strip.scrollLeft;
+    const right = left + chipWidth;
+    const min = strip.scrollLeft + edge;
+    const max = strip.scrollLeft + strip.clientWidth - edge;
+    let target: number | null = null;
+    if (chipWidth + edge * 2 >= strip.clientWidth) target = Math.max(0, left - edge);
+    else if (left < min) target = Math.max(0, left - edge);
+    else if (right > max) target = Math.max(0, right + edge - strip.clientWidth);
+    if (target === null) return;
+    strip.scrollTo({ left: target, behavior: first ? "auto" : "smooth" });
+  }, [section]);
   const [loaded, setLoaded] = useState(false);
   const [settings, setSettings] = useState<PrintSettings>(defaultPrintSettings);
   const [categories, setCategories] = useState<PrintCategory[]>([]);
@@ -487,10 +513,13 @@ export default function AdminPrint({ products, onProductsChange, setMessage, can
 
   return (
     <div className="mt-4 min-w-0">
-      <div className="flex gap-1.5 overflow-x-auto border-b border-line pb-3">
+      <div ref={sectionStripRef} className="flex gap-1.5 overflow-x-auto border-b border-line pb-3">
         {SECTIONS.map((item) => (
           <button
             key={item}
+            ref={(node) => {
+              sectionChipRefs.current[item] = node;
+            }}
             type="button"
             onClick={() => setSection(item)}
             aria-current={section === item ? "page" : undefined}
