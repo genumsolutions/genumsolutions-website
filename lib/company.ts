@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: dark-theme Danger Zone card + visible scrollbars in admin panels (acc5fdf7f1cde80ef71e927b87eb387baeceeaf5)",
-  updatedAt: "2026-12-30T03:58:08.331Z",
+    "OTA · fix: admin sub-tab elongation/highlight/scroll + Danger Zone preference reconciliation on connect (f04ad2e4158930e5bc7c33d8c86fe4cc5bfa5983)",
+  updatedAt: "2026-12-30T05:54:58.134Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · fix: dark-theme Danger Zone card + visible scrollbars in admin panels (b2ef8db37316e19beef3a31a5746e75078397cdc)",
-  updatedAt: "2026-12-30T03:56:39.114Z",
+    "OTA · fix: admin sub-tab elongation/highlight/scroll + Danger Zone preference reconciliation on connect + consolidated schema catch-up (dfedc6a366c04a536aae42791b4b7b1df9f7ec02)",
+  updatedAt: "2026-12-30T05:53:31.753Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: dark-theme Danger Zone card + visible scrollbars in admin panels (0a58f13012bcec02415abdcdfca64ebe7301bc84)",
-  updatedAt: "2026-12-30T03:58:24.340Z",
+    "OTA · fix: admin sub-tab elongation/highlight/scroll + Danger Zone preference reconciliation on connect + consolidated schema catch-up (1d99a683f649bc224f24d67d394f5fe02decd032)",
+  updatedAt: "2026-12-30T05:55:07.229Z",
 };
 
 /**
