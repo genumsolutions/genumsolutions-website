@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: update catalog checks for obstacle-avoidance package (166fa2e8b90a8d03261b12318198b97e71ec88ef)",
-  updatedAt: "2026-12-30T16:43:39.300Z",
+    "OTA · fix: OBS_US speed stop, telemetry Dir row and bounded OLED column (c975adcf1196bd3ee1eebc822cf7cee5564cdcf0)",
+  updatedAt: "2026-12-31T17:36:13.004Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: update catalog checks for obstacle-avoidance package (b1e06df3619a3f1a65fb0ac4bb62a12ff9ec5c32)",
-  updatedAt: "2026-12-30T16:43:24.289Z",
+    "OTA · fix: OBS_US speed stop, telemetry Dir row and bounded OLED column (abc998ec321fc4537b7e329d0544575e96e2add2)",
+  updatedAt: "2026-12-31T17:35:44.260Z",
 };
 
 /**
