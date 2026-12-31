@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (a8ac1b5e1baf)",
-  updatedAt: "2026-12-31T22:25:35.141Z",
+    "OTA · fix: clean up Control Panel tabs and remove duplicate info (55fb3cac1b27a5d99d1da2be1f07de25a373684b)",
+  updatedAt: "2026-12-31T22:52:53.477Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (a290ba101091)",
-  updatedAt: "2026-12-31T22:19:08.046Z",
+    "OTA · fix: clean up Control Panel tabs and remove duplicate info (1b2a2ed9d51b1e635cacc1b1e205c7f7b42f91ce)",
+  updatedAt: "2026-12-31T22:52:17.175Z",
 };
 
 /**
