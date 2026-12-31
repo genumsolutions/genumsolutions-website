@@ -61,6 +61,8 @@ export interface CarTelemetry {
   leftDist?: number;
   centerDist?: number;
   rightDist?: number;
+  /** OBS_US user-adjustable avoid distance in cm (DIST=). */
+  distNear?: number;
   id?: string;
   // AUTO live PID
   kp?: number;
@@ -128,15 +130,15 @@ export function parseTelemetryLine(line: string, into: CarTelemetry): void {
 
   // STATE;MODE=2WD1M;SPD=120;TRIM=0;STATUS=Forward
   if (up.startsWith("STATE")) {
-    const body = l.split(/[;:]/);
-    let i = 1;
-    while (i < body.length) {
-      const key = body[i]?.toUpperCase();
-      const val = body[i + 1];
-      if (!key || val === undefined) {
-        i += 1;
-        continue;
-      }
+    // Parse `KEY=VAL` and legacy `KEY:VAL` tokens (the car firmware uses '=').
+    const body = l.split(";");
+    for (let i = 1; i < body.length; i++) {
+      const part = body[i] ?? "";
+      const eq = part.indexOf("=");
+      const sep = eq >= 0 ? eq : part.indexOf(":");
+      if (sep <= 0) continue;
+      const key = part.slice(0, sep).trim().toUpperCase();
+      const val = part.slice(sep + 1).trim();
       if (key === "MODE") into.mode = normalizeModeToken(val);
       else if (key === "SPD") into.speed = Number(val) || 0;
       else if (key === "TRIM") into.trim = Number(val) || 0;
@@ -146,7 +148,7 @@ export function parseTelemetryLine(line: string, into: CarTelemetry): void {
       else if (key === "L") into.leftDist = Number(val);
       else if (key === "C") into.centerDist = Number(val);
       else if (key === "R") into.rightDist = Number(val);
-      i += 2;
+      else if (key === "DIST") into.distNear = Number(val);
     }
     return;
   }
