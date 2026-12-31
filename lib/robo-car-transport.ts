@@ -57,6 +57,11 @@ export interface CarTelemetry {
   speed?: number;
   trim?: number;
   status?: string;
+  direction?: string;
+  leftDist?: number;
+  centerDist?: number;
+  rightDist?: number;
+  id?: string;
   // AUTO live PID
   kp?: number;
   ki?: number;
@@ -136,6 +141,11 @@ export function parseTelemetryLine(line: string, into: CarTelemetry): void {
       else if (key === "SPD") into.speed = Number(val) || 0;
       else if (key === "TRIM") into.trim = Number(val) || 0;
       else if (key === "STATUS") into.status = val;
+      else if (key === "DIR") into.direction = val;
+      else if (key === "ID") into.id = val;
+      else if (key === "L") into.leftDist = Number(val);
+      else if (key === "C") into.centerDist = Number(val);
+      else if (key === "R") into.rightDist = Number(val);
       i += 2;
     }
     return;
