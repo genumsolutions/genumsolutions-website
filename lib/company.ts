@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · docs: correct obstacle car motor driver to L298P shield (8138cd9df8fd1ac18464e67ad7fa09ac0209d3b4)",
-  updatedAt: "2026-12-31T19:10:45.677Z",
+    "OTA · fix: remove duplicate OBS telemetry controls; finish L298P cleanup (d3cd165f32839483f155d6ab401c551b904dc2bb)",
+  updatedAt: "2026-12-31T19:47:45.277Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · test: allow merged isStaff destructure in admin gate check (fc25e910a2562631c51ec4a5d0463ab87a27b874)",
-  updatedAt: "2026-12-31T19:24:52.415Z",
+    "OTA · fix: remove duplicate OBS telemetry controls; finish L298P cleanup (bd7b7a2b648640ffe94e838ec1b48c9107bfb5ff)",
+  updatedAt: "2026-12-31T19:46:26.337Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · docs: correct obstacle car motor driver to L298P shield (24cd51ea539e86ff5957b97e2d0dbec140e3b93c)",
-  updatedAt: "2026-12-31T19:11:22.110Z",
+    "OTA · fix: remove duplicate OBS telemetry controls; finish L298P cleanup (1f3e95ad5d25c85bfd762268fe57f35f88ed6e6f)",
+  updatedAt: "2026-12-31T19:47:40.919Z",
 };
 
 /**
