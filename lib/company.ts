@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: OBS_US speed stop, telemetry Dir row and bounded OLED column (c975adcf1196bd3ee1eebc822cf7cee5564cdcf0)",
-  updatedAt: "2026-12-31T17:36:13.004Z",
+    "OTA · fix: mode cycle, OBS avoid distance, quiet PWM, latency and telemetry layout (ef13f53817926ca393dd5d6cb4a523b8f771a35f)",
+  updatedAt: "2026-12-31T18:57:16.226Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: OBS_US speed stop, telemetry Dir row and bounded OLED column (abc998ec321fc4537b7e329d0544575e96e2add2)",
-  updatedAt: "2026-12-31T17:35:44.260Z",
+    "OTA · fix: mode cycle, OBS avoid distance, quiet PWM, latency and telemetry layout (13cc64dddabc34767878bee942190dcf7a54b7de)",
+  updatedAt: "2026-12-31T18:57:19.640Z",
 };
 
 /**
