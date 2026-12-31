@@ -97,12 +97,12 @@ export type AppInfo = {
  * the manifest first (lib/download-apps.ts).
  */
 export const androidApp: AppInfo = {
-  version: "1.0.0.3",
-  versionCode: 161,
-  sizeLabel: "40.5 MB",
+  version: "1.0.0.5",
+  versionCode: 163,
+  sizeLabel: "40.6 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-1.0.0.3.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.5.apk",
   latestApkUrl:
     "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-1.0.0.3.apk",
   releaseUrl:
@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: remove duplicate OBS telemetry controls; finish L298P cleanup (d3cd165f32839483f155d6ab401c551b904dc2bb)",
-  updatedAt: "2026-12-31T19:47:45.277Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (a8ac1b5e1baf)",
+  updatedAt: "2026-12-31T22:25:35.141Z",
 };
 
 /**
@@ -217,12 +217,12 @@ export async function getLiveAppInfo(): Promise<AppInfo> {
  * Synced from release-shop.json by scripts/sync-app-fallback.mjs.
  */
 export const shopApp: AppInfo = {
-  version: "1.0.0.0",
-  versionCode: 120,
+  version: "1.0.0.1",
+  versionCode: 121,
   sizeLabel: "37.8 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-shop-1.0.0.0.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-1.0.0.1.apk",
   latestApkUrl:
     "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-shop-1.0.0.0.apk",
   releaseUrl:
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · fix: remove duplicate OBS telemetry controls; finish L298P cleanup (bd7b7a2b648640ffe94e838ec1b48c9107bfb5ff)",
-  updatedAt: "2026-12-31T19:46:26.337Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (7dbc838d4a24)",
+  updatedAt: "2026-12-31T21:25:17.649Z",
 };
 
 /**
@@ -245,12 +245,12 @@ export const shopApp: AppInfo = {
  * the original app ever being offered under the remote name, and it stays.
  */
 export const remoteApp: AppInfo = {
-  version: "1.0.0.3",
-  versionCode: 161,
-  sizeLabel: "38.8 MB",
+  version: "1.0.0.5",
+  versionCode: 163,
+  sizeLabel: "38.9 MB",
   arch: "Android · 64-bit",
   apkUrl:
-    "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-remote-1.0.0.3.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.5.apk",
   latestApkUrl:
     "https://github.com/genumsolutions/genumsolutions-website/releases/download/apk-release-2026-12-30/genum-solutions-remote-1.0.0.3.apk",
   releaseUrl:
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: remove duplicate OBS telemetry controls; finish L298P cleanup (1f3e95ad5d25c85bfd762268fe57f35f88ed6e6f)",
-  updatedAt: "2026-12-31T19:47:40.919Z",
+    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (a290ba101091)",
+  updatedAt: "2026-12-31T22:19:08.046Z",
 };
 
 /**
