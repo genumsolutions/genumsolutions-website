@@ -884,7 +884,7 @@ export const catalogPackages: Product[] = [
     productType: "Project package",
     note: "Arduino Uno car with 3 ultrasonic sensors and Classic Bluetooth only (OBS_US_CAR). OBS_US firmware available; OLED optional and not yet tested.",
     description:
-      "Arduino Uno obstacle-avoidance car built from the GENUM UNO reference project. Three HC-SR04 ultrasonic sensors (left, center, right) with an L298N 4-motor drive, HC-06 Classic Bluetooth only, passive buzzer and mode switch button. Drive manually in 4WD4M mode or run autonomous OBS_US obstacle avoidance. No Wi-Fi. GSTR_CNTRL is the next planned mode. OLED is not part of the tested hardware yet.",
+      "Arduino Uno obstacle-avoidance car built from the GENUM UNO reference project. Three HC-SR04 ultrasonic sensors (left, center, right) with an L298P shield 4-motor drive, HC-06 Classic Bluetooth only, passive buzzer and mode switch button. Drive manually in 4WD4M mode or run autonomous OBS_US obstacle avoidance. No Wi-Fi. GSTR_CNTRL is the next planned mode. OLED is not part of the tested hardware yet.",
     specs: [],
     audience: "Students, schools, hobbyists, and makers",
     difficulty: "Beginner",
@@ -897,7 +897,7 @@ export const catalogPackages: Product[] = [
     active: true,
     badge: "obstacle-us",
     projectOverview:
-      "An Arduino Uno robot car with three HC-SR04 ultrasonic sensors, HC-06 Classic Bluetooth (device name OBS_US_CAR) and a 4-motor L298N drive. The reference obstacle-avoidance logic is ported to the GENUM fleet protocol (4WD4M manual, OBS_US autonomous, CAPS/STATE telemetry). Classic Bluetooth only, no Wi-Fi.",
+      "An Arduino Uno robot car with three HC-SR04 ultrasonic sensors, HC-06 Classic Bluetooth (device name OBS_US_CAR) and a 4-motor L298P shield drive. The reference obstacle-avoidance logic is ported to the GENUM fleet protocol (4WD4M manual, OBS_US autonomous, CAPS/STATE telemetry). Classic Bluetooth only, no Wi-Fi.",
     objectives: [
       "Classic Bluetooth manual drive (4WD4M, HC-06 on pins 2/3)",
       "Autonomous 3-sensor obstacle avoidance (OBS_US)",
@@ -908,7 +908,7 @@ export const catalogPackages: Product[] = [
     materialsRequired: [
       "Arduino Uno",
       "HC-06 Bluetooth module",
-      "L298N motor driver",
+      "L298P motor driver shield",
       "4 × BO/brushed motors",
       "3 × HC-SR04 ultrasonic sensors",
       "Passive buzzer",
@@ -923,7 +923,7 @@ export const catalogPackages: Product[] = [
       "Failsafe auto-stop and EEPROM speed persistence",
     ],
     buildSteps: [
-      "Wire the Arduino Uno, L298N, HC-06 and 3 ultrasonic sensors per Readme.md pin map",
+      "Wire the Arduino Uno, L298P shield, HC-06 and 3 ultrasonic sensors per Readme.md pin map",
       "Set the HC-06 module name to OBS_US_CAR (AT+NAMEOBS_US_CAR, PIN 1234)",
       "Compile with arduino-cli for arduino:avr:uno and flash the Uno",
       "Pair the app/remote to OBS_US_CAR over Classic Bluetooth",
@@ -933,10 +933,7 @@ export const catalogPackages: Product[] = [
       "Classic Bluetooth app / ESP remote (4WD4M, OBS_US)",
       "Mode switch push button (4WD4M <-> OBS_US)",
     ],
-    prerequisites: [
-      "Arduino AVR core 1.8.x or later",
-      "HC-06 module configured as OBS_US_CAR",
-    ],
+    prerequisites: ["Arduino AVR core 1.8.x or later", "HC-06 module configured as OBS_US_CAR"],
     deliverables: [
       "Genum_OBSTACLE_AVOIDANCE_CAR source tree (Arduino Uno)",
       "Wiring reference and pin map",
