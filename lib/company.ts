@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: mode cycle, OBS avoid distance, quiet PWM, latency and telemetry layout (ef13f53817926ca393dd5d6cb4a523b8f771a35f)",
-  updatedAt: "2026-12-31T18:57:16.226Z",
+    "OTA · docs: correct obstacle car motor driver to L298P shield (8138cd9df8fd1ac18464e67ad7fa09ac0209d3b4)",
+  updatedAt: "2026-12-31T19:10:45.677Z",
 };
 
 /**
@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "OTA · fix: update catalog checks for obstacle-avoidance package (4497bad135a4a60b011e833c0d92eb30d9ad74bd)",
-  updatedAt: "2026-12-30T16:41:51.670Z",
+    "OTA · test: allow merged isStaff destructure in admin gate check (fc25e910a2562631c51ec4a5d0463ab87a27b874)",
+  updatedAt: "2026-12-31T19:24:52.415Z",
 };
 
 /**
@@ -259,8 +259,8 @@ export const remoteApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: mode cycle, OBS avoid distance, quiet PWM, latency and telemetry layout (13cc64dddabc34767878bee942190dcf7a54b7de)",
-  updatedAt: "2026-12-31T18:57:19.640Z",
+    "OTA · docs: correct obstacle car motor driver to L298P shield (24cd51ea539e86ff5957b97e2d0dbec140e3b93c)",
+  updatedAt: "2026-12-31T19:11:22.110Z",
 };
 
 /**
