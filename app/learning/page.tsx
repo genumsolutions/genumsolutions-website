@@ -38,7 +38,7 @@ export default async function LearningPage() {
           Programs that build skills.
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-          GENUM&apos;s source curriculum combines 100+ age-banded STEM projects with modular
+          GENUM&apos;s source curriculum combines age-banded STEM projects with modular
           robotics, teacher enablement, and measurable pilot support.
         </p>
         {trainingPrograms.length === 0 && (
