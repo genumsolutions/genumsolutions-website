@@ -87,7 +87,7 @@ export default async function LearningPage() {
             Age-banded project examples.
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-            Age-banded project examples from our 100+ project curriculum catalog.
+            Age-banded project examples from our hands-on project curriculum catalog.
           </p>
           {highlights.length === 0 && (
             <p className="mt-6 rounded-2xl border border-line bg-white p-5 text-sm leading-6 text-slate-600">
