@@ -231,8 +231,8 @@ export const shopApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.shop",
   notes:
-    "Fully native rebuild: native UI, native auth, shared Supabase data, in-app updates. (7dbc838d4a24)",
-  updatedAt: "2026-12-31T21:25:17.649Z",
+    "OTA · chore(catalog): regenerate bundled products after 3D model SKU fill (34447bf86ebe97a208060a07912e136b878c9867)",
+  updatedAt: "2027-01-01T15:00:33.893Z",
 };
 
 /**
