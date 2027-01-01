@@ -68,7 +68,7 @@ export default function AdminLearning({
         rows={curricula}
         onChange={setCurricula}
         caption="Curriculum highlights"
-        hint="Age-band skills for the app home screen."
+        hint="Age-band skills for the app home screen. Add new highlights from the admin panel."
         canDelete={canDelete}
         setMessage={setMessage}
       />

@@ -29,6 +29,11 @@ export default function ProductCard({ product }: { product: Product }) {
   const stock = typeof product.stock === "number" ? product.stock : 0;
   const outOfStock = stock <= 0;
   const lowStock = stock > 0 && stock <= 3;
+  // Project packages get their own detail page (materials, build steps, ...).
+  const detailHref =
+    product.productType === "Project package"
+      ? `/projects/${product.id}`
+      : `/products/${product.id}`;
 
   return (
     <div
@@ -37,7 +42,7 @@ export default function ProductCard({ product }: { product: Product }) {
       }`}
     >
       <Link
-        href={`/products/${product.id}`}
+        href={detailHref}
         aria-label={`Open ${product.name}`}
         className="relative block aspect-square w-full overflow-hidden bg-mist"
       >
@@ -62,7 +67,7 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
       </Link>
       <Link
-        href={`/products/${product.id}`}
+        href={detailHref}
         aria-label={`Open ${product.name}`}
         className="block px-3 pb-3 pt-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
       >
