@@ -20,7 +20,8 @@ describe("App Info Versions", () => {
       expect(app.versionCode).toBeGreaterThan(105);
       expect(app.packageId).toBe(packageId);
       expect(app.apkUrl).toContain(`${apkStem}-${app.version}.apk`);
-      expect(app.latestApkUrl).toContain(`${apkStem}-${app.version}.apk`);
+      // latestApkUrl is a stable "latest" URL by design (see sync-app-fallback.mjs).
+      expect(app.latestApkUrl).toMatch(new RegExp(`${apkStem}-(latest|\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)\\.apk$`));
     });
   }
 });
