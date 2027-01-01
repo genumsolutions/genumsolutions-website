@@ -97,11 +97,22 @@ async function main() {
             ? `${manifest.size_mb.toFixed(1)} MB`
             : null;
     if (sizeLabel) block = replaceLiteral(block, "sizeLabel", JSON.stringify(sizeLabel));
+    const apkStem =
+      app.key === "androidApp"
+        ? "genum-solutions"
+        : app.key === "shopApp"
+          ? "genum-solutions-shop"
+          : "genum-solutions-remote";
     const apkUrl =
       typeof manifest.apkUrl === "string" && manifest.apkUrl
         ? manifest.apkUrl
-        : `${BASE}/${app.key === "androidApp" ? "genum-solutions" : app.key === "shopApp" ? "genum-solutions-shop" : "genum-solutions-remote"}-${version}.apk`;
+        : `${BASE}/${apkStem}-${version}.apk`;
     block = replaceLiteral(block, "apkUrl", JSON.stringify(apkUrl));
+    const latestApkUrl =
+      typeof manifest.latestApkUrl === "string" && manifest.latestApkUrl
+        ? manifest.latestApkUrl
+        : apkUrl;
+    block = replaceLiteral(block, "latestApkUrl", JSON.stringify(latestApkUrl));
     if (typeof manifest.notes === "string" && manifest.notes) {
       block = replaceLiteral(block, "notes", JSON.stringify(manifest.notes));
     }

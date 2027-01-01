@@ -145,10 +145,10 @@ describe("androidApp fallback shape (guard against sync-app-fallback corruption)
     expect(androidApp.arch.length).toBeGreaterThan(0);
   });
 
-  it("points APK download URLs at the shared GitHub release", () => {
+  it("points APK download URLs at the shared app-releases bucket", () => {
     for (const url of [androidApp.apkUrl, androidApp.latestApkUrl]) {
       expect(url.startsWith("https://")).toBe(true);
-      expect(url).toContain("github.com/genumsolutions/genumsolutions-website/releases/");
+      expect(url).toContain("/storage/v1/object/public/app-releases/");
     }
     expect(androidApp.releaseUrl.startsWith("https://")).toBe(true);
   });
