@@ -111,8 +111,8 @@ export const androidApp: AppInfo = {
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix(deck): hide empty merged row above non-robocar deck cards in landscape (3050f833767b983b40081de5cdb88b3906eed840)",
-  updatedAt: "2027-01-01T10:10:14.832Z",
+    "OTA · chore(catalog): sync bundled products with website 3D model SKU fill (bff6a7f90ec9d639f71f98e23aac5bcc940665a5)",
+  updatedAt: "2027-01-01T15:53:34.122Z",
 };
 
 /**
