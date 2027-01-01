@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { ChevronDown, Search } from "lucide-react";
+import Link from "next/link";
 import type { Product } from "../lib/catalog";
 import { paginate, PAGE_SIZE } from "../lib/catalog";
 import { useCart } from "./cart-provider";
@@ -194,11 +195,18 @@ export default function ProjectsCatalog({
               <span className="font-bold text-slate-600">Materials:</span>{" "}
               {stub.materials.join(" · ")}
             </p>
+            <Link
+              href="/learning"
+              className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-navy hover:underline"
+            >
+              See curriculum <ChevronDown size={10} aria-hidden="true" />
+            </Link>
           </article>
         ))}
         {filtered.length === 0 && stubProjects.length === 0 && (
           <p className="col-span-full py-8 text-center text-sm text-slate-500">
-            No projects found matching your filters.
+            No projects found matching your filters. Try clearing the search or
+            category filter.
           </p>
         )}
         {filtered.length === 0 && stubProjects.length > 0 && (
