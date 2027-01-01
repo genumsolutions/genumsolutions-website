@@ -104,15 +104,15 @@ export const androidApp: AppInfo = {
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.5.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-1.0.0.5.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-latest.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release.json",
   appsPagePath: "/app",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.app",
   notes:
-    "OTA · fix: clean up Control Panel tabs and remove duplicate info (55fb3cac1b27a5d99d1da2be1f07de25a373684b)",
-  updatedAt: "2026-12-31T22:52:53.477Z",
+    "OTA · fix(deck): hide empty merged row above non-robocar deck cards in landscape (3050f833767b983b40081de5cdb88b3906eed840)",
+  updatedAt: "2027-01-01T10:10:14.832Z",
 };
 
 /**
@@ -224,7 +224,7 @@ export const shopApp: AppInfo = {
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-1.0.0.1.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-1.0.0.1.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-shop-latest.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release-shop.json",
   appsPagePath: "/app",
@@ -252,15 +252,15 @@ export const remoteApp: AppInfo = {
   apkUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.5.apk",
   latestApkUrl:
-    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-1.0.0.5.apk",
+    "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/genum-solutions-remote-latest.apk",
   releaseUrl:
     "https://jxgmbodzkmxanuwfaqxo.supabase.co/storage/v1/object/public/app-releases/release-remote.json",
   appsPagePath: "/app",
   minAndroid: "7.0+",
   packageId: "com.genumsolutions.remote",
   notes:
-    "OTA · fix: clean up Control Panel tabs and remove duplicate info (1b2a2ed9d51b1e635cacc1b1e205c7f7b42f91ce)",
-  updatedAt: "2026-12-31T22:52:17.175Z",
+    "OTA · fix(deck): hide empty merged row above non-robocar deck cards in landscape (baea90d226504792199cb95ccae782e4bc2c7a6c)",
+  updatedAt: "2027-01-01T10:09:58.550Z",
 };
 
 /**
